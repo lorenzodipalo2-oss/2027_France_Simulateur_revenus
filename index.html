@@ -5,10 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Simulateur retraite 2027</title>
 <meta name="claude:search" content="Simulateur grand public qui estime, année par année sur une période au choix (par défaut jusqu'à 75 ans), les revenus nets d'un salarié, d'un fonctionnaire, d'un retraité ou d'un couple selon trois scénarios pour 2027 : loi actuelle, programme LFI et programme RN. Questionnaire pas à pas, puis six onglets : résultats chiffrés et courbe, tableau annuel, paramètres, estimation de la part de la population gagnante avec LFI, mesures des programmes, méthode. Partage par lien, mentions légales. Mise en page de une de journal, accent vert sapin. Comparateur retraite, impôt et CSG progressive.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;1,400&family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/spectral-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:"Schibsted Grotesk";font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/schibsted-grotesk-latin.woff2) format("woff2")}
+@font-face{font-family:"Spectral";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/spectral-400-latin.woff2) format("woff2")}
+@font-face{font-family:"Spectral";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/spectral-500-latin.woff2) format("woff2")}
+@font-face{font-family:"Spectral";font-style:italic;font-weight:400;font-display:swap;src:url(fonts/spectral-400-italic-latin.woff2) format("woff2")}
 /* Direction : « la une » — presse imprimée, encre noire, couleur réservée aux données. Règles dans DESIGN.md */
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#111213);--tint:light-dark(#f2f3f4,#1b1c1e);--ink:light-dark(#121314,#ececec);--ink2:light-dark(#585d63,#a4a9ae);
@@ -245,7 +248,7 @@ ul{padding-left:20px;margin:0}li{margin-bottom:var(--s);max-width:72ch}
 
 <div role="tabpanel" id="tp-pop" aria-labelledby="tb-pop" class="hidden">
  <h2>Qui gagne avec le programme LFI ?</h2>
- <p>Estimation sur une population type : les salariés de 25 à 64 ans et les retraités, simulés un par un avec le même calcul que votre simulation, puis pondérés selon leur poids dans la population. Gagner, ici, c'est toucher davantage de revenus nets cumulés (après impôt, CSG et mutuelle) qu'avec la loi actuelle sur toute la période.</p>
+ <p>Estimation sur une population type : les salariés de 25 à 64 ans et les retraités, simulés un par un avec le même calcul que votre simulation, à âge de départ égal, puis pondérés selon leur poids dans la population. Gagner, ici, c'est toucher davantage de revenus nets cumulés (après impôt, CSG et mutuelle) qu'avec la loi actuelle sur toute la période.</p>
  <div class="figs" id="popFigs"></div>
  <h3 class="mt">Part des gagnants et gain moyen par an, selon la période</h3>
  <div class="scroll"><table class="num" id="popTable"></table></div>
@@ -256,7 +259,7 @@ ul{padding-left:20px;margin:0}li{margin-bottom:var(--s);max-width:72ch}
  <li>Âges : huit tranches de cinq ans de 25 à 64 ans, pondérées comme l'emploi salarié. Carrières complètes depuis 22 ans, salaire en hausse de 0,5 % par an au-delà de l'inflation.</li>
  <li>Pensions : distribution des pensions brutes de droit direct des retraités résidant en France (DREES, fin 2020 : 34 % touchent 1 000 € ou moins, 8 % plus de 3 000 €, 1 % plus de 5 150 €), revalorisée au niveau de 2023 (moyenne de 1 666 €). Le minimum de pension LFI à 1 700 € n'est pas appliqué aux retraités actuels, faute de savoir qui a une carrière complète.</li>
  <li>Chacun est simulé seul et sans enfant : la fin du quotient conjugal, les enfants à charge, les revenus du patrimoine et les pensions de réversion ne sont pas comptés. Mutuelle de 45 € par mois en activité, 110 € à la retraite.</li>
- <li>Les hypothèses LFI (CSG, point d'indice, « 100 % Sécu », crédit par enfant) et la stratégie de départ sont celles de vos réglages : changez-les, l'estimation suit. Avec « Pension complète », LFI permet à beaucoup de partir plus tôt : ces années de retraite en plus rapportent moins qu'un salaire, ce qui fait baisser le revenu cumulé de certains salariés proches de la retraite. Avec « À âge égal », seul l'effet des mesures est mesuré.</li>
+ <li>Chacun part à la retraite au même âge avec LFI et avec la loi actuelle : celui de sa pension complète d'aujourd'hui. On compare ainsi l'effet des mesures, sans compter comme une perte le fait que LFI permette de partir plus tôt. Les hypothèses LFI (CSG, point d'indice, « 100 % Sécu », crédit par enfant) sont celles de vos réglages : changez-les, l'estimation suit.</li>
  <li>Pour les retraités, l'essentiel du gain vient du « 100 % Sécu » (plus de mutuelle à payer, 1 320 € par an ici), du minimum vieillesse relevé et de la baisse de CSG sur les pensions modestes.</li>
  <li>Non compté : indépendants, chômeurs, étudiants et inactifs ; les effets sur les prix, l'emploi et les finances publiques ; les aides et services gratuits annoncés.</li>
  </ul>
@@ -297,7 +300,7 @@ ul{padding-left:20px;margin:0}li{margin-bottom:var(--s);max-width:72ch}
 <li>Minimum vieillesse (ASPA) : à partir de 65 ans, il complète les ressources du foyer jusqu'au plafond, dans les trois scénarios. Il n'est pas imposable, mais il peut être récupéré sur la succession au-delà d'un certain patrimoine, ce qui n'est pas simulé.</li>
 <li>Pour les mères, les trimestres accordés pour les enfants sont ajoutés automatiquement (8 par enfant dans le privé, 2 dans la fonction publique).</li>
 <li>Impôt sur le revenu recalculé chaque année (quotient familial, plafonnement, décote). Barème LFI reconstitué à partir de l'amendement LFI de 2021, recalé sur 2027.</li>
-<li>« Le plus tôt possible » : premier âge où une pension peut être versée. « Pension complète » : premier âge où la pension n'est plus réduite, ni par la décote ni par le prorata des trimestres (ou 67 ans). « À âge égal » : le même âge dans les trois scénarios, celui de la pension complète avec la loi actuelle.</li>
+<li>« Le plus tôt possible » : premier âge où une pension peut être versée. « Pension complète » : premier âge où la pension n'est plus réduite, ni par la décote ni par le prorata des trimestres (ou 67 ans). « À âge égal », le réglage par défaut : le même âge dans les trois scénarios, celui de la pension complète avec la loi actuelle, pour comparer les programmes à situation égale.</li>
 </ul>
  </div>
  <div><h2>Limites</h2>
@@ -349,11 +352,11 @@ ul{padding-left:20px;margin:0}li{margin-bottom:var(--s);max-width:72ch}
  <p>GitHub, Inc. (service GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. <a href="https://github.com">github.com</a></p>
  <h3>Données personnelles</h3>
  <p>Le site ne collecte aucune donnée : pas de compte, pas de formulaire envoyé, pas de cookie, pas de mesure d'audience. Vos réponses sont calculées et gardées dans votre navigateur (stockage local), uniquement pour retrouver votre simulation ; « Effacer et recommencer » les supprime. Un lien de partage porte vos paramètres dans la partie du lien après le signe #, que les navigateurs n'envoient pas au serveur.</p>
- <p>Comme tout hébergeur, GitHub reçoit l'adresse IP des visiteurs pour servir les pages. Les polices de caractères sont chargées depuis Google Fonts, qui reçoit aussi l'adresse IP et la page d'origine.</p>
+ <p>Comme tout hébergeur, GitHub reçoit l'adresse IP des visiteurs pour servir les pages. Aucun autre service n'est appelé : les polices de caractères sont hébergées avec le site.</p>
  <h3>Nature de l'outil</h3>
  <p>Simulation indicative, construite à partir des programmes publiés et d'hypothèses signalées comme telles. Elle ne constitue ni un conseil financier, fiscal ou juridique, ni une information officielle. Le site n'est lié à aucun parti politique ni à aucune administration. Pour vos droits réels, consultez info-retraite.fr et impots.gouv.fr.</p>
  <h3>Propriété intellectuelle</h3>
- <p>Code source public sur GitHub. Polices Schibsted Grotesk et Spectral sous licence SIL Open Font License. Les données citées restent la propriété de leurs auteurs (Insee, DREES, partis politiques), sources indiquées dans l'onglet « Méthode et sources ».</p>
+ <p>Code source public sur GitHub. Polices Schibsted Grotesk et Spectral sous licence SIL Open Font License (licences dans le dossier <code>fonts</code> du dépôt). Les données citées restent la propriété de leurs auteurs (Insee, DREES, partis politiques), sources indiquées dans l'onglet « Méthode et sources ».</p>
 </dialog>
 
 <footer class="band sitefoot"><div class="wrap"><p class="note">Simulateur indépendant, sans lien avec un parti. <button type="button" class="textbtn" id="legalBtn" aria-haspopup="dialog">Mentions légales</button> · <a href="https://github.com/lorenzodipalo2-oss/2027_France_Simulateur_revenus">Code source</a></p></div></footer>
@@ -454,9 +457,9 @@ function Model(S){
 /*END*/
 
 const SC=[{id:'BASE',name:'Loi actuelle',c:'var(--s1)',dash:'6 4'},{id:'LFI',name:'LFI',c:'var(--s2)'},{id:'RN',name:'RN',c:'var(--s3)'}];
-const STRAT=[['early','Le plus tôt possible','Chacun part dès qu\'une pension peut être versée, même réduite.'],
- ['full','Pension complète','Chacun part dès que sa pension n\'est plus réduite : tous ses trimestres, ou 67 ans. LFI en demande 160 ; avant, la pension est au prorata.'],
- ['same','À âge égal','Même âge dans les trois scénarios, celui de la pension complète actuelle : seul l\'effet des programmes change.'],
+const STRAT=[['same','À âge égal','Même âge de départ dans les trois scénarios, celui de la pension complète avec la loi actuelle : la comparaison mesure seulement l\'effet des programmes. C\'est le réglage conseillé pour comparer.'],
+ ['full','Pension complète','Chacun part dès que sa pension n\'est plus réduite : tous ses trimestres, ou 67 ans. LFI en demande 160 ; avant, la pension est au prorata. Les âges diffèrent alors d\'un scénario à l\'autre : partir plus tôt donne des années de retraite en plus, mais moins de revenus cumulés.'],
+ ['early','Le plus tôt possible','Chacun part dès qu\'une pension peut être versée, même réduite. Les âges diffèrent d\'un scénario à l\'autre.'],
  ['manual','Mon âge','Vous choisissez les âges de chacun, scénario par scénario.']];
 const swS=s=>s.dash?`background:repeating-linear-gradient(90deg,${s.c} 0 6px,transparent 6px 9px)`:`background:${s.c}`;
 const HZ=[['a75','Jusqu\'à 75 ans'],['a80','Jusqu\'à 80 ans'],['a85','Jusqu\'à 85 ans'],['a90','Jusqu\'à 90 ans'],...[5,10,15,20,25,30,35,40].map(n=>['y'+n,`Les ${n} prochaines années`])];
@@ -466,10 +469,10 @@ const DEF={couple:'2',kids:2,kidsCharge:1,kidsUntil:2031,
  p1_name:'Votre conjoint',p1_sex:'f',p1_bYear:1977,p1_bMonth:'2',p1_status:'fp',p1_start:23,p1_q:92,p1_brut:2600,p1_primesM:600,p1_bonus:0,p1_growth:0.5,p1_sam:0,p1_pts:0,p1_pen:1400,p1_full:false,
  rent:0,rentIn:0,rentPer:'mois',rentReg:'bic',mutA:45,mutR:110,
  erosion:1,lfiPoint:10,lfiCsg:'centre',lfiKid:'1000',lfiSecu:true,rnDec:true,rnMajoH:'0',rnTva:true,horizon:'a75',
- csgV3:1,tab:'res',strategy:'full',unit:'mois',who:'foyer',mode:'wizard',step:0};
+ csgV4:1,tab:'res',strategy:'same',unit:'mois',who:'foyer',mode:'wizard',step:0};
 const KEY='simulateur-retraite-2027-v1';
 let st={...DEF};
-try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s){st={...DEF,...s};if(st.strategy==='opt')st.strategy='same';if(!s.csgV3){st.lfiCsg='centre';st.horizon='a75'}st.csgV3=1;if(s.rent&&s.rentIn==null){st.rentIn=s.rent;st.rentPer='an'}}}catch(e){}
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s){st={...DEF,...s};if(st.strategy==='opt')st.strategy='same';if(!s.csgV3){st.lfiCsg='centre';st.horizon='a75'}if(!s.csgV4&&st.strategy==='full')st.strategy='same';st.csgV3=1;st.csgV4=1;if(s.rent&&s.rentIn==null){st.rentIn=s.rent;st.rentPer='an'}}}catch(e){}
 let SHARED=false;
 const SKIP=new Set(['mode','step','tab']);
 const b64e=str=>{const b=new TextEncoder().encode(str);let bin='';b.forEach(x=>bin+=String.fromCharCode(x));return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
@@ -702,7 +705,7 @@ const POP_HZ=[['y10','10 prochaines années'],['a75','Jusqu\'à 75 ans'],['a85',
 let popKey='',popRes=null;
 function popCompute(){
  const base={...DEF,lfiCsg:st.lfiCsg,lfiPoint:st.lfiPoint,lfiSecu:st.lfiSecu,lfiKid:st.lfiKid,erosion:st.erosion,rnDec:st.rnDec,rnMajoH:st.rnMajoH,rnTva:st.rnTva,couple:'1',kids:0,kidsCharge:0,rent:0,mutA:45,mutR:110};
- const strat=st.strategy==='manual'?'full':st.strategy,ppl=[],N=40,wa=WAGE.reduce((a,x)=>a+x[1],0),wr=RAGE.reduce((a,x)=>a+x[1],0);
+ const strat='same',ppl=[],N=40,wa=WAGE.reduce((a,x)=>a+x[1],0),wr=RAGE.reduce((a,x)=>a+x[1],0);
  for(const [age,w] of WAGE)for(let k=0;k<N;k++){const net=salQ((k+.5)/N);for(const [status,ws] of [['prive',.8],['fp',.2]]){const B=status==='fp'?net/.8154:net/.7663;
   ppl.push({g:'sal',net,age,status,w:23e6*w/wa*ws/N,P:{name:'',sex:k%2?'f':'h',bYear:Y0-age,status,start:22,q:Math.max(0,4*(age-22)),brut:status==='fp'?.8*B:B,primesM:status==='fp'?.2*B:0,bonus:0,growth:.5,sam:0,pts:0,pen:0,full:false}})}}
  for(const [age,w] of RAGE)for(let k=0;k<N;k++){const pen=penQ((k+.5)/N);ppl.push({g:'ret',pen,age,w:16e6*w/wr/N,P:{name:'',sex:k%2?'f':'h',bYear:Y0-age,status:'ret',start:22,q:0,brut:0,primesM:0,bonus:0,growth:0,sam:0,pts:0,pen,full:false}})}
@@ -713,13 +716,13 @@ const POP_G=[['Ensemble',x=>true],['Salariés',x=>x.g==='sal'],['· salaire net 
  ['Retraités',x=>x.g==='ret'],['· pension brute de 1 000 € ou moins',x=>x.g==='ret'&&x.pen<=1000],['· de 1 000 à 2 000 €',x=>x.g==='ret'&&x.pen>1000&&x.pen<=2000],['· de 2 000 à 3 000 €',x=>x.g==='ret'&&x.pen>2000&&x.pen<=3000],['· plus de 3 000 €',x=>x.g==='ret'&&x.pen>3000]];
 function popStat(list,f){let W=0,Wg=0,G=0;for(const r of list){if(!f(r.x))continue;W+=r.x.w;G+=r.x.w*r.gain;if(r.gain>0)Wg+=r.x.w}return{share:W?Wg/W:0,gain:W?G/W:0}}
 function popRender(){
- const key=JSON.stringify([st.lfiCsg,st.lfiPoint,st.lfiSecu,st.lfiKid,st.erosion,st.strategy,st.rnDec]);
+ const key=JSON.stringify([st.lfiCsg,st.lfiPoint,st.lfiSecu,st.lfiKid,st.erosion,st.rnDec]);
  if(key!==popKey){popRes=popCompute();popKey=key}
  const pct=v=>Math.round(v*100)+'\u00a0%',ge=v=>(v>=0?'+':'−')+nf.format(Math.abs(Math.round(v/10)*10))+'\u00a0€';
  $('popFigs').innerHTML=POP_HZ.map(([h,l])=>{const a=popStat(popRes[h],POP_G[0][1]);return `<div class="fig" style="border-top-color:var(--s2)"><div class="k">${l}</div><div class="v">${pct(a.share)}</div><div class="d">gagnent avec LFI, gain moyen de ${ge(a.gain)} par an</div></div>`}).join('');
  $('popTable').innerHTML=`<thead><tr><th>Groupe</th>${POP_HZ.map(([h,l])=>`<th>${l}</th>`).join('')}</tr></thead><tbody>`+POP_G.map(([l,f])=>`<tr${l[0]==='·'?'':' class="grp"'}><td>${l.replace(/^· /,'')}</td>${POP_HZ.map(([h])=>{const a=popStat(popRes[h],f);return `<td>${pct(a.share)} · ${ge(a.gain)}/an</td>`}).join('')}</tr>`).join('')+'</tbody>';
  const sl={none:'sans CSG progressive',douce:'CSG neutre à 5 000 € net',centre:'CSG neutre à 4 000 € net',forte:'CSG neutre à 3 000 € net'}[st.lfiCsg];
- $('popHyp').textContent=`Hypothèses LFI retenues : ${sl}, point d'indice +${st.lfiPoint} %, « 100 % Sécu » ${st.lfiSecu?'oui':'non'} ; stratégie de départ « ${STRAT.find(x=>x[0]===(st.strategy==='manual'?'full':st.strategy))[1]} ». Environ 23 millions de salariés et 16 millions de retraités représentés.`}
+ $('popHyp').textContent=`Hypothèses LFI retenues : ${sl}, point d'indice +${st.lfiPoint} %, « 100 % Sécu » ${st.lfiSecu?'oui':'non'} ; départ à âge égal dans les deux scénarios. Environ 23 millions de salariés et 16 millions de retraités représentés.`}
 // ---------- tabs ----------
 const TABS=[['res','Résultats'],['year','Année par année'],['par','Mes paramètres'],['pop','Qui y gagne ?'],['prog','Les programmes'],['meth','Méthode et sources']];
 $('tabbar').innerHTML=TABS.map(([id,l])=>`<button type="button" role="tab" id="tb-${id}" aria-controls="tp-${id}" aria-selected="false" tabindex="-1">${l}</button>`).join('');
