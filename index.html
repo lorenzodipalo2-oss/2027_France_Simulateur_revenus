@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Simulateur retraite 2027</title>
-<meta name="claude:search" content="Simulateur grand public qui estime, année par année jusqu'à 80 ans, les revenus nets d'une personne ou d'un couple selon trois scénarios : loi actuelle, programme LFI et programme RN pour 2027. Un questionnaire pas à pas, puis des onglets : résultats avec courbes et chiffres clés, tableau annuel, paramètres, mesures des programmes, méthode. Mise en page sobre de bulletin officiel : bandeau bleu-vert à motif gravé, titres à empattements, filets plutôt que cartes, textes courts avec précisions repliées. Comparateur retraite, impôt et CSG.">
+<meta name="claude:search" content="Simulateur grand public qui estime, année par année jusqu'à 80 ans, les revenus nets d'une personne ou d'un couple selon trois scénarios : loi actuelle, programme LFI et programme RN pour 2027. Un questionnaire pas à pas, puis des onglets : résultats avec courbes et chiffres clés, tableau annuel, paramètres, mesures des programmes, méthode. Mise en page de une de journal : encre noire sur blanc, gros titres en grotesque, texte de lecture à empattements, couleur réservée aux trois courbes, filets plutôt que cartes. Comparateur retraite, impôt et CSG.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;1,400&family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* Direction : bulletin officiel. Règles anti-« slop » dans DESIGN.md */
+/* Direction : « la une » — presse imprimée, encre noire, couleur réservée aux données. Règles dans DESIGN.md */
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0d1416);--tint:light-dark(#f4f6f7,#111c1f);--ink:light-dark(#14161a,#e6ecee);--ink2:light-dark(#555e66,#9db0b5);
---rule:light-dark(#d8dde0,#25343a);--grid:light-dark(#edf0f2,#1a282d);--axis:light-dark(#aeb6bc,#3d4e54);
---field:light-dark(#0b5d63,#0a3a3f);--acc:light-dark(#0b5d63,#8ab9bb);--onacc:light-dark(#ffffff,#0d1416);
---s1:light-dark(#008f99,#14a3ad);--s2:light-dark(#c2410c,#e8692f);--s3:light-dark(#2b59c3,#5583e8);--focus:light-dark(#14161a,#ffffff);
---serif:"Libre Caslon Text",Georgia,"Times New Roman",serif;--sans:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;--panel:var(--bg);
---xs:4px;--s:8px;--m:16px;--l:24px;--xl:40px;--xxl:64px;--r:3px}
+--bg:light-dark(#ffffff,#111213);--tint:light-dark(#f2f3f4,#1b1c1e);--ink:light-dark(#121314,#ececec);--ink2:light-dark(#585d63,#a4a9ae);
+--rule:light-dark(#d9dbde,#2e3033);--grid:light-dark(#eeeff1,#1f2023);--axis:light-dark(#b0b4b9,#46494d);
+--acc:var(--ink);--onacc:var(--bg);--focus:var(--ink);
+--s1:light-dark(#6b7280,#8f99a3);--s2:light-dark(#c2410c,#e8692f);--s3:light-dark(#2b59c3,#5583e8);
+--text:"Spectral",Georgia,"Times New Roman",serif;--sans:"Schibsted Grotesk",Arial,sans-serif;--panel:var(--bg);
+--head-w:800;--head-track:-0.025em;--xs:4px;--s:8px;--m:16px;--l:24px;--xl:40px;--xxl:64px;--r:3px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
@@ -24,14 +24,21 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);o
 table,.fig ul,.fig .d,.tip,.chart,input,#miniTot{font-variant-numeric:tabular-nums}
 .band{padding-block:clamp(var(--l),4vw,var(--xl));padding-left:max(5vw,var(--m),env(safe-area-inset-left,0px));padding-right:max(5vw,var(--m),env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin:0 auto}
-h1,h2,legend,.v{font-family:var(--serif);font-weight:400}
-h1{font-size:clamp(32px,4.6vw,48px);line-height:1.08;margin:0 0 var(--m)}
-h2{font-size:clamp(24px,3vw,30px);line-height:1.15;margin:0 0 var(--s)}
+h1,h2,legend,.v{font-family:var(--sans);font-weight:var(--head-w);letter-spacing:var(--head-track)}
+p,li,.lede,.field details.help p{font-family:var(--text)}
+.note,p.note,.sidehead p,.steplist li,.fig li,.sum,.params p,.tip,.banner p{font-family:var(--sans)}
+.steplist li,.fig li{font-size:inherit}
+body,p,li{font-variant-numeric:lining-nums}
+h1{font-size:clamp(34px,5vw,56px);line-height:1.02;margin:0 0 var(--m)}
+h2{font-size:clamp(24px,3vw,30px);line-height:1.1;margin:0 0 var(--s)}
+h2.gap{margin-top:var(--xl)}
+.mt{margin-top:var(--m)}
 h3{font-size:16px;margin:0 0 var(--s);font-weight:600}
 p{margin:0 0 var(--m);max-width:66ch}
-.lede{font-size:18px}
+.lede{font-size:19px;line-height:1.5}
+p,li{font-size:17px}
 .note{font-size:14px;color:var(--ink2)}
-a{color:var(--acc);text-underline-offset:3px}
+a{color:var(--ink);text-underline-offset:3px;text-decoration-thickness:1px}
 .scroll{overflow-x:auto}
 .hidden{display:none!important}
 /* contrôles : un seul bouton plein par écran, le reste en contour ou en texte */
@@ -42,43 +49,44 @@ button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:va
 button:disabled{opacity:.4;cursor:default}
 button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,[role=tab]:focus-visible,legend:focus-visible,a:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 select,input[type=number],input[type=text]{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border-radius:var(--r);border:1px solid var(--axis);background:var(--bg);color:var(--ink);width:100%}
-input[type=checkbox]{width:22px;height:22px;accent-color:var(--acc);flex:none;margin:1px 0 0}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--ink);flex:none;margin:1px 0 0}
 .seg{display:flex;flex-wrap:wrap;gap:var(--s);margin:var(--m) 0}
 .segbar{display:inline-grid;grid-auto-flow:column;grid-auto-columns:auto;gap:1px;background:var(--ink);border:1px solid var(--ink);border-radius:var(--r);overflow:hidden;margin:var(--s) 0}
 .segbar button{border:0;border-radius:0;min-height:44px}
 .segbar button:hover{background:var(--tint)}.segbar button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .toggles{display:flex;flex-wrap:wrap;gap:0 var(--m)}
 .toggles button,.toggles button[aria-pressed]{border:0;background:none;padding:var(--s) 0;color:var(--ink2);font-size:14px}
-.toggles button[aria-pressed=true]{color:var(--ink);text-decoration:underline 2px var(--acc);text-underline-offset:7px}
+.toggles button[aria-pressed=true]{color:var(--ink);font-weight:600;text-decoration:underline 2px;text-underline-offset:7px}
 .toggles button:hover{color:var(--ink)}
 .toggles>.toggles+.toggles{border-left:1px solid var(--rule);padding-left:var(--m)}
-.textbtn{border:0;background:none;padding:var(--s) 0;color:var(--acc);text-decoration:underline;text-underline-offset:3px;font-weight:600}
+.textbtn{border:0;background:none;padding:var(--s) 0;color:var(--ink);text-decoration:underline;text-underline-offset:3px;font-weight:600}
 .textbtn:hover{border:0}
-/* bandeau : motif gravé façon titre officiel */
-.mast{background:var(--field) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='120'%3E%3Cpath d='M0 -33.9L6 -31.4L12 -28.3L18 -24.6L24 -20.7L30 -16.7L36 -12.9L42 -9.5L48 -6.9L54 -5.0L60 -4.1L66 -4.2L72 -5.3L78 -7.3L84 -10.1L90 -13.5L96 -17.3L102 -21.3L108 -25.3L114 -28.9L120 -31.9L126 -34.2L132 -35.6L138 -36.0L144 -35.4L150 -33.9L156 -31.4L162 -28.3L168 -24.6L174 -20.7L180 -16.7L186 -12.9L192 -9.5L198 -6.9L204 -5.0L210 -4.1L216 -4.2L222 -5.3L228 -7.3L234 -10.1L240 -13.5L246 -17.3L252 -21.3L258 -25.3L264 -28.9L270 -31.9L276 -34.2L282 -35.6L288 -36.0L294 -35.4L300 -33.9M0 -18.0L6 -14.3L12 -10.3L18 -6.3L24 -2.6L30 0.7L36 3.3L42 5.1L48 5.9L54 5.8L60 4.6L66 2.5L72 -0.3L78 -3.8L84 -7.7L90 -11.7L96 -15.6L102 -19.1L108 -22.1L114 -24.3L120 -25.7L126 -26.0L132 -25.3L138 -23.7L144 -21.2L150 -18.0L156 -14.3L162 -10.3L168 -6.3L174 -2.6L180 0.7L186 3.3L192 5.1L198 5.9L204 5.8L210 4.6L216 2.5L222 -0.3L228 -3.8L234 -7.7L240 -11.7L246 -15.6L252 -19.1L258 -22.1L264 -24.3L270 -25.7L276 -26.0L282 -25.3L288 -23.7L294 -21.2L300 -18.0M0 0.0L6 4.0L12 7.7L18 11.0L24 13.5L30 15.2L36 16.0L42 15.7L48 14.5L54 12.3L60 9.4L66 5.9L72 2.0L78 -2.0L84 -5.9L90 -9.4L96 -12.3L102 -14.5L108 -15.7L114 -16.0L120 -15.2L126 -13.5L132 -11.0L138 -7.7L144 -4.0L150 -0.0L156 4.0L162 7.7L168 11.0L174 13.5L180 15.2L186 16.0L192 15.7L198 14.5L204 12.3L210 9.4L216 5.9L222 2.0L228 -2.0L234 -5.9L240 -9.4L246 -12.3L252 -14.5L258 -15.7L264 -16.0L270 -15.2L276 -13.5L282 -11.0L288 -7.7L294 -4.0L300 -0.0M0 18.0L6 21.2L12 23.7L18 25.3L24 26.0L30 25.7L36 24.3L42 22.1L48 19.1L54 15.6L60 11.7L66 7.7L72 3.8L78 0.3L84 -2.5L90 -4.6L96 -5.8L102 -5.9L108 -5.1L114 -3.3L120 -0.7L126 2.6L132 6.3L138 10.3L144 14.3L150 18.0L156 21.2L162 23.7L168 25.3L174 26.0L180 25.7L186 24.3L192 22.1L198 19.1L204 15.6L210 11.7L216 7.7L222 3.8L228 0.3L234 -2.5L240 -4.6L246 -5.8L252 -5.9L258 -5.1L264 -3.3L270 -0.7L276 2.6L282 6.3L288 10.3L294 14.3L300 18.0M0 33.9L6 35.4L12 36.0L18 35.6L24 34.2L30 31.9L36 28.9L42 25.3L48 21.3L54 17.3L60 13.5L66 10.1L72 7.3L78 5.3L84 4.2L90 4.1L96 5.0L102 6.9L108 9.5L114 12.9L120 16.7L126 20.7L132 24.6L138 28.3L144 31.4L150 33.9L156 35.4L162 36.0L168 35.6L174 34.2L180 31.9L186 28.9L192 25.3L198 21.3L204 17.3L210 13.5L216 10.1L222 7.3L228 5.3L234 4.2L240 4.1L246 5.0L252 6.9L258 9.5L264 12.9L270 16.7L276 20.7L282 24.6L288 28.3L294 31.4L300 33.9M0 46.0L6 45.5L12 44.0L18 41.7L24 38.6L30 34.9L36 31.0L42 27.0L48 23.2L54 19.8L60 17.1L66 15.1L72 14.1L78 14.1L84 15.1L90 17.1L96 19.8L102 23.2L108 27.0L114 31.0L120 34.9L126 38.6L132 41.7L138 44.0L144 45.5L150 46.0L156 45.5L162 44.0L168 41.7L174 38.6L180 34.9L186 31.0L192 27.0L198 23.2L204 19.8L210 17.1L216 15.1L222 14.1L228 14.1L234 15.1L240 17.1L246 19.8L252 23.2L258 27.0L264 31.0L270 34.9L276 38.6L282 41.7L288 44.0L294 45.5L300 46.0M0 53.9L6 51.4L12 48.3L18 44.6L24 40.7L30 36.7L36 32.9L42 29.5L48 26.9L54 25.0L60 24.1L66 24.2L72 25.3L78 27.3L84 30.1L90 33.5L96 37.3L102 41.3L108 45.3L114 48.9L120 51.9L126 54.2L132 55.6L138 56.0L144 55.4L150 53.9L156 51.4L162 48.3L168 44.6L174 40.7L180 36.7L186 32.9L192 29.5L198 26.9L204 25.0L210 24.1L216 24.2L222 25.3L228 27.3L234 30.1L240 33.5L246 37.3L252 41.3L258 45.3L264 48.9L270 51.9L276 54.2L282 55.6L288 56.0L294 55.4L300 53.9M0 58.0L6 54.3L12 50.3L18 46.3L24 42.6L30 39.3L36 36.7L42 34.9L48 34.1L54 34.2L60 35.4L66 37.5L72 40.3L78 43.8L84 47.7L90 51.7L96 55.6L102 59.1L108 62.1L114 64.3L120 65.7L126 66.0L132 65.3L138 63.7L144 61.2L150 58.0L156 54.3L162 50.3L168 46.3L174 42.6L180 39.3L186 36.7L192 34.9L198 34.1L204 34.2L210 35.4L216 37.5L222 40.3L228 43.8L234 47.7L240 51.7L246 55.6L252 59.1L258 62.1L264 64.3L270 65.7L276 66.0L282 65.3L288 63.7L294 61.2L300 58.0M0 60.0L6 56.0L12 52.3L18 49.0L24 46.5L30 44.8L36 44.0L42 44.3L48 45.5L54 47.7L60 50.6L66 54.1L72 58.0L78 62.0L84 65.9L90 69.4L96 72.3L102 74.5L108 75.7L114 76.0L120 75.2L126 73.5L132 71.0L138 67.7L144 64.0L150 60.0L156 56.0L162 52.3L168 49.0L174 46.5L180 44.8L186 44.0L192 44.3L198 45.5L204 47.7L210 50.6L216 54.1L222 58.0L228 62.0L234 65.9L240 69.4L246 72.3L252 74.5L258 75.7L264 76.0L270 75.2L276 73.5L282 71.0L288 67.7L294 64.0L300 60.0M0 62.0L6 58.8L12 56.3L18 54.7L24 54.0L30 54.3L36 55.7L42 57.9L48 60.9L54 64.4L60 68.3L66 72.3L72 76.2L78 79.7L84 82.5L90 84.6L96 85.8L102 85.9L108 85.1L114 83.3L120 80.7L126 77.4L132 73.7L138 69.7L144 65.7L150 62.0L156 58.8L162 56.3L168 54.7L174 54.0L180 54.3L186 55.7L192 57.9L198 60.9L204 64.4L210 68.3L216 72.3L222 76.2L228 79.7L234 82.5L240 84.6L246 85.8L252 85.9L258 85.1L264 83.3L270 80.7L276 77.4L282 73.7L288 69.7L294 65.7L300 62.0M0 66.1L6 64.6L12 64.0L18 64.4L24 65.8L30 68.1L36 71.1L42 74.7L48 78.7L54 82.7L60 86.5L66 89.9L72 92.7L78 94.7L84 95.8L90 95.9L96 95.0L102 93.1L108 90.5L114 87.1L120 83.3L126 79.3L132 75.4L138 71.7L144 68.6L150 66.1L156 64.6L162 64.0L168 64.4L174 65.8L180 68.1L186 71.1L192 74.7L198 78.7L204 82.7L210 86.5L216 89.9L222 92.7L228 94.7L234 95.8L240 95.9L246 95.0L252 93.1L258 90.5L264 87.1L270 83.3L276 79.3L282 75.4L288 71.7L294 68.6L300 66.1M0 74.0L6 74.5L12 76.0L18 78.3L24 81.4L30 85.1L36 89.0L42 93.0L48 96.8L54 100.2L60 102.9L66 104.9L72 105.9L78 105.9L84 104.9L90 102.9L96 100.2L102 96.8L108 93.0L114 89.0L120 85.1L126 81.4L132 78.3L138 76.0L144 74.5L150 74.0L156 74.5L162 76.0L168 78.3L174 81.4L180 85.1L186 89.0L192 93.0L198 96.8L204 100.2L210 102.9L216 104.9L222 105.9L228 105.9L234 104.9L240 102.9L246 100.2L252 96.8L258 93.0L264 89.0L270 85.1L276 81.4L282 78.3L288 76.0L294 74.5L300 74.0M0 86.1L6 88.6L12 91.7L18 95.4L24 99.3L30 103.3L36 107.1L42 110.5L48 113.1L54 115.0L60 115.9L66 115.8L72 114.7L78 112.7L84 109.9L90 106.5L96 102.7L102 98.7L108 94.7L114 91.1L120 88.1L126 85.8L132 84.4L138 84.0L144 84.6L150 86.1L156 88.6L162 91.7L168 95.4L174 99.3L180 103.3L186 107.1L192 110.5L198 113.1L204 115.0L210 115.9L216 115.8L222 114.7L228 112.7L234 109.9L240 106.5L246 102.7L252 98.7L258 94.7L264 91.1L270 88.1L276 85.8L282 84.4L288 84.0L294 84.6L300 86.1M0 102.0L6 105.7L12 109.7L18 113.7L24 117.4L30 120.7L36 123.3L42 125.1L48 125.9L54 125.8L60 124.6L66 122.5L72 119.7L78 116.2L84 112.3L90 108.3L96 104.4L102 100.9L108 97.9L114 95.7L120 94.3L126 94.0L132 94.7L138 96.3L144 98.8L150 102.0L156 105.7L162 109.7L168 113.7L174 117.4L180 120.7L186 123.3L192 125.1L198 125.9L204 125.8L210 124.6L216 122.5L222 119.7L228 116.2L234 112.3L240 108.3L246 104.4L252 100.9L258 97.9L264 95.7L270 94.3L276 94.0L282 94.7L288 96.3L294 98.8L300 102.0M0 120.0L6 124.0L12 127.7L18 131.0L24 133.5L30 135.2L36 136.0L42 135.7L48 134.5L54 132.3L60 129.4L66 125.9L72 122.0L78 118.0L84 114.1L90 110.6L96 107.7L102 105.5L108 104.3L114 104.0L120 104.8L126 106.5L132 109.0L138 112.3L144 116.0L150 120.0L156 124.0L162 127.7L168 131.0L174 133.5L180 135.2L186 136.0L192 135.7L198 134.5L204 132.3L210 129.4L216 125.9L222 122.0L228 118.0L234 114.1L240 110.6L246 107.7L252 105.5L258 104.3L264 104.0L270 104.8L276 106.5L282 109.0L288 112.3L294 116.0L300 120.0M0 138.0L6 141.2L12 143.7L18 145.3L24 146.0L30 145.7L36 144.3L42 142.1L48 139.1L54 135.6L60 131.7L66 127.7L72 123.8L78 120.3L84 117.5L90 115.4L96 114.2L102 114.1L108 114.9L114 116.7L120 119.3L126 122.6L132 126.3L138 130.3L144 134.3L150 138.0L156 141.2L162 143.7L168 145.3L174 146.0L180 145.7L186 144.3L192 142.1L198 139.1L204 135.6L210 131.7L216 127.7L222 123.8L228 120.3L234 117.5L240 115.4L246 114.2L252 114.1L258 114.9L264 116.7L270 119.3L276 122.6L282 126.3L288 130.3L294 134.3L300 138.0M0 153.9L6 155.4L12 156.0L18 155.6L24 154.2L30 151.9L36 148.9L42 145.3L48 141.3L54 137.3L60 133.5L66 130.1L72 127.3L78 125.3L84 124.2L90 124.1L96 125.0L102 126.9L108 129.5L114 132.9L120 136.7L126 140.7L132 144.6L138 148.3L144 151.4L150 153.9L156 155.4L162 156.0L168 155.6L174 154.2L180 151.9L186 148.9L192 145.3L198 141.3L204 137.3L210 133.5L216 130.1L222 127.3L228 125.3L234 124.2L240 124.1L246 125.0L252 126.9L258 129.5L264 132.9L270 136.7L276 140.7L282 144.6L288 148.3L294 151.4L300 153.9' fill='none' stroke='white' stroke-opacity='.08' stroke-width='.8'/%3E%3C/svg%3E");color:#fff}
-.mast .site{max-width:none;font-size:14px;margin:0 0 var(--m);color:#cfe5e6;display:flex;justify-content:space-between;gap:var(--m);flex-wrap:wrap}
-.mast h1{color:#fff;max-width:22ch}
-.mast .lede{color:#dcecec;margin:0;max-width:58ch}
-.mast a{color:#fff}
+/* bandeau : une de journal, filet épais + filet fin, motif gravé discret */
+.mast{background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='120'%3E%3Cpath d='M0 -33.9L6 -31.4L12 -28.3L18 -24.6L24 -20.7L30 -16.7L36 -12.9L42 -9.5L48 -6.9L54 -5.0L60 -4.1L66 -4.2L72 -5.3L78 -7.3L84 -10.1L90 -13.5L96 -17.3L102 -21.3L108 -25.3L114 -28.9L120 -31.9L126 -34.2L132 -35.6L138 -36.0L144 -35.4L150 -33.9L156 -31.4L162 -28.3L168 -24.6L174 -20.7L180 -16.7L186 -12.9L192 -9.5L198 -6.9L204 -5.0L210 -4.1L216 -4.2L222 -5.3L228 -7.3L234 -10.1L240 -13.5L246 -17.3L252 -21.3L258 -25.3L264 -28.9L270 -31.9L276 -34.2L282 -35.6L288 -36.0L294 -35.4L300 -33.9M0 -18.0L6 -14.3L12 -10.3L18 -6.3L24 -2.6L30 0.7L36 3.3L42 5.1L48 5.9L54 5.8L60 4.6L66 2.5L72 -0.3L78 -3.8L84 -7.7L90 -11.7L96 -15.6L102 -19.1L108 -22.1L114 -24.3L120 -25.7L126 -26.0L132 -25.3L138 -23.7L144 -21.2L150 -18.0L156 -14.3L162 -10.3L168 -6.3L174 -2.6L180 0.7L186 3.3L192 5.1L198 5.9L204 5.8L210 4.6L216 2.5L222 -0.3L228 -3.8L234 -7.7L240 -11.7L246 -15.6L252 -19.1L258 -22.1L264 -24.3L270 -25.7L276 -26.0L282 -25.3L288 -23.7L294 -21.2L300 -18.0M0 0.0L6 4.0L12 7.7L18 11.0L24 13.5L30 15.2L36 16.0L42 15.7L48 14.5L54 12.3L60 9.4L66 5.9L72 2.0L78 -2.0L84 -5.9L90 -9.4L96 -12.3L102 -14.5L108 -15.7L114 -16.0L120 -15.2L126 -13.5L132 -11.0L138 -7.7L144 -4.0L150 -0.0L156 4.0L162 7.7L168 11.0L174 13.5L180 15.2L186 16.0L192 15.7L198 14.5L204 12.3L210 9.4L216 5.9L222 2.0L228 -2.0L234 -5.9L240 -9.4L246 -12.3L252 -14.5L258 -15.7L264 -16.0L270 -15.2L276 -13.5L282 -11.0L288 -7.7L294 -4.0L300 -0.0M0 18.0L6 21.2L12 23.7L18 25.3L24 26.0L30 25.7L36 24.3L42 22.1L48 19.1L54 15.6L60 11.7L66 7.7L72 3.8L78 0.3L84 -2.5L90 -4.6L96 -5.8L102 -5.9L108 -5.1L114 -3.3L120 -0.7L126 2.6L132 6.3L138 10.3L144 14.3L150 18.0L156 21.2L162 23.7L168 25.3L174 26.0L180 25.7L186 24.3L192 22.1L198 19.1L204 15.6L210 11.7L216 7.7L222 3.8L228 0.3L234 -2.5L240 -4.6L246 -5.8L252 -5.9L258 -5.1L264 -3.3L270 -0.7L276 2.6L282 6.3L288 10.3L294 14.3L300 18.0M0 33.9L6 35.4L12 36.0L18 35.6L24 34.2L30 31.9L36 28.9L42 25.3L48 21.3L54 17.3L60 13.5L66 10.1L72 7.3L78 5.3L84 4.2L90 4.1L96 5.0L102 6.9L108 9.5L114 12.9L120 16.7L126 20.7L132 24.6L138 28.3L144 31.4L150 33.9L156 35.4L162 36.0L168 35.6L174 34.2L180 31.9L186 28.9L192 25.3L198 21.3L204 17.3L210 13.5L216 10.1L222 7.3L228 5.3L234 4.2L240 4.1L246 5.0L252 6.9L258 9.5L264 12.9L270 16.7L276 20.7L282 24.6L288 28.3L294 31.4L300 33.9M0 46.0L6 45.5L12 44.0L18 41.7L24 38.6L30 34.9L36 31.0L42 27.0L48 23.2L54 19.8L60 17.1L66 15.1L72 14.1L78 14.1L84 15.1L90 17.1L96 19.8L102 23.2L108 27.0L114 31.0L120 34.9L126 38.6L132 41.7L138 44.0L144 45.5L150 46.0L156 45.5L162 44.0L168 41.7L174 38.6L180 34.9L186 31.0L192 27.0L198 23.2L204 19.8L210 17.1L216 15.1L222 14.1L228 14.1L234 15.1L240 17.1L246 19.8L252 23.2L258 27.0L264 31.0L270 34.9L276 38.6L282 41.7L288 44.0L294 45.5L300 46.0M0 53.9L6 51.4L12 48.3L18 44.6L24 40.7L30 36.7L36 32.9L42 29.5L48 26.9L54 25.0L60 24.1L66 24.2L72 25.3L78 27.3L84 30.1L90 33.5L96 37.3L102 41.3L108 45.3L114 48.9L120 51.9L126 54.2L132 55.6L138 56.0L144 55.4L150 53.9L156 51.4L162 48.3L168 44.6L174 40.7L180 36.7L186 32.9L192 29.5L198 26.9L204 25.0L210 24.1L216 24.2L222 25.3L228 27.3L234 30.1L240 33.5L246 37.3L252 41.3L258 45.3L264 48.9L270 51.9L276 54.2L282 55.6L288 56.0L294 55.4L300 53.9M0 58.0L6 54.3L12 50.3L18 46.3L24 42.6L30 39.3L36 36.7L42 34.9L48 34.1L54 34.2L60 35.4L66 37.5L72 40.3L78 43.8L84 47.7L90 51.7L96 55.6L102 59.1L108 62.1L114 64.3L120 65.7L126 66.0L132 65.3L138 63.7L144 61.2L150 58.0L156 54.3L162 50.3L168 46.3L174 42.6L180 39.3L186 36.7L192 34.9L198 34.1L204 34.2L210 35.4L216 37.5L222 40.3L228 43.8L234 47.7L240 51.7L246 55.6L252 59.1L258 62.1L264 64.3L270 65.7L276 66.0L282 65.3L288 63.7L294 61.2L300 58.0M0 60.0L6 56.0L12 52.3L18 49.0L24 46.5L30 44.8L36 44.0L42 44.3L48 45.5L54 47.7L60 50.6L66 54.1L72 58.0L78 62.0L84 65.9L90 69.4L96 72.3L102 74.5L108 75.7L114 76.0L120 75.2L126 73.5L132 71.0L138 67.7L144 64.0L150 60.0L156 56.0L162 52.3L168 49.0L174 46.5L180 44.8L186 44.0L192 44.3L198 45.5L204 47.7L210 50.6L216 54.1L222 58.0L228 62.0L234 65.9L240 69.4L246 72.3L252 74.5L258 75.7L264 76.0L270 75.2L276 73.5L282 71.0L288 67.7L294 64.0L300 60.0M0 62.0L6 58.8L12 56.3L18 54.7L24 54.0L30 54.3L36 55.7L42 57.9L48 60.9L54 64.4L60 68.3L66 72.3L72 76.2L78 79.7L84 82.5L90 84.6L96 85.8L102 85.9L108 85.1L114 83.3L120 80.7L126 77.4L132 73.7L138 69.7L144 65.7L150 62.0L156 58.8L162 56.3L168 54.7L174 54.0L180 54.3L186 55.7L192 57.9L198 60.9L204 64.4L210 68.3L216 72.3L222 76.2L228 79.7L234 82.5L240 84.6L246 85.8L252 85.9L258 85.1L264 83.3L270 80.7L276 77.4L282 73.7L288 69.7L294 65.7L300 62.0M0 66.1L6 64.6L12 64.0L18 64.4L24 65.8L30 68.1L36 71.1L42 74.7L48 78.7L54 82.7L60 86.5L66 89.9L72 92.7L78 94.7L84 95.8L90 95.9L96 95.0L102 93.1L108 90.5L114 87.1L120 83.3L126 79.3L132 75.4L138 71.7L144 68.6L150 66.1L156 64.6L162 64.0L168 64.4L174 65.8L180 68.1L186 71.1L192 74.7L198 78.7L204 82.7L210 86.5L216 89.9L222 92.7L228 94.7L234 95.8L240 95.9L246 95.0L252 93.1L258 90.5L264 87.1L270 83.3L276 79.3L282 75.4L288 71.7L294 68.6L300 66.1M0 74.0L6 74.5L12 76.0L18 78.3L24 81.4L30 85.1L36 89.0L42 93.0L48 96.8L54 100.2L60 102.9L66 104.9L72 105.9L78 105.9L84 104.9L90 102.9L96 100.2L102 96.8L108 93.0L114 89.0L120 85.1L126 81.4L132 78.3L138 76.0L144 74.5L150 74.0L156 74.5L162 76.0L168 78.3L174 81.4L180 85.1L186 89.0L192 93.0L198 96.8L204 100.2L210 102.9L216 104.9L222 105.9L228 105.9L234 104.9L240 102.9L246 100.2L252 96.8L258 93.0L264 89.0L270 85.1L276 81.4L282 78.3L288 76.0L294 74.5L300 74.0M0 86.1L6 88.6L12 91.7L18 95.4L24 99.3L30 103.3L36 107.1L42 110.5L48 113.1L54 115.0L60 115.9L66 115.8L72 114.7L78 112.7L84 109.9L90 106.5L96 102.7L102 98.7L108 94.7L114 91.1L120 88.1L126 85.8L132 84.4L138 84.0L144 84.6L150 86.1L156 88.6L162 91.7L168 95.4L174 99.3L180 103.3L186 107.1L192 110.5L198 113.1L204 115.0L210 115.9L216 115.8L222 114.7L228 112.7L234 109.9L240 106.5L246 102.7L252 98.7L258 94.7L264 91.1L270 88.1L276 85.8L282 84.4L288 84.0L294 84.6L300 86.1M0 102.0L6 105.7L12 109.7L18 113.7L24 117.4L30 120.7L36 123.3L42 125.1L48 125.9L54 125.8L60 124.6L66 122.5L72 119.7L78 116.2L84 112.3L90 108.3L96 104.4L102 100.9L108 97.9L114 95.7L120 94.3L126 94.0L132 94.7L138 96.3L144 98.8L150 102.0L156 105.7L162 109.7L168 113.7L174 117.4L180 120.7L186 123.3L192 125.1L198 125.9L204 125.8L210 124.6L216 122.5L222 119.7L228 116.2L234 112.3L240 108.3L246 104.4L252 100.9L258 97.9L264 95.7L270 94.3L276 94.0L282 94.7L288 96.3L294 98.8L300 102.0M0 120.0L6 124.0L12 127.7L18 131.0L24 133.5L30 135.2L36 136.0L42 135.7L48 134.5L54 132.3L60 129.4L66 125.9L72 122.0L78 118.0L84 114.1L90 110.6L96 107.7L102 105.5L108 104.3L114 104.0L120 104.8L126 106.5L132 109.0L138 112.3L144 116.0L150 120.0L156 124.0L162 127.7L168 131.0L174 133.5L180 135.2L186 136.0L192 135.7L198 134.5L204 132.3L210 129.4L216 125.9L222 122.0L228 118.0L234 114.1L240 110.6L246 107.7L252 105.5L258 104.3L264 104.0L270 104.8L276 106.5L282 109.0L288 112.3L294 116.0L300 120.0M0 138.0L6 141.2L12 143.7L18 145.3L24 146.0L30 145.7L36 144.3L42 142.1L48 139.1L54 135.6L60 131.7L66 127.7L72 123.8L78 120.3L84 117.5L90 115.4L96 114.2L102 114.1L108 114.9L114 116.7L120 119.3L126 122.6L132 126.3L138 130.3L144 134.3L150 138.0L156 141.2L162 143.7L168 145.3L174 146.0L180 145.7L186 144.3L192 142.1L198 139.1L204 135.6L210 131.7L216 127.7L222 123.8L228 120.3L234 117.5L240 115.4L246 114.2L252 114.1L258 114.9L264 116.7L270 119.3L276 122.6L282 126.3L288 130.3L294 134.3L300 138.0M0 153.9L6 155.4L12 156.0L18 155.6L24 154.2L30 151.9L36 148.9L42 145.3L48 141.3L54 137.3L60 133.5L66 130.1L72 127.3L78 125.3L84 124.2L90 124.1L96 125.0L102 126.9L108 129.5L114 132.9L120 136.7L126 140.7L132 144.6L138 148.3L144 151.4L150 153.9L156 155.4L162 156.0L168 155.6L174 154.2L180 151.9L186 148.9L192 145.3L198 141.3L204 137.3L210 133.5L216 130.1L222 127.3L228 125.3L234 124.2L240 124.1L246 125.0L252 126.9L258 129.5L264 132.9L270 136.7L276 140.7L282 144.6L288 148.3L294 151.4L300 153.9' fill='none' stroke='gray' stroke-opacity='.16' stroke-width='.7'/%3E%3C/svg%3E");color:var(--ink);border-top:6px solid var(--ink);box-shadow:inset 0 2px 0 var(--bg),inset 0 3px 0 var(--ink)}
+.mast .site{max-width:none;font-size:14px;font-weight:600;margin:0 0 var(--l);padding-bottom:var(--s);border-bottom:1px solid var(--ink);display:flex;justify-content:space-between;gap:var(--m);flex-wrap:wrap}
+.mast .site span+span{font-weight:400;color:var(--ink2)}
+.mast h1{max-width:20ch}
+.mast .lede{margin:0;max-width:56ch}
+.mast+.tabs,.mast+.band{border-top:1px solid var(--ink)}
 /* questionnaire */
 .wizgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--xl)}
 .steplist{display:none;list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
 .steplist button{display:flex;gap:var(--m);align-items:baseline;width:100%;text-align:left;border:0;border-bottom:1px solid var(--rule);border-radius:0;background:none;padding:var(--s) 0;color:var(--ink2)}
-.steplist .n{font-family:var(--serif);font-size:20px;width:1.2em}
+.steplist .n{font-weight:800;font-size:18px;width:1.2em;font-variant-numeric:tabular-nums}
 .steplist [aria-current=step]{color:var(--ink);font-weight:600}
-.steplist [aria-current=step] .n{color:var(--acc)}
+
 .steplist button:hover{color:var(--ink)}
 @media(min-width:900px){.wizgrid{grid-template-columns:220px minmax(0,760px)}.steplist{display:block}.wizprog{display:none}}
 .progress{height:2px;background:var(--rule);margin:0 0 var(--s)}
 .progress i{display:block;height:100%;background:var(--acc)}
 .wizbox{border-top:1px solid var(--ink);padding-top:var(--s)}
 fieldset{border:0;margin:0;padding:0}
-legend{font-size:clamp(26px,3vw,30px);padding:0;margin-bottom:var(--s)}
+legend{font-size:clamp(26px,3vw,32px);padding:0;margin-bottom:var(--s)}
 .field{display:grid;grid-template-columns:minmax(0,1fr) minmax(120px,200px);gap:var(--s) var(--l);align-items:center;padding:var(--m) 0;border-bottom:1px solid var(--rule)}
 .field label{font-size:16px;line-height:1.35}
 .field small{display:block;font-size:14px;color:var(--ink2);margin-top:2px}
 .field details.help{grid-column:1/-1;font-size:14px;color:var(--ink2)}
-.field details.help summary{min-height:32px;font-weight:500;color:var(--acc);font-size:14px}
+.field details.help summary{min-height:44px;font-weight:500;color:var(--ink);font-size:14px;text-decoration:underline;text-underline-offset:3px}
 .field details.help p{margin:0 0 var(--xs)}
 .pair{display:flex;gap:var(--xs)}.pair input{flex:1 1 55%}.pair select{flex:1 1 45%;padding-inline:6px}
 .check{display:flex;gap:var(--s);align-items:flex-start;padding:var(--m) 0;border-bottom:1px solid var(--rule);line-height:1.35}
@@ -87,9 +95,9 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
 /* onglets */
 .tabs{position:sticky;top:0;z-index:12;background:var(--bg);border-bottom:1px solid var(--rule);padding-left:max(5vw,var(--m));padding-right:max(5vw,var(--m))}
 .tabs .wrap{display:flex;gap:var(--xs);overflow-x:auto;scrollbar-width:none}
-[role=tab]{flex:none;border:0;border-bottom:2px solid transparent;border-radius:0;background:none;padding:14px var(--s) 12px;font-weight:500;color:var(--ink2)}
+[role=tab]{flex:none;border:0;border-bottom:3px solid transparent;border-radius:0;background:none;padding:14px var(--s) 12px;font-weight:500;color:var(--ink2)}
 [role=tab]:first-child{padding-left:0}
-[role=tab][aria-selected=true]{color:var(--ink);border-bottom-color:var(--ink)}
+[role=tab][aria-selected=true]{color:var(--ink);font-weight:700;border-bottom-color:var(--ink)}
 [role=tab]:hover{color:var(--ink);border-color:transparent;border-bottom-color:var(--rule)}
 [role=tab][aria-selected=true]:hover{border-bottom-color:var(--ink)}
 /* résultats */
@@ -103,7 +111,7 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
 .chead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 var(--l);border-top:1px solid var(--ink)}
 .legend{display:flex;flex-wrap:wrap;gap:var(--xs) var(--m);font-size:14px;padding:var(--s) 0}
 .legend span{display:inline-flex;align-items:center;gap:var(--s)}
-.sw{width:16px;height:3px;flex:none;display:inline-block}
+.sw{width:18px;height:3px;flex:none;display:inline-block}
 .chartbox{position:relative}
 .chart{width:100%;height:360px;display:block;touch-action:pan-y}
 .tip{position:absolute;pointer-events:none;background:var(--bg);border:1px solid var(--ink);padding:var(--s) 10px;font-size:13px;display:none;min-width:200px;z-index:2}
@@ -111,7 +119,7 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
 .tip i{display:inline-block;width:12px;height:3px;margin-right:6px;vertical-align:middle}
 .fig{padding:var(--s) 0 var(--m);border-top:1px solid var(--ink)}
 .fig .k{display:flex;align-items:center;gap:var(--s);font-weight:600;font-size:15px}
-.fig .v{font-size:clamp(34px,4vw,44px);line-height:1.05;margin:var(--xs) 0;font-variant-numeric:lining-nums tabular-nums}
+.fig .v{font-size:clamp(36px,4vw,46px);line-height:1;margin:var(--xs) 0;font-variant-numeric:lining-nums tabular-nums}
 .fig .d{font-size:14px;font-weight:600}
 .fig ul{list-style:none;padding:0;margin:var(--s) 0 0;font-size:14px}
 .fig li{display:flex;justify-content:space-between;gap:var(--s);margin:0;padding:2px 0;max-width:none}
@@ -123,11 +131,11 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
 /* paramètres */
 .params{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0 var(--xl);margin-top:var(--s)}
 .params fieldset{border-top:1px solid var(--rule);padding:var(--m) 0}
-.params legend{font-size:20px;float:left;width:100%;margin-bottom:var(--xs)}
+.params legend{font-size:19px;font-weight:700;letter-spacing:-0.01em;float:left;width:100%;margin-bottom:var(--xs)}
 .params fieldset>:not(legend){clear:both}
 fieldset>.sum{display:none}
 #results .params legend{cursor:pointer;display:flex;justify-content:space-between;align-items:baseline;gap:var(--s)}
-#results .params legend::after{content:'Modifier';font-family:var(--sans);font-size:14px;color:var(--acc);text-decoration:underline;text-underline-offset:3px}
+#results .params legend::after{content:'Modifier';font-family:var(--sans);font-size:14px;font-weight:500;letter-spacing:0;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 #results .params fieldset.open legend::after{content:'Fermer'}
 #results .params fieldset:not(.open)>:not(legend):not(.sum){display:none}
 #results .params fieldset:not(.open)>.sum{display:block;clear:both;font-size:14px;color:var(--ink2);margin:0}
@@ -151,7 +159,7 @@ thead th{font-size:13px;color:var(--ink2);font-weight:500;border-bottom:1px soli
 ul{padding-left:20px;margin:0}li{margin-bottom:var(--s);max-width:72ch}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:var(--l) var(--xl)}
 @media(max-width:760px){.chart{height:290px}.field{grid-template-columns:minmax(0,1fr)}.segbar{display:grid;grid-auto-flow:row;grid-template-columns:1fr 1fr;width:100%}}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--ink2)}.stack td:empty{display:none}.stack td:first-child{width:auto;padding-inline-start:0;font-family:var(--serif);font-weight:400;font-size:19px}.stack td:first-child::before{display:none}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--ink2)}.stack td:empty{display:none}.stack td:first-child{width:auto;padding-inline-start:0;font-weight:700;font-size:18px}.stack td:first-child::before{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -167,7 +175,7 @@ ul{padding-left:20px;margin:0}li{margin-bottom:var(--s);max-width:72ch}
 <div class="wizgrid">
 <nav aria-label="Étapes"><ol class="steplist" id="stepList"></ol></nav>
 <div class="wizbox">
- <div class="wizprog"><p class="note" id="stepLabel" style="margin:0 0 6px"></p>
+ <div class="wizprog"><p class="note" id="stepLabel" style="margin:0 0 var(--s)"></p>
  <div class="progress"><i id="progBar"></i></div></div>
  <div id="wizHost"></div>
  <div class="wnav"><button type="button" id="prev">Retour</button><button type="button" id="next" class="main">Continuer</button></div>
@@ -195,7 +203,7 @@ ul{padding-left:20px;margin:0}li{margin-bottom:var(--s);max-width:72ch}
   <div>
    <div class="chead"><div class="legend" id="legend"></div>
     <div class="toggles"><span role="group" aria-label="Personne" class="toggles" id="who"></span><span role="group" aria-label="Unité" class="toggles"><button type="button" id="u-an" aria-pressed="false">Par an</button><button type="button" id="u-mois" aria-pressed="true">Par mois</button></span></div></div>
-   <div class="chartbox"><h3 id="chartTitle" style="margin:10px 0 0"></h3><svg id="chart" class="chart" role="img" aria-label="Revenu net selon les trois scénarios"></svg><div class="tip" id="tip"></div></div>
+   <div class="chartbox"><h3 id="chartTitle" class="mt" style="margin-bottom:0"></h3><svg id="chart" class="chart" role="img" aria-label="Revenu net selon les trois scénarios"></svg><div class="tip" id="tip"></div></div>
   </div>
   <div class="figs" id="kpis"></div>
  </div>
@@ -205,7 +213,7 @@ ul{padding-left:20px;margin:0}li{margin-bottom:var(--s);max-width:72ch}
    <h3>Partager avec vos proches</h3>
    <p class="note">Le lien contient vos paramètres, salaires et trimestres compris ; aucun serveur ne les reçoit. Envoyez-le seulement à des proches.</p>
    <div class="check"><input id="shareNames" type="checkbox"><label for="shareNames">Inclure les prénoms</label></div>
-   <label for="shareUrl" class="note" style="display:block;margin-top:10px">Lien à envoyer</label>
+   <label for="shareUrl" class="note mt" style="display:block">Lien à envoyer</label>
    <input id="shareUrl" type="text" readonly>
    <div class="seg"><button type="button" id="shareCopy" class="main">Copier le lien</button><button type="button" id="shareNative" class="hidden">Envoyer par…</button><a id="shareMail" class="btnlink" href="#">Par e-mail</a></div>
    <p class="note" id="shareMsg" role="status" aria-live="polite"></p>
@@ -242,7 +250,7 @@ ul{padding-left:20px;margin:0}li{margin-bottom:var(--s);max-width:72ch}
 <tr><td>Fonction publique</td><td>Point d'indice gelé depuis 2023</td><td>Point d'indice +10 %, puis indexé sur l'inflation</td><td>Pas d'engagement</td></tr>
 <tr><td>CSG et santé</td><td>CSG 9,2 % sur les salaires, 8,3 % sur les pensions ; mutuelle à payer</td><td>CSG progressive (barème jamais publié) ; « 100 % Sécu » : soins remboursés à 100 %, mutuelles intégrées</td><td>TVA à 5,5 % sur l'énergie et les carburants (programme 2022)</td></tr>
 </tbody></table></div>
- <h2 style="margin-top:40px">CSG progressive : les hypothèses de la simulation</h2>
+ <h2 class="gap">CSG progressive : les hypothèses de la simulation</h2>
  <p>LFI n'a jamais publié de barème : le programme 2022 parlait de 14 tranches, le simulateur du mouvement en utilisait 5, et le programme 2027 annonce une « part progressive selon les revenus ». Ces trois barèmes sont donc des hypothèses construites pour la simulation, pas des propositions du parti. Comme l'annonce LFI, ils allègent la CSG des revenus modestes et moyens et l'alourdissent pour les plus élevés. Taux marginaux par personne, sur le revenu brut mensuel (salaire ou pension), à la place de la CSG actuelle de 9,2 % (8,3 % sur les pensions).</p>
  <div class="scroll"><table class="prog num"><thead><tr><th>Revenu brut mensuel</th><th>Favorable</th><th>Central (par défaut)</th><th>Sévère (test de risque)</th></tr></thead><tbody>
 <tr><td>Jusqu'à 1 500 €</td><td>3 %</td><td>4 %</td><td>5 %</td></tr><tr><td>1 500 à 3 000 €</td><td>6 %</td><td>7 %</td><td>8 %</td></tr><tr><td>3 000 à 5 000 €</td><td>9,2 %</td><td>9,2 %</td><td>10,5 %</td></tr><tr><td>5 000 à 8 000 €</td><td>12 %</td><td>13 %</td><td>16 %</td></tr><tr><td>Au-delà de 8 000 €</td><td>15 %</td><td>18 %</td><td>25 %</td></tr>
@@ -270,13 +278,13 @@ ul{padding-left:20px;margin:0}li{margin-bottom:var(--s);max-width:72ch}
 <li>Les programmes restent flous sur des points importants : calendrier, paliers RN, barème LFI exact, CSG progressive, retraites complémentaires (supposées alignées sur la retraite de base).</li>
 <li>Outil indicatif et indépendant, sans lien avec un parti. Il ne remplace ni un relevé de carrière officiel ni le conseil d'un professionnel.</li>
 </ul>
- <h2 style="margin-top:28px">Sources</h2>
+ <h2 class="gap">Sources</h2>
 <ul class="note">
 <li><a href="https://melenchon2027.fr/programme/livre/">Programme LFI 2027</a> · <a href="https://lessentieldeleco.fr/9727-programme-de-melenchon-ce-qui-changerait-pour-votre-salaire-vos-impots-et-votre-retraite/">L'Essentiel de l'Éco</a> · <a href="https://www.moneyvox.fr/impot/actualites/98545/impot-sur-les-revenus-14-nouvelles-tranches-pour-le-bareme-ca-change-quoi">MoneyVox</a></li>
 <li><a href="https://www.publicsenat.fr/actualites/politique/presidentielle-2027-que-contient-la-reforme-des-retraites-presentee-par-marine-le-pen">Public Sénat : réforme des retraites RN</a> · <a href="https://mlafrance.fr/programme">Programme RN 2022</a></li>
 <li><a href="https://www.vie-publique.fr/loi/300445-loi-de-financement-de-la-securite-sociale-2026-retraites-lfss">Vie publique : suspension de la réforme 2023</a> · <a href="https://retraitesdeletat.gouv.fr/actif/le-calcul-de-ma-retraite/la-majoration-pour-enfants">Service des retraites de l'État</a></li>
 </ul>
- <p class="note" style="margin-top:12px">Outil indépendant, sans lien avec un parti. Version de décembre 2026.</p>
+ <p class="note mt">Outil indépendant, sans lien avec un parti. Version de décembre 2026.</p>
  </div></div>
 </div>
 
@@ -286,7 +294,7 @@ ul{padding-left:20px;margin:0}li{margin-bottom:var(--s);max-width:72ch}
 <div class="sidehead"><div><h2 id="sideTitle">Vos paramètres</h2><p class="note" id="miniTot" style="margin:2px 0 0"></p></div><button type="button" id="sideClose" class="main">Voir les résultats</button></div>
 <div id="paramWrap">
 <div id="paramHost" class="params"></div>
-<div class="seg" style="margin-top:16px"><button type="button" id="restart">Reprendre le questionnaire</button><button type="button" id="reset">Effacer et recommencer</button></div>
+<div class="seg"><button type="button" id="restart">Reprendre le questionnaire</button><button type="button" id="reset">Effacer et recommencer</button></div>
 </div>
 </aside></div>
 <button type="button" id="fab" class="main" aria-controls="side" aria-expanded="false">Modifier mes paramètres</button>
@@ -383,11 +391,12 @@ function Model(S){
 }
 /*END*/
 
-const SC=[{id:'BASE',name:'Loi actuelle',c:'var(--s1)'},{id:'LFI',name:'LFI',c:'var(--s2)'},{id:'RN',name:'RN',c:'var(--s3)'}];
+const SC=[{id:'BASE',name:'Loi actuelle',c:'var(--s1)',dash:'6 4'},{id:'LFI',name:'LFI',c:'var(--s2)'},{id:'RN',name:'RN',c:'var(--s3)'}];
 const STRAT=[['early','Le plus tôt possible','Chacun part dès qu\'une pension peut être versée, même réduite.'],
  ['full','Pension complète','Chacun part dès que sa pension n\'est plus réduite : tous ses trimestres, ou 67 ans. LFI en demande 160 ; avant, la pension est au prorata.'],
  ['same','À âge égal','Même âge dans les trois scénarios, celui de la pension complète actuelle : seul l\'effet des programmes change.'],
  ['manual','Mon âge','Vous choisissez les âges de chacun, scénario par scénario.']];
+const swS=s=>s.dash?`background:repeating-linear-gradient(90deg,${s.c} 0 6px,transparent 6px 9px)`:`background:${s.c}`;
 const MONTHS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
 const DEF={couple:'2',kids:2,kidsCharge:1,kidsUntil:2031,
  p0_name:'Vous',p0_sex:'h',p0_bYear:1975,p0_bMonth:'5',p0_status:'prive',p0_start:22,p0_q:110,p0_brut:3800,p0_primesM:0,p0_bonus:3000,p0_growth:0.5,p0_sam:0,p0_pts:0,
@@ -411,9 +420,9 @@ function shareLink(names){const o={};for(const k in st){if(!okKey(k))continue;if
 const save=()=>{if(SHARED)return;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const $=id=>document.getElementById(id);
 const nf=new Intl.NumberFormat('fr-FR',{maximumFractionDigits:0});
-const eur=v=>nf.format(Math.round(v))+' €';
-const k=v=>nf.format(Math.round(v/1000))+' k€';
-const sk=v=>(v>=0?'+':'−')+nf.format(Math.abs(Math.round(v/1000)))+' k€';
+const eur=v=>nf.format(Math.round(v))+'\u00a0€';
+const k=v=>nf.format(Math.round(v/1000))+'\u00a0k€';
+const sk=v=>(v>=0?'+':'−')+nf.format(Math.abs(Math.round(v/1000)))+'\u00a0k€';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const nm=i=>esc(st['p'+i+'_name']||(i?'Conjoint':'Vous'));
 
@@ -515,7 +524,7 @@ function showWizard(){
 }
 function depTable(){
  const M=Model(st),ppl=persons();
- $('depTable').innerHTML=`<thead><tr><th>Scénario</th>${ppl.map((P,i)=>`<th>${nm(i)}</th>`).join('')}</tr></thead><tbody>`+SC.map(s=>`<tr><td><span class="sw" style="background:${s.c};margin-right:8px"></span>${s.name}</td>${ppl.map(P=>{const e=M.earliest(P,s.id),f=M.fullAge(P,s.id);return `<td>${e===f?`${e} ans, pension complète`:`dès ${e} ans${s.id==='LFI'?' sans décote':''}, pension complète à ${f} ans`}</td>`}).join('')}</tr>`).join('')+'</tbody>';
+ $('depTable').innerHTML=`<thead><tr><th>Scénario</th>${ppl.map((P,i)=>`<th>${nm(i)}</th>`).join('')}</tr></thead><tbody>`+SC.map(s=>`<tr><td><span class="sw" style="${swS(s)};margin-right:8px"></span>${s.name}</td>${ppl.map(P=>{const e=M.earliest(P,s.id),f=M.fullAge(P,s.id);return `<td>${e===f?`${e} ans, pension complète`:`dès ${e} ans${s.id==='LFI'?' sans décote':''}, pension complète à ${f} ans`}</td>`}).join('')}</tr>`).join('')+'</tbody>';
 }
 $('stepList').addEventListener('click',e=>{const b=e.target.closest('button[data-step]');if(!b)return;readInputs();st.step=+b.dataset.step;showWizard();$('wizHost').querySelector('legend')?.scrollIntoView({block:'nearest'})});
 $('prev').addEventListener('click',()=>{readInputs();st.step=Math.max(0,st.step-1);showWizard();window.scrollTo({top:0})});
@@ -547,13 +556,13 @@ function update(){
  $('kpis').innerHTML=SC.map(s=>{const pl=plans[s.id],d=tot[s.id]-base;
   const ret=pl.rows.filter(r=>r.y>=Math.max(...pl.plan.map(p=>p.cY)));
   const retM=ret.length?ret.reduce((a,r)=>a+r.dispo,0)/ret.length/12:0;
-  return `<div class="fig"><div class="k"><i class="sw" style="background:${s.c}"></i>${s.name}</div>
+  return `<div class="fig"><div class="k"><i class="sw" style="${swS(s)}"></i>${s.name}</div>
   <div class="v">${k(tot[s.id])}</div><div class="d">${s.id==='BASE'?'Cumul '+Y0+'–'+endY+', référence':sk(d)+' par rapport à la loi actuelle'}</div>
   <ul><li class="red">Départ, puis pension nette par mois</li>${pl.plan.map((p,i)=>`<li><span>${nm(i)}</span><span>${p.a} ans · ${eur(p.pn/12)}</span></li>${p.cY>p.sY?`<li class="red">pension versée en ${p.cY}</li>`:''}${p.D<p.Dref?`<li class="red">pension réduite : ${p.D} trimestres sur ${p.Dref}</li>`:''}`).join('')}
   <li><span>Foyer retraité</span><span>${eur(retM)} par mois</span></li></ul></div>`}).join('');
 $('miniTot').textContent=SC.map(s=>`${s.name} ${k(tot[s.id])}`).join(' · ');
  const best=SC.reduce((a,b)=>tot[b.id]>tot[a.id]?b:a);
- const foyer=ppl.length>1?'votre foyer':'vous';const amt=v=>nf.format(Math.round(Math.abs(v)/1000)*1000)+' €';
+ const foyer=ppl.length>1?'votre foyer':'vous';const amt=v=>nf.format(Math.round(Math.abs(v)/1000)*1000)+'\u00a0€';
  $('verdict').textContent=best.id==='BASE'?`La loi actuelle ${ppl.length>1?'laisse à votre foyer':'vous laisse'} le plus de revenus d'ici ${endY}`:`Avec ${best.id==='LFI'?'le programme LFI':'le programme RN'}, ${foyer} ${ppl.length>1?'garde':'gardez'} ${amt(tot[best.id]-base)} de plus d'ici ${endY}`;
  const other=SC.filter(x=>x.id!=='BASE'&&x.id!==best.id).map(x=>`${x.name} : ${sk(tot[x.id]-base)}`);
  $('resSub').textContent=`Revenus nets cumulés de ${Y0} à ${endY}, après impôt, CSG et mutuelle, en euros d'aujourd'hui, comparés à la loi actuelle (${k(base)}).`+(best.id!=='BASE'&&other.length?` ${other[0]}.`:best.id==='BASE'?` ${SC.filter(x=>x.id!=='BASE').map(x=>`${x.name} : ${sk(tot[x.id]-base)}`).join(' ; ')}.`:'');
@@ -574,7 +583,7 @@ function render(){
  $('ytHead').innerHTML=`<tr><th>Année</th>${ppl.map((P,i)=>`<th>${nm(i)}</th>`).join('')}<th>Impôt sur le revenu</th><th>Santé</th><th>Loyers nets</th><th>Foyer</th></tr>`;
  $('yt').innerHTML=rows.map(r=>`<tr><td>${r.y}</td>${r.per.map(q=>`<td>${eur((q.net+q.aspa)/d)}<br><span class="note">${q.tag}</span></td>`).join('')}<td>${eur(r.ir/d)}</td><td>${eur(r.mut/d)}</td><td>${eur(r.rent/d)}</td><td><b>${eur(r.dispo/d)}</b></td></tr>`).join('');
  document.querySelectorAll('#tabSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===tabSc));
- $('legend').innerHTML=SC.map(s=>`<span><i class="sw" style="background:${s.c}"></i>${s.name}</span>`).join('');
+ $('legend').innerHTML=SC.map(s=>`<span><i class="sw" style="${swS(s)}"></i>${s.name}</span>`).join('');
  draw();
 }
 // ---------- chart ----------
@@ -595,7 +604,7 @@ function draw(){
  for(let v=lo;v<=hi+step/2;v+=step)g+=`<line x1="${mm.l}" x2="${W-mm.r}" y1="${yy(v)}" y2="${yy(v)}" stroke="${v===0?'var(--axis)':'var(--grid)'}"/><text x="${mm.l-8}" y="${yy(v)+4}" text-anchor="end" font-size="12" fill="var(--ink2)">${lab(v)}</text>`;
  const span=y1-y0,xs=span>40?10:span>20?(W<520?10:5):(W<520?5:2);
  for(let y=y0;y<=y1;y++)if((y-y0)%xs===0)g+=`<text x="${x(y)}" y="${Hh-8}" text-anchor="middle" font-size="12" fill="var(--ink2)">${y}</text>`;
- for(const s of series)g+=`<path d="${s.pts.map((r,i)=>(i?'L':'M')+x(r.y).toFixed(1)+','+yy(r.v).toFixed(1)).join('')}" fill="none" stroke="${s.c}" stroke-width="2" stroke-linejoin="round"/>`;
+ for(const s of series)g+=`<path d="${s.pts.map((r,i)=>(i?'L':'M')+x(r.y).toFixed(1)+','+yy(r.v).toFixed(1)).join('')}" fill="none" stroke="${s.c}" stroke-width="${s.dash?2:2.25}"${s.dash?` stroke-dasharray="${s.dash}"`:''} stroke-linejoin="round"/>`;
  if(mr>40){const ends=series.map(s=>({n:s.name,y:yy(s.pts[s.pts.length-1].v)})).sort((a,b)=>a.y-b.y);for(let i=1;i<ends.length;i++)if(ends[i].y-ends[i-1].y<16)ends[i].y=ends[i-1].y+16;for(const e of ends)g+=`<text x="${W-mr+8}" y="${e.y+4}" font-size="13" fill="var(--ink)">${esc(e.n)}</text>`}
  g+=`<line class="xh" y1="${mm.t}" y2="${Hh-mm.b}" stroke="var(--ink2)" stroke-dasharray="3 3" visibility="hidden"/>`+series.map((s,i)=>`<circle class="dot" data-i="${i}" r="5" fill="${s.c}" stroke="var(--panel)" stroke-width="2" visibility="hidden"/>`).join('');
  svg.setAttribute('viewBox',`0 0 ${W} ${Hh}`);svg.innerHTML=g;geo={x,yy,mm,W,y0,y1,series,d};
@@ -609,7 +618,7 @@ function hover(ev){
  const ppl=persons();
  const head=`${y} · `+ppl.map((P,i)=>`${esc(st['p'+i+'_name'])} ${y-P.bYear} ans`).join(', ');
  const rows=series.map(s=>({s,r:s.pts.find(q=>q.y===y)})).sort((a,b)=>b.r.v-a.r.v);
- tip.innerHTML=`<b>${head}</b>`+rows.map(({s,r})=>`<div><span><i style="background:${s.c}"></i>${esc(s.name)}</span><span>${eur(r.v)}</span></div>`).join('')+`<div class="note" style="margin-top:4px">${d===12?'par mois':'par an'}</div>`;
+ tip.innerHTML=`<b>${head}</b>`+rows.map(({s,r})=>`<div><span><i style="${swS(s)}"></i>${esc(s.name)}</span><span>${eur(r.v)}</span></div>`).join('')+`<div class="note" style="margin-top:4px">${d===12?'par mois':'par an'}</div>`;
  tip.style.display='block';const box=svg.parentElement.getBoundingClientRect(),tw=tip.offsetWidth;let left=ev.clientX-box.left+14;if(left+tw>box.width-8)left=ev.clientX-box.left-tw-14;
  tip.style.left=Math.max(8,left)+'px';tip.style.top=(rc.top-box.top+12)+'px';
 }

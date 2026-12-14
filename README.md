@@ -15,7 +15,7 @@ Ouvrir `index.html` dans un navigateur. Aucune installation ni compilation n'est
 
 ## Direction artistique
 
-Voir [DESIGN.md](DESIGN.md) : la direction « bulletin officiel » et la liste des tics d'interface générée par IA à éviter.
+Voir [DESIGN.md](DESIGN.md) : la direction « la une » (presse imprimée, encre noire, couleur réservée aux courbes), les empreintes d'interfaces générées par IA à éviter et la vérification avant publication. Dans Claude Code, le skill `.claude/skills/design-simulateur` fait appliquer ces règles.
 
 ## Hypothèses
 
