@@ -163,9 +163,10 @@ details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;alig
 <tr><td>CSG et santé</td><td>CSG 9,2 % sur les salaires, 8,3 % sur les pensions ; mutuelle à payer</td><td>CSG progressive (barème jamais publié) ; « 100 % Sécu » : soins remboursés à 100 %, mutuelles intégrées</td><td>TVA à 5,5 % sur l'énergie et les carburants (programme 2022)</td></tr>
 </tbody></table></div>
 <h2 style="margin-top:36px">CSG progressive : les hypothèses de la simulation</h2>
-<p>LFI n'a jamais publié de barème. Ces deux barèmes sont donc des hypothèses construites pour mesurer le risque, pas des propositions du parti. Taux marginaux par personne, sur le revenu brut mensuel (salaire ou pension), à la place de la CSG actuelle.</p>
-<div class="scroll"><table class="prog"><thead><tr><th>Revenu brut mensuel</th><th>Barème modéré</th><th>Barème fort (prudent)</th></tr></thead><tbody>
-<tr><td>Jusqu'à 2 000 €</td><td>6 %</td><td>5 %</td></tr><tr><td>2 000 à 4 000 €</td><td>9,2 %</td><td>9,2 %</td></tr><tr><td>4 000 à 6 000 €</td><td>11 %</td><td>13 %</td></tr><tr><td>6 000 à 10 000 €</td><td>13 %</td><td>18 %</td></tr><tr><td>Au-delà de 10 000 €</td><td>16 %</td><td>25 %</td></tr></tbody></table></div>
+<p>LFI n'a jamais publié de barème : le programme 2022 parlait de 14 tranches, le simulateur du mouvement en utilisait 5, et le programme 2027 annonce une « part progressive selon les revenus ». Ces trois barèmes sont donc des hypothèses construites pour la simulation, pas des propositions du parti. Comme l'annonce LFI, ils allègent la CSG des revenus modestes et moyens et l'alourdissent pour les plus élevés. Taux marginaux par personne, sur le revenu brut mensuel (salaire ou pension), à la place de la CSG actuelle de 9,2 % (8,3 % sur les pensions).</p>
+<div class="scroll"><table class="prog num"><thead><tr><th>Revenu brut mensuel</th><th>Favorable</th><th>Central (par défaut)</th><th>Sévère (test de risque)</th></tr></thead><tbody>
+<tr><td>Jusqu'à 1 500 €</td><td>3 %</td><td>4 %</td><td>5 %</td></tr><tr><td>1 500 à 3 000 €</td><td>6 %</td><td>7 %</td><td>8 %</td></tr><tr><td>3 000 à 5 000 €</td><td>9,2 %</td><td>9,2 %</td><td>10,5 %</td></tr><tr><td>5 000 à 8 000 €</td><td>12 %</td><td>13 %</td><td>16 %</td></tr><tr><td>Au-delà de 8 000 €</td><td>15 %</td><td>18 %</td><td>25 %</td></tr>
+<tr><td>On paie plus qu'aujourd'hui au-delà de</td><td>9 000 € brut/mois</td><td>7 900 € brut/mois</td><td>5 800 € brut/mois</td></tr></tbody></table></div>
 </div></div>
 
 <div class="band"><div class="wrap two">
@@ -211,7 +212,7 @@ const CUR=[[0,0],[11600,.11],[29579,.30],[84577,.41],[181917,.45]];
 const LK=10653/10292,LR=[0,.05,.10,.15,.20,.25,.30,.35,.40,.45,.50,.55,.60,.70];
 const LFI=[0,10292,15438,20584,27789,30876,33964,38081,44256,61752,102921,144089,267594,411683].map((t,i)=>[t*LK,LR[i]]);
 const MINV={BASE:[1043.59,1620.18],RN:[1043.59,1620.18],LFI:[1337,2005.5]};
-const CSGS={mod:[[0,.06],[2000,.092],[4000,.11],[6000,.13],[10000,.16]],forte:[[0,.05],[2000,.092],[4000,.13],[6000,.18],[10000,.25]]};
+const CSGS={douce:[[0,.03],[1500,.06],[3000,.092],[5000,.12],[8000,.15]],centre:[[0,.04],[1500,.07],[3000,.092],[5000,.13],[8000,.18]],forte:[[0,.05],[1500,.08],[3000,.105],[5000,.16],[8000,.25]]};
 function bar(q,b){let t=0;for(let i=0;i<b.length;i++){const s=b[i][0],hi=i+1<b.length?b[i+1][0]:1e18;if(q>s)t+=(Math.min(q,hi)-s)*b[i][1]}return t}
 function irQF(rni,parts,couple){rni=Math.max(0,rni);const bp=couple?2:1;const full=bar(rni/parts,CUR)*parts,ref=bar(rni/bp,CUR)*bp;let ir=Math.max(full,ref-QF*(parts-bp)*2);
  if(couple&&ir<3277)ir-=Math.max(0,1483-.4525*ir);else if(!couple&&ir<1982)ir-=Math.max(0,897-.4525*ir);return Math.max(0,ir)}
@@ -298,11 +299,11 @@ const DEF={couple:'2',kids:2,kidsCharge:1,kidsUntil:2031,
  p0_name:'Vous',p0_sex:'h',p0_bYear:1975,p0_bMonth:'5',p0_status:'prive',p0_start:22,p0_q:110,p0_brut:3800,p0_primesM:0,p0_bonus:3000,p0_growth:0.5,p0_sam:0,p0_pts:0,
  p1_name:'Votre conjoint',p1_sex:'f',p1_bYear:1977,p1_bMonth:'2',p1_status:'fp',p1_start:23,p1_q:92,p1_brut:2600,p1_primesM:600,p1_bonus:0,p1_growth:0.5,p1_sam:0,p1_pts:0,
  rent:0,rentIn:0,rentPer:'mois',rentReg:'bic',mutA:45,mutR:110,
- erosion:1,lfiPoint:10,lfiCsg:'forte',lfiSecu:true,rnDec:true,rnMajoH:'0',rnTva:true,endAge:80,
+ erosion:1,lfiPoint:10,lfiCsg:'centre',lfiSecu:true,rnDec:true,rnMajoH:'0',rnTva:true,endAge:80,
  strategy:'full',unit:'mois',who:'foyer',mode:'wizard',step:0};
 const KEY='simulateur-retraite-2027-v1';
 let st={...DEF};
-try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s){st={...DEF,...s};if(st.strategy==='opt')st.strategy='same';if(s.rent&&s.rentIn==null){st.rentIn=s.rent;st.rentPer='an'}}}catch(e){}
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s){st={...DEF,...s};if(st.strategy==='opt')st.strategy='same';if(!s.csgV2){st.lfiCsg='centre'}st.csgV2=1;if(s.rent&&s.rentIn==null){st.rentIn=s.rent;st.rentPer='an'}}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const $=id=>document.getElementById(id);
 const nf=new Intl.NumberFormat('fr-FR',{maximumFractionDigits:0});
@@ -354,7 +355,7 @@ const GROUPS=[
   fld('endAge','Simulation jusqu\'à','Âge de la première personne',sel('endAge',[['75','75 ans'],['80','80 ans'],['85','85 ans'],['90','90 ans']])),
   fld('erosion','Fonctionnaires : perte annuelle du point d\'indice','% par an, loi actuelle et RN',num('erosion',.25,0,5)),
   fld('lfiPoint','LFI : hausse du point d\'indice','%',num('lfiPoint',1,0,30)),
-  fld('lfiCsg','LFI : CSG progressive','Barème non publié : hypothèses détaillées plus bas',sel('lfiCsg',[['none','Non appliquée'],['mod','Barème modéré'],['forte','Barème fort (prudent)']])),
+  fld('lfiCsg','LFI : CSG progressive','Barème non publié : hypothèses détaillées plus bas',sel('lfiCsg',[['none','Non appliquée'],['douce','Barème favorable'],['centre','Barème central'],['forte','Barème sévère (test de risque)']])),
   chk('lfiSecu','LFI : « 100 % Sécu », plus de complémentaire santé à payer'),
   fld('rnMajoH','RN : majoration 3 enfants des pères','10 % aujourd\'hui',sel('rnMajoH',[['0','0 %'],['5','5 %'],['10','10 %']])),
   chk('rnDec','RN : décote renforcée à 5 % par trimestre manquant'),
@@ -386,7 +387,7 @@ function summaries(){
  const S={g_foyer:`${st.couple==='2'?'Couple':'Seul(e)'}, ${st.kids} enfant${st.kids>1?'s':''}${st.kidsCharge?`, ${st.kidsCharge} à charge jusqu'en ${st.kidsUntil}`:''}`,
   g_p0id:who(ppl[0],0),g_p0rev:rev(ppl[0]),g_p1:ppl[1]?who(ppl[1],1)+' · '+rev(ppl[1]):'',
   g_other:`Loyers ${eur(+st.rentIn)}/${st.rentPer==='mois'?'mois':'an'} · mutuelle ${eur(+st.mutA)} puis ${eur(+st.mutR)}/mois`,
-  g_hyp:`Jusqu'à ${st.endAge} ans · CSG LFI : ${({none:'non appliquée',mod:'modérée',forte:'forte'})[st.lfiCsg]} · 100 % Sécu ${st.lfiSecu?'oui':'non'} · décote RN ${st.rnDec?'5 %':'1,25 %'}`,
+  g_hyp:`Jusqu'à ${st.endAge} ans · CSG LFI : ${({none:'non appliquée',douce:'favorable',centre:'centrale',forte:'sévère'})[st.lfiCsg]} · 100 % Sécu ${st.lfiSecu?'oui':'non'} · décote RN ${st.rnDec?'5 %':'1,25 %'}`,
   g_man:SC.map(s=>s.name+' : '+ppl.map((P,i)=>(st['m_'+s.id+'_'+i]||'?')+' ans').join(' / ')).join(' · ')};
  for(const g in S){const e=$('sum_'+g);if(e)e.textContent=S[g]}
 }
