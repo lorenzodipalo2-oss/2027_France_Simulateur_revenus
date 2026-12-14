@@ -91,6 +91,15 @@ ul{padding-left:20px;margin:0}li{margin-bottom:8px;max-width:75ch}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px 40px}
 details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
 .ages select{min-width:100px}
+#results .layout{display:grid;grid-template-columns:minmax(0,1fr)}
+#side{background:var(--bg);padding:0 max(3vw,16px) 24px}
+.sidehead{position:sticky;top:0;z-index:3;background:var(--bg);padding:14px 0 12px;margin-bottom:2px;box-shadow:0 -24px 0 var(--bg);border-bottom:1px solid var(--rule);display:flex;justify-content:space-between;align-items:center;gap:12px}
+#side .params{grid-template-columns:minmax(0,1fr)}
+@media(min-width:1100px){#results .layout{grid-template-columns:minmax(0,1fr) 420px}#side{position:sticky;top:0;height:100vh;overflow-y:auto;border-left:1px solid var(--rule)}#fab,#sideClose{display:none}}
+@media(max-width:1099px){#side{position:fixed;inset:0;z-index:20;overflow-y:auto;visibility:hidden;transform:translateY(100%);transition:transform .25s ease,visibility .25s}#side.open{visibility:visible;transform:none}
+ #fab{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:15;box-shadow:0 6px 20px rgba(0,0,0,.25);white-space:nowrap}
+ #results{padding-bottom:72px}}
+@media(prefers-reduced-motion:reduce){#side{transition:none}}
 @media(max-width:760px){.kpis{grid-template-columns:minmax(0,1fr)}.kpi{border-right:0;border-bottom:1px solid var(--rule);padding-left:0!important}.chart{height:280px}.field{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;opacity:.75}.stack td:empty{display:none}}
 </style>
@@ -111,6 +120,7 @@ details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;alig
 </div></section>
 
 <section id="results" class="hidden">
+<div class="layout"><div class="mainCol">
 <div class="band"><div class="wrap">
 <h1 id="resTitle">Vos revenus jusqu'à 80 ans, selon le scénario</h1>
 <p class="lede">Revenu net du foyer après impôt sur le revenu, CSG et complémentaire santé, en euros d'aujourd'hui (inflation retirée).</p>
@@ -128,12 +138,14 @@ details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;alig
 </details>
 </div></div>
 
-<div class="band" style="padding-top:0"><div class="wrap">
-<h2>Vos paramètres</h2>
-<p>Modifiez n'importe quelle valeur : la simulation se met à jour aussitôt.</p>
-<div class="seg"><button type="button" id="restart">Reprendre le questionnaire</button><button type="button" id="reset">Effacer et recommencer</button></div>
+</div>
+<aside id="side" aria-labelledby="sideTitle">
+<div class="sidehead"><div><h2 id="sideTitle" style="margin:0">Vos paramètres</h2><p class="note" id="miniTot" style="margin:2px 0 0"></p></div><button type="button" id="sideClose" class="main">Voir les résultats</button></div>
+<p class="note" style="margin-top:10px">Modifiez n'importe quelle valeur : la simulation se met à jour aussitôt.</p>
 <div id="paramHost" class="params"></div>
-</div></div>
+<div class="seg" style="margin-top:16px"><button type="button" id="restart">Reprendre le questionnaire</button><button type="button" id="reset">Effacer et recommencer</button></div>
+</aside></div>
+<button type="button" id="fab" class="main" aria-controls="side" aria-expanded="false">Modifier mes paramètres</button>
 
 <div class="band dark"><div class="wrap">
 <h2>Ce que chaque programme change</h2>
@@ -166,7 +178,7 @@ details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;alig
 <li>Minimum vieillesse (ASPA) : à partir de 65 ans, il complète les ressources du foyer jusqu'au plafond, dans les trois scénarios. Il n'est pas imposable, mais il peut être récupéré sur la succession au-delà d'un certain patrimoine, ce qui n'est pas simulé.</li>
 <li>Pour les mères, les trimestres accordés pour les enfants sont ajoutés automatiquement (8 par enfant dans le privé, 2 dans la fonction publique).</li>
 <li>Impôt sur le revenu recalculé chaque année (quotient familial, plafonnement, décote). Barème LFI reconstitué à partir de l'amendement LFI de 2021, recalé sur 2027.</li>
-<li>« Le plus tôt possible » : premier âge où une pension peut être versée. « À taux plein » : premier âge sans décote. « Pensions maximales » : l'âge de départ qui maximise le total des pensions perçues jusqu'à 85 ans.</li>
+<li>« Le plus tôt possible » : premier âge où une pension peut être versée. « Pension complète » : premier âge où la pension n'est plus réduite, ni par la décote ni par le prorata des trimestres (ou 67 ans). « À âge égal » : le même âge dans les trois scénarios, celui de la pension complète avec la loi actuelle.</li>
 </ul>
 </div>
 <div>
@@ -243,12 +255,12 @@ function Model(S){
  }
  const penNet=(sc,pb)=>pb*.909-csgD(sc,pb,.083);
  function earliest(P,sc){for(let a=55;a<=70;a++){const y=P.bYear+a;if(y<Y0)continue;if(pension(P,sc,y,y)!=null)return a}return 70}
- function fullAge(P,sc){const r=rule(P,sc),e=earliest(P,sc);if(!r.decote)return e;for(let a=e;a<=67;a++){if(Dq(P,P.bYear+a)>=r.Dref||a>=r.annul)return a}return 67}
+ function fullAge(P,sc){const r=rule(P,sc),e=earliest(P,sc);for(let a=e;a<=Math.max(e,67);a++){if(Dq(P,P.bYear+a)>=r.Dref||a>=67)return a}return e}
  function optAge(P,sc){const e=earliest(P,sc);let best=-1,ba=e;for(let a=e;a<=Math.max(e,67);a++){const y=P.bYear+a,pb=pension(P,sc,y,y);if(pb==null)continue;const v=penNet(sc,pb)*(86-a);if(v>best+1){best=v;ba=a}}return ba}
- function stopAge(P,i,sc,strat){if(strat==='early')return earliest(P,sc);if(strat==='full')return fullAge(P,sc);if(strat==='opt')return optAge(P,sc);const m=+S['m_'+sc+'_'+i];return m||fullAge(P,sc)}
+ function stopAge(P,i,sc,strat){if(strat==='early')return earliest(P,sc);if(strat==='full')return fullAge(P,sc);if(strat==='same')return Math.max(earliest(P,sc),fullAge(P,'BASE'));const m=+S['m_'+sc+'_'+i];return m||fullAge(P,sc)}
  function simulate(sc,strat,ppl){
   const endY=ppl[0].bYear+(+H.endAge||80);
-  const plan=ppl.map((P,i)=>{const a=stopAge(P,i,sc,strat),sY=Math.max(Y0,P.bYear+a);let cY=sY;while(pension(P,sc,sY,cY)==null&&cY<sY+15)cY++;const pb=pension(P,sc,sY,cY)||0;return{a:sY-P.bYear,sY,cY,pb,pn:penNet(sc,pb)}});
+  const plan=ppl.map((P,i)=>{const a=stopAge(P,i,sc,strat),sY=Math.max(Y0,P.bYear+a);let cY=sY;while(pension(P,sc,sY,cY)==null&&cY<sY+15)cY++;const pb=pension(P,sc,sY,cY)||0;return{a:sY-P.bYear,sY,cY,pb,pn:penNet(sc,pb),D:Dq(P,sY),Dref:rule(P,sc).Dref}});
   const rows=[];const couple=ppl.length===2;
   for(let y=Y0;y<=endY;y++){
    const per=ppl.map((P,i)=>{const pl=plan[i],age=y-P.bYear;
@@ -278,9 +290,9 @@ function Model(S){
 
 const SC=[{id:'BASE',name:'Loi actuelle',c:'var(--s1)'},{id:'LFI',name:'LFI',c:'var(--s2)'},{id:'RN',name:'RN',c:'var(--s3)'}];
 const STRAT=[['early','Le plus tôt possible','Chacun part au premier âge où une pension peut être versée, même avec une décote.'],
- ['full','À taux plein','Chacun part au premier âge sans décote (tous les trimestres, ou 67 ans).'],
- ['opt','Pensions maximales','Chacun part à l\'âge qui maximise le total des pensions perçues jusqu\'à 85 ans.'],
- ['manual','Mon âge','Vous choisissez l\'âge de départ de chacun, scénario par scénario, plus bas dans « Vos paramètres », section « Mon âge de départ ».']];
+ ['full','Pension complète','Chacun part au premier âge où sa pension n\'est plus réduite : tous les trimestres requis, ou 67 ans. Avec LFI, il en faut 160 : on peut partir dès 60 ans sans décote, mais la pension est alors calculée au prorata des trimestres.'],
+ ['same','À âge égal','Chacun part au même âge dans les trois scénarios : celui de sa pension complète avec la loi actuelle. Seul l\'effet des programmes change.'],
+ ['manual','Mon âge','Vous choisissez l\'âge de départ de chacun, scénario par scénario, dans « Vos paramètres », section « Mon âge de départ ».']];
 const MONTHS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
 const DEF={couple:'2',kids:2,kidsCharge:1,kidsUntil:2031,
  p0_name:'Vous',p0_sex:'h',p0_bYear:1975,p0_bMonth:'5',p0_status:'prive',p0_start:22,p0_q:110,p0_brut:3800,p0_primesM:0,p0_bonus:3000,p0_growth:0.5,p0_sam:0,p0_pts:0,
@@ -290,7 +302,7 @@ const DEF={couple:'2',kids:2,kidsCharge:1,kidsUntil:2031,
  strategy:'full',unit:'mois',who:'foyer',mode:'wizard',step:0};
 const KEY='simulateur-retraite-2027-v1';
 let st={...DEF};
-try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s){st={...DEF,...s};if(s.rent&&s.rentIn==null){st.rentIn=s.rent;st.rentPer='an'}}}catch(e){}
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s){st={...DEF,...s};if(st.strategy==='opt')st.strategy='same';if(s.rent&&s.rentIn==null){st.rentIn=s.rent;st.rentPer='an'}}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const $=id=>document.getElementById(id);
 const nf=new Intl.NumberFormat('fr-FR',{maximumFractionDigits:0});
@@ -396,7 +408,7 @@ function showWizard(){
 }
 function depTable(){
  const M=Model(st),ppl=persons();
- $('depTable').innerHTML=`<thead><tr><th>Scénario</th>${ppl.map((P,i)=>`<th>${nm(i)}</th>`).join('')}</tr></thead><tbody>`+SC.map(s=>`<tr><td><span class="sw" style="background:${s.c};margin-right:8px"></span>${s.name}</td>${ppl.map(P=>{const e=M.earliest(P,s.id),f=M.fullAge(P,s.id);return `<td>${e===f?`${e} ans${s.id==='LFI'?', sans décote':', à taux plein'}`:`dès ${e} ans, taux plein à ${f} ans`}</td>`}).join('')}</tr>`).join('')+'</tbody>';
+ $('depTable').innerHTML=`<thead><tr><th>Scénario</th>${ppl.map((P,i)=>`<th>${nm(i)}</th>`).join('')}</tr></thead><tbody>`+SC.map(s=>`<tr><td><span class="sw" style="background:${s.c};margin-right:8px"></span>${s.name}</td>${ppl.map(P=>{const e=M.earliest(P,s.id),f=M.fullAge(P,s.id);return `<td>${e===f?`${e} ans, pension complète`:`dès ${e} ans${s.id==='LFI'?' sans décote':''}, pension complète à ${f} ans`}</td>`}).join('')}</tr>`).join('')+'</tbody>';
 }
 $('prev').addEventListener('click',()=>{readInputs();st.step=Math.max(0,st.step-1);showWizard();window.scrollTo({top:0})});
 $('next').addEventListener('click',()=>{readInputs();const list=stepsList();if(st.step<list.length-1){st.step++;showWizard();window.scrollTo({top:0})}else showResults()});
@@ -431,8 +443,9 @@ function update(){
   const yrs=pl.plan.reduce((a,p,i)=>a+Math.max(0,endY+1-p.sY),0);
   return `<div class="kpi"><div class="k"><i class="sw" style="background:${s.c}"></i>${s.name}</div>
   <div class="v">${k(tot[s.id])}</div><div class="d ${s.id==='BASE'?'':(d>=0?'up':'down')}">${s.id==='BASE'?'Référence, cumul '+Y0+'–'+endY:sk(d)+' par rapport à la loi actuelle'}</div>
-  <dl>${pl.plan.map((p,i)=>`<dt>${nm(i)}</dt><dd>départ à ${p.a} ans (${p.sY})${p.cY>p.sY?`, pension en ${p.cY}`:''}</dd><dt></dt><dd>pension ${eur(p.pn/12)} net/mois</dd>`).join('')}
+  <dl>${pl.plan.map((p,i)=>`<dt>${nm(i)}</dt><dd>départ à ${p.a} ans (${p.sY})${p.cY>p.sY?`, pension en ${p.cY}`:''}</dd><dt></dt><dd>pension ${eur(p.pn/12)} net/mois</dd>${p.D<p.Dref?`<dt></dt><dd class="note">réduite : ${p.D} trimestres sur ${p.Dref}</dd>`:''}`).join('')}
   <dt>Foyer retraité</dt><dd>${eur(retM)} par mois</dd><dt>Années de retraite</dt><dd>${yrs} d'ici ${endY}${ppl.length>1?' (à deux)':''}</dd></dl></div>`}).join('');
+$('miniTot').textContent=SC.map(s=>`${s.name} ${k(tot[s.id])}`).join(' · ');
  const best=SC.reduce((a,b)=>tot[b.id]>tot[a.id]?b:a);
  $('verdict').textContent=best.id==='BASE'?`Avec ces réponses, la loi actuelle vous laisse le plus de revenus cumulés jusqu'en ${endY}.`:`Avec ces réponses, le scénario ${best.name} vous laisse le plus de revenus cumulés jusqu'en ${endY} : ${sk(tot[best.id]-base)} par rapport à la loi actuelle.`;
  $('who').innerHTML=[['foyer','Foyer'],...ppl.map((P,i)=>['p'+i,nm(i)])].map(([id,l])=>`<button type="button" data-w="${id}" aria-pressed="${st.who===id}">${l}</button>`).join('');
@@ -497,13 +510,20 @@ const chartRO=new ResizeObserver(draw);chartRO.observe(svg);
 // ---------- events ----------
 document.addEventListener('input',e=>{if(!e.target.matches('fieldset input,fieldset select'))return;if(st.mode==='results'){update()}else{readInputs();decorate();save();if(stepsList()[st.step]==='g_dep')depTable()}});
 document.addEventListener('change',e=>{if(!e.target.matches('fieldset input,fieldset select'))return;readInputs();if(e.target.id==='couple'||e.target.id.endsWith('_name')){if(st.mode==='results'){manTable();update()}else showWizard()}else if(st.mode==='results')update()});
-$('strat').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.strategy=b.dataset.s;update();if(st.strategy==='manual'){const fs=$('g_man');if(!fs.classList.contains('open'))toggleGroup(fs)}});
+$('strat').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.strategy=b.dataset.s;update();if(st.strategy==='manual'){if(matchMedia('(min-width:1100px)').matches)openSide('g_man');else{const fs=$('g_man');if(!fs.classList.contains('open'))toggleGroup(fs)}}});
 $('who').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.who=b.dataset.w;save();render()});
 $('tabSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tabSc=b.dataset.t;render()});
 $('u-an').addEventListener('click',()=>{st.unit='an';save();render()});
 $('u-mois').addEventListener('click',()=>{st.unit='mois';save();render()});
-$('restart').addEventListener('click',()=>{readInputs();st.step=0;showWizard();window.scrollTo({top:0})});
-$('reset').addEventListener('click',()=>{st={...DEF};fill();st.step=0;showWizard();window.scrollTo({top:0})});
+const side=$('side'),fab=$('fab');
+function openSide(target){if(matchMedia('(max-width:1099px)').matches){side.classList.add('open');fab.setAttribute('aria-expanded','true');document.body.style.overflow='hidden';if(!target)$('sideClose').focus({preventScroll:true})}
+ if(target){const fs=$(target);if(fs&&!fs.classList.contains('open'))toggleGroup(fs);if(fs){side.scrollTo({top:fs.offsetTop-80});fs.querySelector('legend')?.focus({preventScroll:true})}}}
+function closeSide(){if(!side.classList.contains('open'))return;side.classList.remove('open');fab.setAttribute('aria-expanded','false');document.body.style.overflow='';if(matchMedia('(max-width:1099px)').matches)fab.focus()}
+fab.addEventListener('click',()=>openSide());$('sideClose').addEventListener('click',closeSide);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSide()});
+$('stratNote').addEventListener('click',e=>{const a=e.target.closest('a[href="#g_man"]');if(!a)return;e.preventDefault();openSide('g_man')});
+$('restart').addEventListener('click',()=>{closeSide();readInputs();st.step=0;showWizard();window.scrollTo({top:0})});
+$('reset').addEventListener('click',()=>{closeSide();st={...DEF};fill();st.step=0;showWizard();window.scrollTo({top:0})});
 fill();
 if(st.mode==='results')showResults();else showWizard();
 }
