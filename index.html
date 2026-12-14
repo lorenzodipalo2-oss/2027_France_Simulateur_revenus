@@ -100,6 +100,10 @@ details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;alig
  #fab{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:15;box-shadow:0 6px 20px rgba(0,0,0,.25);white-space:nowrap}
  #results{padding-bottom:72px}}
 @media(prefers-reduced-motion:reduce){#side{transition:none}}
+.banner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;background:var(--panel);border-left:4px solid var(--s2);border-radius:6px;padding:12px 16px;margin-bottom:18px}.banner p{margin:0}
+.sharebox{background:var(--panel);border-radius:8px;padding:16px 18px;margin-top:4px;max-width:720px}
+.btnlink{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:6px;border:1px solid var(--ink);color:var(--ink);text-decoration:none;font-size:15px}
+.btnlink:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 @media(max-width:760px){.kpis{grid-template-columns:minmax(0,1fr)}.kpi{border-right:0;border-bottom:1px solid var(--rule);padding-left:0!important}.chart{height:280px}.field{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;opacity:.75}.stack td:empty{display:none}}
 </style>
@@ -122,6 +126,7 @@ details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;alig
 <section id="results" class="hidden">
 <div class="layout"><div class="mainCol">
 <div class="band"><div class="wrap">
+<div id="sharedBanner" class="banner hidden" role="status"><p>Vous regardez une simulation qu'un proche vous a envoyée. Vos changements ne sont pas enregistrés et vos propres réponses restent intactes.</p><button type="button" id="ownSim" class="main">Faire ma propre simulation</button></div>
 <h1 id="resTitle">Vos revenus jusqu'à 80 ans, selon le scénario</h1>
 <p class="lede">Revenu net du foyer après impôt sur le revenu, CSG et complémentaire santé, en euros d'aujourd'hui (inflation retirée).</p>
 <h3 style="margin-top:18px">Quand partir à la retraite ?</h3>
@@ -129,6 +134,16 @@ details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;alig
 <p class="note" id="stratNote"></p>
 <div class="kpis" id="kpis"></div>
 <p class="verdict" id="verdict"></p>
+<div class="seg"><button type="button" id="shareBtn" aria-expanded="false" aria-controls="sharePanel">Partager ces résultats</button></div>
+<div id="sharePanel" class="sharebox hidden">
+ <h3>Partager avec vos proches</h3>
+ <p class="note">Le lien rouvre exactement cette simulation, avec vos paramètres. Ils sont inscrits dans le lien lui-même : aucun serveur ne les reçoit ni ne les garde. Mais toute personne qui a le lien peut voir vos salaires et vos trimestres : envoyez-le seulement à des proches.</p>
+ <div class="check"><input id="shareNames" type="checkbox"><label for="shareNames">Inclure les prénoms</label></div>
+ <label for="shareUrl" class="note" style="display:block;margin-top:10px">Lien à envoyer</label>
+ <input id="shareUrl" type="text" readonly>
+ <div class="seg"><button type="button" id="shareCopy" class="main">Copier le lien</button><button type="button" id="shareNative" class="hidden">Envoyer par…</button><a id="shareMail" class="btnlink" href="#">Par e-mail</a></div>
+ <p class="note" id="shareMsg" role="status" aria-live="polite"></p>
+</div>
 <div class="chead"><div class="legend" id="legend"></div>
  <div class="seg" style="margin:0"><span role="group" aria-label="Personne" class="seg" style="margin:0" id="who"></span><span role="group" aria-label="Unité" class="seg" style="margin:0"><button type="button" id="u-an" aria-pressed="false">Par an</button><button type="button" id="u-mois" aria-pressed="true">Par mois</button></span></div></div>
 <div class="chartbox"><h3 id="chartTitle" style="padding:0 6px"></h3><svg id="chart" class="chart" role="img" aria-label="Revenu net selon les trois scénarios"></svg><div class="tip" id="tip"></div></div>
@@ -300,11 +315,21 @@ const DEF={couple:'2',kids:2,kidsCharge:1,kidsUntil:2031,
  p1_name:'Votre conjoint',p1_sex:'f',p1_bYear:1977,p1_bMonth:'2',p1_status:'fp',p1_start:23,p1_q:92,p1_brut:2600,p1_primesM:600,p1_bonus:0,p1_growth:0.5,p1_sam:0,p1_pts:0,
  rent:0,rentIn:0,rentPer:'mois',rentReg:'bic',mutA:45,mutR:110,
  erosion:1,lfiPoint:10,lfiCsg:'centre',lfiSecu:true,rnDec:true,rnMajoH:'0',rnTva:true,endAge:80,
- strategy:'full',unit:'mois',who:'foyer',mode:'wizard',step:0};
+ csgV2:1,strategy:'full',unit:'mois',who:'foyer',mode:'wizard',step:0};
 const KEY='simulateur-retraite-2027-v1';
 let st={...DEF};
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s){st={...DEF,...s};if(st.strategy==='opt')st.strategy='same';if(!s.csgV2){st.lfiCsg='centre'}st.csgV2=1;if(s.rent&&s.rentIn==null){st.rentIn=s.rent;st.rentPer='an'}}}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+let SHARED=false;
+const SKIP=new Set(['mode','step']);
+const b64e=str=>{const b=new TextEncoder().encode(str);let bin='';b.forEach(x=>bin+=String.fromCharCode(x));return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const b64d=t=>{t=t.replace(/-/g,'+').replace(/_/g,'/');const bin=atob(t);return new TextDecoder().decode(Uint8Array.from(bin,c=>c.charCodeAt(0)))};
+const okKey=k=>(k in DEF&&!SKIP.has(k))||/^m_(BASE|LFI|RN)_[01]$/.test(k);
+function shareLink(names){const o={};for(const k in st){if(!okKey(k))continue;if(!names&&/_name$/.test(k))continue;if(String(st[k])!==String(DEF[k]))o[k]=st[k]}
+ return location.origin+location.pathname+'#s='+b64e(JSON.stringify(o))}
+(function(){const m=location.hash.match(/^#s=([A-Za-z0-9_-]+)$/);if(!m)return;try{const o=JSON.parse(b64d(m[1])),clean={};
+ for(const k in o){const v=o[k];if(okKey(k)&&(typeof v==='string'&&v.length<40||typeof v==='number'&&isFinite(v)||typeof v==='boolean'))clean[k]=v}
+ st={...DEF,...clean,mode:'results',step:0};SHARED=true}catch(e){}})();
+const save=()=>{if(SHARED)return;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const $=id=>document.getElementById(id);
 const nf=new Intl.NumberFormat('fr-FR',{maximumFractionDigits:0});
 const eur=v=>nf.format(Math.round(v))+' €';
@@ -452,7 +477,7 @@ $('miniTot').textContent=SC.map(s=>`${s.name} ${k(tot[s.id])}`).join(' · ');
  $('who').innerHTML=[['foyer','Foyer'],...ppl.map((P,i)=>['p'+i,nm(i)])].map(([id,l])=>`<button type="button" data-w="${id}" aria-pressed="${st.who===id}">${l}</button>`).join('');
  if(st.who==='p1'&&ppl.length<2)st.who='foyer';
  $('tabSeg').innerHTML=SC.map(s=>`<button type="button" data-t="${s.id}" aria-pressed="${s.id===tabSc}">${s.name}</button>`).join('');
- summaries();render();
+ summaries();render();if(!$('sharePanel').classList.contains('hidden'))refreshShare();
 }
 function val(r){return st.who==='foyer'?r.dispo:r.persons[+st.who.slice(1)]}
 function render(){
@@ -524,8 +549,18 @@ fab.addEventListener('click',()=>openSide());$('sideClose').addEventListener('cl
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSide()});
 $('stratNote').addEventListener('click',e=>{const a=e.target.closest('a[href="#g_man"]');if(!a)return;e.preventDefault();openSide('g_man')});
 $('restart').addEventListener('click',()=>{closeSide();readInputs();st.step=0;showWizard();window.scrollTo({top:0})});
-$('reset').addEventListener('click',()=>{closeSide();st={...DEF};fill();st.step=0;showWizard();window.scrollTo({top:0})});
+function refreshShare(){const u=shareLink($('shareNames').checked);$('shareUrl').value=u;
+ $('shareMail').href='mailto:?subject='+encodeURIComponent('Ma simulation retraite 2027')+'&body='+encodeURIComponent('Voici ma simulation de revenus selon les scénarios 2027 :\n'+u)}
+$('shareBtn').addEventListener('click',()=>{const p=$('sharePanel'),o=p.classList.toggle('hidden');$('shareBtn').setAttribute('aria-expanded',!o);$('shareMsg').textContent='';if(!o)refreshShare()});
+$('shareNames').addEventListener('change',refreshShare);
+$('shareCopy').addEventListener('click',async()=>{refreshShare();const u=$('shareUrl').value;try{await navigator.clipboard.writeText(u);$('shareMsg').textContent='Lien copié : collez-le dans un message.'}catch(e){$('shareUrl').select();$('shareMsg').textContent='Copie automatique impossible : le lien est sélectionné, copiez-le avec Ctrl+C (ou un appui long).'}});
+if(navigator.share){$('shareNative').classList.remove('hidden');$('shareNative').addEventListener('click',()=>{refreshShare();navigator.share({title:'Ma simulation retraite 2027',url:$('shareUrl').value}).catch(()=>{})})}
+function leaveShared(){SHARED=false;history.replaceState(null,'',location.pathname);$('sharedBanner').classList.add('hidden');
+ let own=null;try{own=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}st=own?{...DEF,...own}:{...DEF};fill();if(own&&own.mode==='results'){showResults()}else{st.step=0;showWizard()}window.scrollTo({top:0})}
+$('ownSim').addEventListener('click',leaveShared);
+$('reset').addEventListener('click',()=>{closeSide();if(SHARED){SHARED=false;history.replaceState(null,'',location.pathname);$('sharedBanner').classList.add('hidden')}st={...DEF};fill();st.step=0;showWizard();window.scrollTo({top:0})});
 fill();
+if(SHARED)$('sharedBanner').classList.remove('hidden');
 if(st.mode==='results')showResults();else showWizard();
 }
 </script>
