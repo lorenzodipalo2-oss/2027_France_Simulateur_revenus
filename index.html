@@ -4,168 +4,204 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Simulateur retraite 2027</title>
-<meta name="claude:search" content="Simulateur grand public qui estime, année par année jusqu'à 80 ans, les revenus nets d'une personne ou d'un couple selon trois scénarios : loi actuelle, programme LFI et programme RN pour 2027. Un questionnaire pas à pas recueille âge, trimestres, salaire, primes et foyer, puis des courbes et indicateurs comparent les départs au plus tôt, à taux plein ou optimisés. Comparateur retraite, impôt et CSG.">
+<meta name="claude:search" content="Simulateur grand public qui estime, année par année jusqu'à 80 ans, les revenus nets d'une personne ou d'un couple selon trois scénarios : loi actuelle, programme LFI et programme RN pour 2027. Un questionnaire pas à pas, puis des onglets : résultats avec courbes et chiffres clés, tableau annuel, paramètres, mesures des programmes, méthode. Mise en page sobre de bulletin officiel, bandeau bleu-vert, titres à empattements. Comparateur retraite, impôt et CSG.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#e9eaec,#141517);--panel:light-dark(#ffffff,#1c1e21);--ink:light-dark(#0b0b0c,#eeeeef);--ink2:light-dark(#55585e,#a3a6ac);
---rule:light-dark(#cfd2d6,#2e3135);--grid:light-dark(#ececec,#2a2c30);--axis:light-dark(#c2c2c2,#474747);
---s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);--s3:light-dark(#00b894,#00a888);
---up:light-dark(#006c10,#53c556);--down:light-dark(#b3261e,#ff7a70);--focus:light-dark(#0b0b0c,#ffffff)}
+--bg:light-dark(#ffffff,#0d1416);--tint:light-dark(#f4f6f7,#111c1f);--ink:light-dark(#14161a,#e6ecee);--ink2:light-dark(#59626a,#9db0b5);
+--rule:light-dark(#d8dde0,#25343a);--grid:light-dark(#edf0f2,#1a282d);--axis:light-dark(#aeb6bc,#3d4e54);
+--field:light-dark(#0b5d63,#0a3a3f);--acc:light-dark(#0b5d63,#6cc9cf);--onacc:light-dark(#ffffff,#0d1416);
+--s1:light-dark(#008f99,#14a3ad);--s2:light-dark(#c2410c,#e8692f);--s3:light-dark(#2b59c3,#5583e8);
+--up:light-dark(#17703c,#5cc78a);--down:light-dark(#b42318,#ff8a7a);--focus:light-dark(#14161a,#ffffff);
+--serif:"Libre Caslon Text",Georgia,"Times New Roman",serif;--panel:var(--bg)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
-.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin:0 auto}
-h1{font-size:clamp(32px,5vw,50px);line-height:1.05;font-weight:700;margin:0 0 12px;letter-spacing:-.01em}
-h2{font-size:clamp(22px,3vw,30px);line-height:1.15;font-weight:700;margin:0 0 10px}
-h3{font-size:17px;margin:0 0 8px;font-weight:700}
+h1,h2,legend,.v{font-family:var(--serif);font-weight:400}
+h1{font-size:clamp(32px,4.6vw,50px);line-height:1.08;margin:0 0 14px}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.15;margin:0 0 12px}
+h3{font-size:16px;margin:0 0 8px;font-weight:600}
 p{margin:0 0 12px;max-width:70ch}
-.lede{font-size:18px;color:var(--ink2)}
+.lede{font-size:18px}
 .note{font-size:13px;color:var(--ink2)}
-a{color:inherit}
+a{color:var(--acc);text-underline-offset:2px}
 .scroll{overflow-x:auto}
-button{font:inherit;font-size:15px;min-height:44px;padding:8px 16px;border-radius:6px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
-button.main{background:var(--ink);color:var(--bg)}
-button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button{font:inherit;font-size:15px;min-height:44px;padding:8px 16px;border-radius:3px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--ink2)}
+button.main{background:var(--acc);border-color:var(--acc);color:var(--onacc);font-weight:500}
+button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 button:disabled{opacity:.4;cursor:default}
-button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
-select,input[type=number],input[type=text]{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border-radius:6px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);width:100%}
-input[type=checkbox]{width:22px;height:22px;accent-color:var(--ink);flex:none;margin:2px 0 0}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,[role=tab]:focus-visible,legend:focus-visible,a:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+select,input[type=number],input[type=text]{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border-radius:3px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);width:100%}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--acc);flex:none;margin:2px 0 0}
 .seg{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.hidden{display:none!important}
+/* masthead */
+.mast{background:var(--field);color:#fff}
+.mast .site{max-width:none;font-size:14px;margin:0 0 18px;color:#cfe5e6;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mast h1{color:#fff;max-width:24ch}
+.mast .lede{color:#dcecec;margin:0}
+.mast a{color:#fff}
 /* wizard */
-.steps{display:flex;gap:6px;margin:18px 0 6px}
-.steps i{flex:1;height:6px;border-radius:3px;background:var(--rule)}
-.steps i.on{background:var(--ink)}
-.wizcard{background:var(--panel);border-radius:8px;padding:clamp(18px,3vw,32px);max-width:760px}
+.progress{height:3px;background:var(--rule);margin:0 0 8px}
+.progress i{display:block;height:100%;background:var(--acc)}
+.wizbox{max-width:760px;border-top:1px solid var(--ink);padding-top:8px}
 fieldset{border:0;margin:0;padding:0}
-legend{font-size:clamp(22px,3vw,28px);font-weight:700;padding:0;margin-bottom:6px}
-.field{display:grid;grid-template-columns:minmax(0,1fr) minmax(120px,190px);gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--rule)}
-.field:last-child{border-bottom:0}
-.field label{font-size:15px;line-height:1.3}
-.field small{display:block;font-size:13px;color:var(--ink2);margin-top:2px}
+legend{font-size:clamp(24px,3vw,30px);padding:0;margin-bottom:6px}
+.field{display:grid;grid-template-columns:minmax(0,1fr) minmax(120px,200px);gap:12px 20px;align-items:center;padding:12px 0;border-bottom:1px solid var(--rule)}
+.field label{font-size:15px;line-height:1.35}
+.field small{display:block;font-size:13px;color:var(--ink2);margin-top:3px}
 .pair{display:flex;gap:6px}.pair input{flex:1 1 55%}.pair select{flex:1 1 45%;padding-inline:6px}
 .check{display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--rule);font-size:15px;line-height:1.35}
-.wnav{display:flex;justify-content:space-between;gap:12px;margin-top:20px;flex-wrap:wrap}
-.hidden{display:none!important}
+.wnav{display:flex;justify-content:space-between;gap:12px;margin-top:24px;flex-wrap:wrap}
+details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+/* tabs */
+.tabs{position:sticky;top:0;z-index:12;background:var(--bg);border-bottom:1px solid var(--rule);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.tabs .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+[role=tab]{flex:none;border:0;border-bottom:3px solid transparent;border-radius:0;background:none;padding:14px 12px 11px;font-weight:500;color:var(--ink2)}
+[role=tab][aria-selected=true]{color:var(--ink);border-bottom-color:var(--acc)}
+[role=tab]:hover{color:var(--ink)}
 /* results */
-.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--ink);margin-top:16px}
-.kpi{padding:14px 16px 14px 0;border-right:1px solid var(--rule)}
-.kpi+.kpi{padding-left:16px}.kpi:last-child{border-right:0}
-.kpi .k{display:flex;align-items:center;gap:8px;font-weight:500}
-.sw{width:14px;height:4px;border-radius:2px;flex:none;display:inline-block}
-.kpi .v{font-size:clamp(28px,4vw,40px);font-weight:700;line-height:1.1;margin:4px 0;font-variant-numeric:tabular-nums}
-.kpi .d{font-weight:500}
-.kpi dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:10px 0 0;font-size:14px}
-.kpi dt{color:var(--ink2)}.kpi dd{margin:0;font-variant-numeric:tabular-nums;text-align:right}
-.up{color:var(--up)}.down{color:var(--down)}
-.verdict{font-size:18px;margin-top:16px;max-width:80ch}
-.chead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;margin-top:22px}
-.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--ink2)}
+.banner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;background:var(--tint);border-top:3px solid var(--s2);padding:12px 16px;margin-bottom:18px}.banner p{margin:0}
+.strat h3{margin-top:4px}
+.resgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:8px 40px;margin-top:8px}
+.mainCol{container-type:inline-size}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:0 28px}
+@container (min-width:880px){.resgrid{grid-template-columns:minmax(0,2fr) minmax(270px,1fr)}.figs{grid-template-columns:minmax(0,1fr)}}
+.chead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;border-top:1px solid var(--ink);padding-top:10px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px}
 .legend span{display:inline-flex;align-items:center;gap:8px}
-.chartbox{background:var(--panel);border-radius:6px;padding:16px 12px 8px;margin-top:12px;position:relative}
-.chart{width:100%;height:340px;display:block;touch-action:pan-y}
-.tip{position:absolute;pointer-events:none;background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:8px 10px;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.12);display:none;min-width:200px;z-index:2}
-.tip b{display:block;margin-bottom:4px}.tip div{display:flex;justify-content:space-between;gap:12px;font-variant-numeric:tabular-nums}
-.tip i{display:inline-block;width:10px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
-.params{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;margin-top:12px}
-.params fieldset{background:var(--panel);border-radius:8px;padding:16px 18px}
-.params legend{font-size:18px;float:left;width:100%;margin-bottom:4px}
+.sw{width:16px;height:3px;flex:none;display:inline-block}
+.chartbox{position:relative;margin-top:6px}
+.chart{width:100%;height:360px;display:block;touch-action:pan-y}
+.tip{position:absolute;pointer-events:none;background:var(--bg);border:1px solid var(--ink);padding:8px 10px;font-size:13px;display:none;min-width:200px;z-index:2}
+.tip b{display:block;margin-bottom:4px;font-weight:600}.tip div{display:flex;justify-content:space-between;gap:12px;font-variant-numeric:tabular-nums}
+.tip i{display:inline-block;width:12px;height:3px;margin-right:6px;vertical-align:middle}
+.figs{border-top:1px solid var(--ink)}
+.fig{padding:12px 0 14px;border-bottom:1px solid var(--rule)}
+.fig .k{display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px}
+.fig .v{font-size:clamp(34px,4vw,44px);line-height:1.05;margin:4px 0 2px;font-variant-numeric:lining-nums tabular-nums}
+.fig .d{font-size:14px;font-weight:500}
+.fig dl{display:grid;grid-template-columns:auto 1fr;gap:1px 10px;margin:10px 0 0;font-size:13px}
+.fig dt{color:var(--ink2)}.fig dd{margin:0;font-variant-numeric:tabular-nums;text-align:right}
+.up{color:var(--up)}.down{color:var(--down)}
+.share{margin-top:28px;border-top:1px solid var(--rule);padding-top:14px}
+.sharebox{background:var(--tint);padding:16px 18px;margin-top:4px;max-width:720px}
+.btnlink{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:3px;border:1px solid var(--rule);color:var(--ink);text-decoration:none;font-size:15px}
+/* params */
+.params{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0 40px;margin-top:6px}
+.params fieldset{border-top:1px solid var(--rule);padding:12px 0 14px}
+.params legend{font-size:20px;float:left;width:100%;margin-bottom:2px}
 .params fieldset>:not(legend){clear:both}
 fieldset>.sum{display:none}
-#results .params legend{cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:32px}
-#results .params legend::after{content:'Modifier';font-size:14px;font-weight:500;color:var(--ink2);text-decoration:underline}
+#results .params legend{cursor:pointer;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+#results .params legend::after{content:'Modifier';font-family:Inter,system-ui,sans-serif;font-size:14px;color:var(--acc);text-decoration:underline;text-underline-offset:2px}
 #results .params fieldset.open legend::after{content:'Fermer'}
 #results .params fieldset:not(.open)>:not(legend):not(.sum){display:none}
 #results .params fieldset:not(.open)>.sum{display:block;clear:both;font-size:14px;color:var(--ink2);margin:0}
-table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
-th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
-th{font-size:14px;color:var(--ink2);font-weight:500}
-.num td,.num th{text-align:right;white-space:nowrap}.num td:first-child,.num th:first-child{text-align:left}
-.prog td{font-size:15px;line-height:1.4}.prog td:first-child{font-weight:700;width:150px}
-.dark{background:#0b0b0c;color:#eeeeef}.dark .note,.dark .lede{color:#a3a6ac}.dark th{color:#a3a6ac}.dark td,.dark th{border-color:#2e3135}
-ul{padding-left:20px;margin:0}li{margin-bottom:8px;max-width:75ch}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px 40px}
-details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
 .ages select{min-width:100px}
 #results .layout{display:grid;grid-template-columns:minmax(0,1fr)}
-#side{background:var(--bg);padding:0 max(3vw,16px) 24px}
-.sidehead{position:sticky;top:0;z-index:3;background:var(--bg);padding:14px 0 12px;margin-bottom:2px;box-shadow:0 -24px 0 var(--bg);border-bottom:1px solid var(--rule);display:flex;justify-content:space-between;align-items:center;gap:12px}
+#side{background:var(--tint);padding:0 max(2.5vw,16px) 24px}
+.sidehead{position:sticky;top:0;z-index:3;background:var(--tint);padding:14px 0 12px;box-shadow:0 -24px 0 var(--tint);border-bottom:1px solid var(--ink);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.sidehead h2{font-size:24px;margin:0}
 #side .params{grid-template-columns:minmax(0,1fr)}
-@media(min-width:1100px){#results .layout{grid-template-columns:minmax(0,1fr) 420px}#side{position:sticky;top:0;height:100vh;overflow-y:auto;border-left:1px solid var(--rule)}#fab,#sideClose{display:none}}
+@media(min-width:1100px){#results .layout{grid-template-columns:minmax(0,1fr) 380px}#results .layout.noside{grid-template-columns:minmax(0,1fr)}.noside #side{display:none}#side{position:sticky;top:49px;height:calc(100vh - 49px);overflow-y:auto;border-left:1px solid var(--rule)}#fab,#sideClose{display:none}}
 @media(max-width:1099px){#side{position:fixed;inset:0;z-index:20;overflow-y:auto;visibility:hidden;transform:translateY(100%);transition:transform .25s ease,visibility .25s}#side.open{visibility:visible;transform:none}
  #fab{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:15;box-shadow:0 6px 20px rgba(0,0,0,.25);white-space:nowrap}
  #results{padding-bottom:72px}}
 @media(prefers-reduced-motion:reduce){#side{transition:none}}
-.banner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;background:var(--panel);border-left:4px solid var(--s2);border-radius:6px;padding:12px 16px;margin-bottom:18px}.banner p{margin:0}
-.sharebox{background:var(--panel);border-radius:8px;padding:16px 18px;margin-top:4px;max-width:720px}
-.btnlink{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:6px;border:1px solid var(--ink);color:var(--ink);text-decoration:none;font-size:15px}
-.btnlink:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
-@media(max-width:760px){.kpis{grid-template-columns:minmax(0,1fr)}.kpi{border-right:0;border-bottom:1px solid var(--rule);padding-left:0!important}.chart{height:280px}.field{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;opacity:.75}.stack td:empty{display:none}}
+/* tables */
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+thead th{font-size:13px;color:var(--ink2);font-weight:500;border-bottom:1px solid var(--ink)}
+.num td,.num th{text-align:right;white-space:nowrap}.num td:first-child,.num th:first-child{text-align:left}
+.prog td{font-size:15px;line-height:1.45}.prog td:first-child{font-weight:600;width:160px}
+ul{padding-left:20px;margin:0}li{margin-bottom:8px;max-width:75ch}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px 48px}
+footer{border-top:1px solid var(--rule)}
+@media(max-width:760px){.chart{height:290px}.field{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--ink2)}.stack td:empty{display:none}.stack td:first-child{width:auto;padding-inline-start:0;font-family:var(--serif);font-weight:400;font-size:19px}.stack td:first-child::before{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 
-<section class="band" id="wizard"><div class="wrap">
-<h1>Votre retraite selon le scénario de 2027</h1>
-<p class="lede">Comparez vos revenus nets, année par année jusqu'à 80 ans, si la loi actuelle reste en place, si le programme de LFI est appliqué, ou si c'est celui du RN. Six questions courtes, puis la simulation. Tout est calculé dans votre navigateur : rien n'est envoyé ni enregistré ailleurs.</p>
-<div class="steps" id="steps"></div>
-<p class="note" id="stepLabel"></p>
-<div class="wizcard">
+<section id="wizard">
+<header class="mast band"><div class="wrap">
+<p class="site"><span>Simulateur retraite 2027</span><span>Loi actuelle · LFI · RN</span></p>
+<h1>Vos revenus jusqu'à 80 ans, selon qui gouverne en 2027</h1>
+<p class="lede">Loi actuelle, programme de LFI ou programme du RN : six questions courtes, puis vos revenus nets année par année, retraite comprise. Tout est calculé dans votre navigateur ; rien n'est envoyé ni enregistré ailleurs.</p>
+</div></header>
+<div class="band"><div class="wrap">
+<div class="wizbox">
+ <p class="note" id="stepLabel" style="margin:0 0 6px"></p>
+ <div class="progress"><i id="progBar"></i></div>
  <div id="wizHost"></div>
  <div class="wnav"><button type="button" id="prev">Retour</button><button type="button" id="next" class="main">Continuer</button></div>
+ <p class="note" style="margin-top:14px">Les champs sont pré-remplis avec un couple fictif : remplacez-les par vos valeurs.</p>
 </div>
-<p class="note" style="margin-top:12px">Les champs sont pré-remplis avec un exemple de couple : remplacez-les par vos valeurs.</p>
-</div></section>
+</div></div>
+</section>
 
 <section id="results" class="hidden">
-<div class="layout"><div class="mainCol">
+<header class="mast band"><div class="wrap">
+<p class="site"><span>Simulateur retraite 2027</span><span id="resPeriod"></span></p>
+<h1 id="verdict"></h1>
+<p class="lede" id="resSub"></p>
+</div></header>
+<nav class="tabs" aria-label="Sections"><div class="wrap" role="tablist" id="tabbar"></div></nav>
+<div class="layout" id="layout"><div class="mainCol">
 <div class="band"><div class="wrap">
 <div id="sharedBanner" class="banner hidden" role="status"><p>Vous regardez une simulation qu'un proche vous a envoyée. Vos changements ne sont pas enregistrés et vos propres réponses restent intactes.</p><button type="button" id="ownSim" class="main">Faire ma propre simulation</button></div>
-<h1 id="resTitle">Vos revenus jusqu'à 80 ans, selon le scénario</h1>
-<p class="lede">Revenu net du foyer après impôt sur le revenu, CSG et complémentaire santé, en euros d'aujourd'hui (inflation retirée).</p>
-<h3 style="margin-top:18px">Quand partir à la retraite ?</h3>
-<div class="seg" role="group" aria-label="Stratégie de départ" id="strat"></div>
-<p class="note" id="stratNote"></p>
-<div class="kpis" id="kpis"></div>
-<p class="verdict" id="verdict"></p>
-<div class="seg"><button type="button" id="shareBtn" aria-expanded="false" aria-controls="sharePanel">Partager ces résultats</button></div>
-<div id="sharePanel" class="sharebox hidden">
- <h3>Partager avec vos proches</h3>
- <p class="note">Le lien rouvre exactement cette simulation, avec vos paramètres. Ils sont inscrits dans le lien lui-même : aucun serveur ne les reçoit ni ne les garde. Mais toute personne qui a le lien peut voir vos salaires et vos trimestres : envoyez-le seulement à des proches.</p>
- <div class="check"><input id="shareNames" type="checkbox"><label for="shareNames">Inclure les prénoms</label></div>
- <label for="shareUrl" class="note" style="display:block;margin-top:10px">Lien à envoyer</label>
- <input id="shareUrl" type="text" readonly>
- <div class="seg"><button type="button" id="shareCopy" class="main">Copier le lien</button><button type="button" id="shareNative" class="hidden">Envoyer par…</button><a id="shareMail" class="btnlink" href="#">Par e-mail</a></div>
- <p class="note" id="shareMsg" role="status" aria-live="polite"></p>
+
+<div role="tabpanel" id="tp-res" aria-labelledby="tb-res">
+ <div class="strat"><h3>Quand partir à la retraite ?</h3>
+ <div class="seg" role="group" aria-label="Stratégie de départ" id="strat"></div>
+ <p class="note" id="stratNote"></p></div>
+ <div class="resgrid">
+  <div>
+   <div class="chead"><div class="legend" id="legend"></div>
+    <div class="seg" style="margin:0"><span role="group" aria-label="Personne" class="seg" style="margin:0" id="who"></span><span role="group" aria-label="Unité" class="seg" style="margin:0"><button type="button" id="u-an" aria-pressed="false">Par an</button><button type="button" id="u-mois" aria-pressed="true">Par mois</button></span></div></div>
+   <div class="chartbox"><h3 id="chartTitle" style="margin:10px 0 0"></h3><svg id="chart" class="chart" role="img" aria-label="Revenu net selon les trois scénarios"></svg><div class="tip" id="tip"></div></div>
+  </div>
+  <div class="figs" id="kpis"></div>
+ </div>
+ <div class="share">
+  <button type="button" id="shareBtn" aria-expanded="false" aria-controls="sharePanel">Partager ces résultats</button>
+  <div id="sharePanel" class="sharebox hidden">
+   <h3>Partager avec vos proches</h3>
+   <p class="note">Le lien rouvre exactement cette simulation, avec vos paramètres. Ils sont inscrits dans le lien lui-même : aucun serveur ne les reçoit ni ne les garde. Mais toute personne qui a le lien peut voir vos salaires et vos trimestres : envoyez-le seulement à des proches.</p>
+   <div class="check"><input id="shareNames" type="checkbox"><label for="shareNames">Inclure les prénoms</label></div>
+   <label for="shareUrl" class="note" style="display:block;margin-top:10px">Lien à envoyer</label>
+   <input id="shareUrl" type="text" readonly>
+   <div class="seg"><button type="button" id="shareCopy" class="main">Copier le lien</button><button type="button" id="shareNative" class="hidden">Envoyer par…</button><a id="shareMail" class="btnlink" href="#">Par e-mail</a></div>
+   <p class="note" id="shareMsg" role="status" aria-live="polite"></p>
+  </div>
+ </div>
 </div>
-<div class="chead"><div class="legend" id="legend"></div>
- <div class="seg" style="margin:0"><span role="group" aria-label="Personne" class="seg" style="margin:0" id="who"></span><span role="group" aria-label="Unité" class="seg" style="margin:0"><button type="button" id="u-an" aria-pressed="false">Par an</button><button type="button" id="u-mois" aria-pressed="true">Par mois</button></span></div></div>
-<div class="chartbox"><h3 id="chartTitle" style="padding:0 6px"></h3><svg id="chart" class="chart" role="img" aria-label="Revenu net selon les trois scénarios"></svg><div class="tip" id="tip"></div></div>
-<details style="margin-top:12px"><summary>Voir les chiffres année par année</summary>
+
+<div role="tabpanel" id="tp-year" aria-labelledby="tb-year" class="hidden">
+ <h2>Année par année</h2>
+ <p>Revenus nets en euros d'aujourd'hui. Choisissez le scénario à détailler ; l'unité suit le réglage de l'onglet Résultats.</p>
  <div class="seg" role="group" aria-label="Scénario du tableau" id="tabSeg"></div>
  <div class="scroll"><table class="num"><thead id="ytHead"></thead><tbody id="yt"></tbody></table></div>
-</details>
-</div></div>
-
 </div>
-<aside id="side" aria-labelledby="sideTitle">
-<div class="sidehead"><div><h2 id="sideTitle" style="margin:0">Vos paramètres</h2><p class="note" id="miniTot" style="margin:2px 0 0"></p></div><button type="button" id="sideClose" class="main">Voir les résultats</button></div>
-<p class="note" style="margin-top:10px">Modifiez n'importe quelle valeur : la simulation se met à jour aussitôt.</p>
-<div id="paramHost" class="params"></div>
-<div class="seg" style="margin-top:16px"><button type="button" id="restart">Reprendre le questionnaire</button><button type="button" id="reset">Effacer et recommencer</button></div>
-</aside></div>
-<button type="button" id="fab" class="main" aria-controls="side" aria-expanded="false">Modifier mes paramètres</button>
 
-<div class="band dark"><div class="wrap">
-<h2>Ce que chaque programme change</h2>
-<p class="lede">Mesures annoncées, supposées appliquées telles quelles. Ni la mise en œuvre réelle, ni le financement, ni les effets sur l'économie ne sont simulés.</p>
-<div class="scroll"><table class="prog stack">
+<div role="tabpanel" id="tp-par" aria-labelledby="tb-par" class="hidden">
+ <h2>Mes paramètres</h2>
+ <p>Modifiez n'importe quelle valeur : la simulation se met à jour aussitôt.</p>
+ <div id="parSlot"></div>
+</div>
+
+<div role="tabpanel" id="tp-prog" aria-labelledby="tb-prog" class="hidden">
+ <h2>Ce que chaque programme change</h2>
+ <p>Mesures annoncées, supposées appliquées telles quelles. Ni la mise en œuvre réelle, ni le financement, ni les effets sur l'économie ne sont simulés.</p>
+ <div class="scroll"><table class="prog stack">
 <thead><tr><th>Sujet</th><th>Loi actuelle</th><th>LFI</th><th>RN</th></tr></thead>
 <tbody>
 <tr><td>Âge de départ</td><td>64 ans pour les personnes nées à partir de 1968 (réforme 2023, suspendue jusqu'en 2028) ; carrières longues dès 58 à 63 ans ; 172 trimestres</td><td>60 ans avec 40 annuités (160 trimestres)</td><td>60 à 62 ans selon l'âge de début de carrière (40 à 42 annuités)</td></tr>
@@ -173,20 +209,21 @@ details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;alig
 <tr><td>Pension minimum</td><td>Environ 85 % du SMIC net pour une carrière complète</td><td>Au moins le SMIC revalorisé (environ 1 700 € net) pour une carrière complète</td><td>Pas de mesure connue au-delà du programme 2022</td></tr>
 <tr><td>Minimum vieillesse (dès 65 ans)</td><td>1 044 € par mois pour une personne seule, 1 620 € pour un couple (2026), en complément des autres ressources</td><td>Porté au seuil de pauvreté : 1 337 € pour une personne seule selon le programme ; 2 006 € supposés pour un couple</td><td>Inchangé : les 1 000 € promis en 2022 sont déjà dépassés. Supprimé au-delà de 3 000 € de pension, ce qui ne change rien en pratique</td></tr>
 <tr><td>Majoration 3 enfants</td><td>+10 % pour chaque parent</td><td>Inchangée</td><td>Supprimée progressivement pour les pères, 12 % pour les mères</td></tr>
-<tr><td>Impôt sur le revenu</td><td>Barème à 5 tranches, imposition commune des couples</td><td>14 tranches de 0 % à 70 %, imposition individuelle, crédit d'impôt par enfant</td><td>Moins de 30 ans exonérés ; part fiscale entière dès le 2e enfant</td></tr>
+<tr><td>Impôt sur le revenu</td><td>Barème à 5 tranches, imposition commune des couples</td><td>14 tranches de 0 % à 70 %, imposition individuelle, crédit d'impôt par enfant (montant non publié : réglable)</td><td>Moins de 30 ans exonérés ; part fiscale entière dès le 2e enfant</td></tr>
+<tr><td>Salaires</td><td>SMIC à environ 1 443 € net</td><td>SMIC à 1 700 € net, appliqué aux salaires inférieurs (l'effet sur les salaires juste au-dessus n'est pas simulé)</td><td>Pas de hausse du SMIC</td></tr>
 <tr><td>Fonction publique</td><td>Point d'indice gelé depuis 2023</td><td>Point d'indice +10 %, puis indexé sur l'inflation</td><td>Pas d'engagement</td></tr>
 <tr><td>CSG et santé</td><td>CSG 9,2 % sur les salaires, 8,3 % sur les pensions ; mutuelle à payer</td><td>CSG progressive (barème jamais publié) ; « 100 % Sécu » : soins remboursés à 100 %, mutuelles intégrées</td><td>TVA à 5,5 % sur l'énergie et les carburants (programme 2022)</td></tr>
 </tbody></table></div>
-<h2 style="margin-top:36px">CSG progressive : les hypothèses de la simulation</h2>
-<p>LFI n'a jamais publié de barème : le programme 2022 parlait de 14 tranches, le simulateur du mouvement en utilisait 5, et le programme 2027 annonce une « part progressive selon les revenus ». Ces trois barèmes sont donc des hypothèses construites pour la simulation, pas des propositions du parti. Comme l'annonce LFI, ils allègent la CSG des revenus modestes et moyens et l'alourdissent pour les plus élevés. Taux marginaux par personne, sur le revenu brut mensuel (salaire ou pension), à la place de la CSG actuelle de 9,2 % (8,3 % sur les pensions).</p>
-<div class="scroll"><table class="prog num"><thead><tr><th>Revenu brut mensuel</th><th>Favorable</th><th>Central (par défaut)</th><th>Sévère (test de risque)</th></tr></thead><tbody>
+ <h2 style="margin-top:40px">CSG progressive : les hypothèses de la simulation</h2>
+ <p>LFI n'a jamais publié de barème : le programme 2022 parlait de 14 tranches, le simulateur du mouvement en utilisait 5, et le programme 2027 annonce une « part progressive selon les revenus ». Ces trois barèmes sont donc des hypothèses construites pour la simulation, pas des propositions du parti. Comme l'annonce LFI, ils allègent la CSG des revenus modestes et moyens et l'alourdissent pour les plus élevés. Taux marginaux par personne, sur le revenu brut mensuel (salaire ou pension), à la place de la CSG actuelle de 9,2 % (8,3 % sur les pensions).</p>
+ <div class="scroll"><table class="prog num"><thead><tr><th>Revenu brut mensuel</th><th>Favorable</th><th>Central (par défaut)</th><th>Sévère (test de risque)</th></tr></thead><tbody>
 <tr><td>Jusqu'à 1 500 €</td><td>3 %</td><td>4 %</td><td>5 %</td></tr><tr><td>1 500 à 3 000 €</td><td>6 %</td><td>7 %</td><td>8 %</td></tr><tr><td>3 000 à 5 000 €</td><td>9,2 %</td><td>9,2 %</td><td>10,5 %</td></tr><tr><td>5 000 à 8 000 €</td><td>12 %</td><td>13 %</td><td>16 %</td></tr><tr><td>Au-delà de 8 000 €</td><td>15 %</td><td>18 %</td><td>25 %</td></tr>
 <tr><td>On paie plus qu'aujourd'hui au-delà de</td><td>9 000 € brut/mois</td><td>7 900 € brut/mois</td><td>5 800 € brut/mois</td></tr></tbody></table></div>
-</div></div>
+</div>
 
-<div class="band"><div class="wrap two">
-<div>
-<h2>Comment c'est calculé</h2>
+<div role="tabpanel" id="tp-meth" aria-labelledby="tb-meth" class="hidden">
+ <div class="two">
+ <div><h2>Comment c'est calculé</h2>
 <ul>
 <li>Année par année, de 2027 jusqu'à vos 80 ans, en euros constants. Salaires et pensions évoluent au rythme que vous indiquez, au-delà de l'inflation.</li>
 <li>Salarié du privé : pension de base = 50 % du salaire annuel moyen des 25 meilleures années (plafonné), au prorata des trimestres, avec décote ou surcote ; plus la retraite complémentaire Agirc-Arrco, estimée à partir de votre salaire si vous ne connaissez pas vos points.</li>
@@ -196,24 +233,35 @@ details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;alig
 <li>Impôt sur le revenu recalculé chaque année (quotient familial, plafonnement, décote). Barème LFI reconstitué à partir de l'amendement LFI de 2021, recalé sur 2027.</li>
 <li>« Le plus tôt possible » : premier âge où une pension peut être versée. « Pension complète » : premier âge où la pension n'est plus réduite, ni par la décote ni par le prorata des trimestres (ou 67 ans). « À âge égal » : le même âge dans les trois scénarios, celui de la pension complète avec la loi actuelle.</li>
 </ul>
-</div>
-<div>
-<h2>Limites</h2>
+ </div>
+ <div><h2>Limites</h2>
 <ul>
 <li>Les âges sont arrondis à l'année ; les carrières mêlant plusieurs régimes, les périodes de chômage ou de temps partiel futures ne sont pas simulées.</li>
 <li>Vos trimestres et vos points réels sont sur votre relevé de carrière, sur <a href="https://www.info-retraite.fr">info-retraite.fr</a> : c'est la donnée qui fait le plus bouger les résultats.</li>
+<li>Les aides sociales (RSA, prime d'activité, APL, AAH), la garantie d'autonomie et la gratuité de services promise par LFI (école, transports, eau, premières tranches d'énergie) ne sont pas simulées : elles dépendent de vos dépenses. Le site militant <a href="https://cachangequoi.fr/">cachangequoi.fr</a> chiffre ces mesures, pour le seul programme LFI.</li>
 <li>Les programmes restent flous sur des points importants : calendrier, paliers RN, barème LFI exact, CSG progressive, retraites complémentaires (supposées alignées sur la retraite de base).</li>
 <li>Outil indicatif et indépendant, sans lien avec un parti. Il ne remplace ni un relevé de carrière officiel ni le conseil d'un professionnel.</li>
 </ul>
-<h2 style="margin-top:24px">Sources</h2>
+ <h2 style="margin-top:28px">Sources</h2>
 <ul class="note">
 <li><a href="https://melenchon2027.fr/programme/livre/">Programme LFI 2027</a> · <a href="https://lessentieldeleco.fr/9727-programme-de-melenchon-ce-qui-changerait-pour-votre-salaire-vos-impots-et-votre-retraite/">L'Essentiel de l'Éco</a> · <a href="https://www.moneyvox.fr/impot/actualites/98545/impot-sur-les-revenus-14-nouvelles-tranches-pour-le-bareme-ca-change-quoi">MoneyVox</a></li>
 <li><a href="https://www.publicsenat.fr/actualites/politique/presidentielle-2027-que-contient-la-reforme-des-retraites-presentee-par-marine-le-pen">Public Sénat : réforme des retraites RN</a> · <a href="https://mlafrance.fr/programme">Programme RN 2022</a></li>
 <li><a href="https://www.vie-publique.fr/loi/300445-loi-de-financement-de-la-securite-sociale-2026-retraites-lfss">Vie publique : suspension de la réforme 2023</a> · <a href="https://retraitesdeletat.gouv.fr/actif/le-calcul-de-ma-retraite/la-majoration-pour-enfants">Service des retraites de l'État</a></li>
 </ul>
-<p class="note" style="margin-top:12px">Version de décembre 2026.</p>
+ <p class="note" style="margin-top:12px">Outil indépendant, sans lien avec un parti. Version de décembre 2026.</p>
+ </div></div>
 </div>
+
 </div></div>
+</div>
+<aside id="side" aria-labelledby="sideTitle">
+<div class="sidehead"><div><h2 id="sideTitle">Vos paramètres</h2><p class="note" id="miniTot" style="margin:2px 0 0"></p></div><button type="button" id="sideClose" class="main">Voir les résultats</button></div>
+<div id="paramWrap">
+<div id="paramHost" class="params"></div>
+<div class="seg" style="margin-top:16px"><button type="button" id="restart">Reprendre le questionnaire</button><button type="button" id="reset">Effacer et recommencer</button></div>
+</div>
+</aside></div>
+<button type="button" id="fab" class="main" aria-controls="side" aria-expanded="false">Modifier mes paramètres</button>
 </section>
 
 <div id="formPool" class="hidden"></div>
@@ -248,9 +296,10 @@ function Model(S){
   if(sc==='RN'){const [pL,pD]=P.start<20?[60,160]:P.start<23?[61,164]:[62,168];return{L:pL,Dref:pD,cl,clD:gD,dec:H.rnDec?.05:.0125,cap:H.rnDec?.5:.25,annul:67,decote:true}}
   return{L:gL,Dref:gD,cl,clD:gD,dec:.0125,cap:.25,annul:67,decote:true};
  }
+ const SMIC_LFI=1700/(.79*.97)*12;
  function pay(P,sc,y){
-  if(P.status==='fp'){const tib=P.brut*12*g(P,y)*pf(sc,y),pr=(P.primesM*12+P.bonus)*g(P,y);return{imp:tib*.822+pr*.915,brut:tib+pr,tib}}
-  const b=annual(P)*g(P,y);return{imp:b*.79,brut:b,tib:0}
+  if(P.status==='fp'){let tib=P.brut*12*g(P,y)*pf(sc,y);const pr=(P.primesM*12+P.bonus)*g(P,y);if(sc==='LFI'&&tib+pr<SMIC_LFI)tib=SMIC_LFI-pr;return{imp:tib*.822+pr*.915,brut:tib+pr,tib}}
+  let b=annual(P)*g(P,y);if(sc==='LFI'&&b<SMIC_LFI)b=SMIC_LFI;return{imp:b*.79,brut:b,tib:0}
  }
  function majo(P,sc){if(kids<3)return 0;const ex=P.status==='fp'?.05*(kids-3):0;if(sc==='RN')return P.sex==='f'?.12+ex:(H.rnMajoH>0?H.rnMajoH/100+ex:0);return .10+ex}
  function pension(P,sc,sY,cY){
@@ -286,7 +335,9 @@ function Model(S){
    const nk=y<=+H.kidsUntil?(+H.kidsCharge||0):0;
    const share=H.rentReg==='fon'?.7:.5,tax=(+H.rent||0)*share,csgd=tax*.068;
    let ir,irs;
-   if(sc==='LFI'){const cr=QF*nk/ppl.length;irs=per.map((q,i)=>Math.max(0,bar(Math.max(0,q.rni+(i===0?tax-csgd:0)),LFI)-cr));ir=irs.reduce((a,b)=>a+b,0)}
+   if(sc==='LFI'&&H.lfiKid!=='qf'){const cr=(+H.lfiKid||0)*nk/ppl.length;irs=per.map((q,i)=>Math.max(0,bar(Math.max(0,q.rni+(i===0?tax-csgd:0)),LFI)-cr));ir=irs.reduce((a,b)=>a+b,0)}
+   else if(sc==='LFI'){const parts=(couple?2:1)+(nk<=2?.5*nk:1+(nk-2))+(!couple&&nk?.5:0),R=Math.max(0,per.reduce((a,q)=>a+q.rni,0)+tax-csgd);
+    ir=bar(R/parts,LFI)*parts;const tot=per.reduce((a,q)=>a+Math.max(0,q.rni),0)+Math.max(0,tax-csgd);irs=per.map(q=>tot?ir*Math.max(0,q.rni)/tot:0)}
    else{let kp;if(sc==='RN')kp=nk?.5+(nk-1):0;else kp=nk<=2?.5*nk:1+(nk-2);const parts=(couple?2:1)+kp+(!couple&&nk?.5:0);
     ir=irQF(per.reduce((a,q)=>a+q.rni,0)+tax-csgd,parts,couple);const tot=per.reduce((a,q)=>a+Math.max(0,q.rni),0)+Math.max(0,tax-csgd);irs=per.map(q=>tot?ir*Math.max(0,q.rni)/tot:0)}
    const free=sc==='LFI'&&H.lfiSecu;
@@ -314,13 +365,13 @@ const DEF={couple:'2',kids:2,kidsCharge:1,kidsUntil:2031,
  p0_name:'Vous',p0_sex:'h',p0_bYear:1975,p0_bMonth:'5',p0_status:'prive',p0_start:22,p0_q:110,p0_brut:3800,p0_primesM:0,p0_bonus:3000,p0_growth:0.5,p0_sam:0,p0_pts:0,
  p1_name:'Votre conjoint',p1_sex:'f',p1_bYear:1977,p1_bMonth:'2',p1_status:'fp',p1_start:23,p1_q:92,p1_brut:2600,p1_primesM:600,p1_bonus:0,p1_growth:0.5,p1_sam:0,p1_pts:0,
  rent:0,rentIn:0,rentPer:'mois',rentReg:'bic',mutA:45,mutR:110,
- erosion:1,lfiPoint:10,lfiCsg:'centre',lfiSecu:true,rnDec:true,rnMajoH:'0',rnTva:true,endAge:80,
- csgV2:1,strategy:'full',unit:'mois',who:'foyer',mode:'wizard',step:0};
+ erosion:1,lfiPoint:10,lfiCsg:'centre',lfiKid:'1000',lfiSecu:true,rnDec:true,rnMajoH:'0',rnTva:true,endAge:80,
+ csgV2:1,tab:'res',strategy:'full',unit:'mois',who:'foyer',mode:'wizard',step:0};
 const KEY='simulateur-retraite-2027-v1';
 let st={...DEF};
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s){st={...DEF,...s};if(st.strategy==='opt')st.strategy='same';if(!s.csgV2){st.lfiCsg='centre'}st.csgV2=1;if(s.rent&&s.rentIn==null){st.rentIn=s.rent;st.rentPer='an'}}}catch(e){}
 let SHARED=false;
-const SKIP=new Set(['mode','step']);
+const SKIP=new Set(['mode','step','tab']);
 const b64e=str=>{const b=new TextEncoder().encode(str);let bin='';b.forEach(x=>bin+=String.fromCharCode(x));return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
 const b64d=t=>{t=t.replace(/-/g,'+').replace(/_/g,'/');const bin=atob(t);return new TextDecoder().decode(Uint8Array.from(bin,c=>c.charCodeAt(0)))};
 const okKey=k=>(k in DEF&&!SKIP.has(k))||/^m_(BASE|LFI|RN)_[01]$/.test(k);
@@ -381,6 +432,7 @@ const GROUPS=[
   fld('erosion','Fonctionnaires : perte annuelle du point d\'indice','% par an, loi actuelle et RN',num('erosion',.25,0,5)),
   fld('lfiPoint','LFI : hausse du point d\'indice','%',num('lfiPoint',1,0,30)),
   fld('lfiCsg','LFI : CSG progressive','Barème non publié : hypothèses détaillées plus bas',sel('lfiCsg',[['none','Non appliquée'],['douce','Barème favorable'],['centre','Barème central'],['forte','Barème sévère (test de risque)']])),
+  fld('lfiKid','LFI : enfants à charge et impôt','Le programme remplace le quotient conjugal par un crédit d\'impôt par enfant, sans en donner le montant',sel('lfiKid',[['qf','Quotient familial conservé'],['500','Crédit de 500 € par enfant'],['1000','Crédit de 1 000 € par enfant'],['1807','Crédit de 1 807 € par enfant (avantage maximal actuel)']])),
   chk('lfiSecu','LFI : « 100 % Sécu », plus de complémentaire santé à payer'),
   fld('rnMajoH','RN : majoration 3 enfants des pères','10 % aujourd\'hui',sel('rnMajoH',[['0','0 %'],['5','5 %'],['10','10 %']])),
   chk('rnDec','RN : décote renforcée à 5 % par trimestre manquant'),
@@ -412,7 +464,7 @@ function summaries(){
  const S={g_foyer:`${st.couple==='2'?'Couple':'Seul(e)'}, ${st.kids} enfant${st.kids>1?'s':''}${st.kidsCharge?`, ${st.kidsCharge} à charge jusqu'en ${st.kidsUntil}`:''}`,
   g_p0id:who(ppl[0],0),g_p0rev:rev(ppl[0]),g_p1:ppl[1]?who(ppl[1],1)+' · '+rev(ppl[1]):'',
   g_other:`Loyers ${eur(+st.rentIn)}/${st.rentPer==='mois'?'mois':'an'} · mutuelle ${eur(+st.mutA)} puis ${eur(+st.mutR)}/mois`,
-  g_hyp:`Jusqu'à ${st.endAge} ans · CSG LFI : ${({none:'non appliquée',douce:'favorable',centre:'centrale',forte:'sévère'})[st.lfiCsg]} · 100 % Sécu ${st.lfiSecu?'oui':'non'} · décote RN ${st.rnDec?'5 %':'1,25 %'}`,
+  g_hyp:`Jusqu'à ${st.endAge} ans · CSG LFI : ${({none:'non appliquée',douce:'favorable',centre:'centrale',forte:'sévère'})[st.lfiCsg]} · enfants LFI : ${st.lfiKid==='qf'?'quotient familial':nf.format(+st.lfiKid)+' €/enfant'} · 100 % Sécu ${st.lfiSecu?'oui':'non'} · décote RN ${st.rnDec?'5 %':'1,25 %'}`,
   g_man:SC.map(s=>s.name+' : '+ppl.map((P,i)=>(st['m_'+s.id+'_'+i]||'?')+' ans').join(' / ')).join(' · ')};
  for(const g in S){const e=$('sum_'+g);if(e)e.textContent=S[g]}
 }
@@ -426,7 +478,7 @@ function showWizard(){
  st.mode='wizard';$('wizard').classList.remove('hidden');$('results').classList.add('hidden');
  const list=stepsList();st.step=Math.min(st.step,list.length-1);
  const host=$('wizHost');GROUPS.forEach(g=>{const el=$(g.id);if(list[st.step]===g.id)host.appendChild(el);else pool.appendChild(el)});
- $('steps').innerHTML=list.map((_,i)=>`<i class="${i<=st.step?'on':''}"></i>`).join('');
+ $('progBar').style.width=((st.step+1)/list.length*100)+'%';
  $('stepLabel').textContent=`Étape ${st.step+1} sur ${list.length}`;
  $('prev').disabled=st.step===0;$('next').textContent=st.step===list.length-1?'Voir ma simulation':'Continuer';
  if(list[st.step]==='g_dep')depTable();
@@ -445,7 +497,7 @@ function showResults(){
  st.mode='results';$('wizard').classList.add('hidden');$('results').classList.remove('hidden');
  const host=$('paramHost');GROUPS.filter(g=>!g.wizOnly).forEach(g=>host.appendChild($(g.id)));pool.appendChild($('g_dep'));
  host.querySelectorAll('legend').forEach(l=>{l.tabIndex=0;l.setAttribute('role','button');l.setAttribute('aria-expanded',l.parentElement.classList.contains('open'))});
- manTable();decorate();update();window.scrollTo({top:0});
+ manTable();decorate();update();setTab(st.tab||'res');window.scrollTo({top:0});
 }
 function manTable(){
  const M=Model(st),ppl=persons();
@@ -460,20 +512,23 @@ function update(){
  const endY=ppl[0].bYear+(+st.endAge);
  const tot={};SC.forEach(s=>tot[s.id]=plans[s.id].rows.reduce((a,r)=>a+r.dispo,0));
  const base=tot.BASE;
- $('resTitle').textContent=`Vos revenus jusqu'à ${st.endAge} ans, selon le scénario`;
  $('strat').innerHTML=STRAT.map(([id,l])=>`<button type="button" data-s="${id}" aria-pressed="${id===strat}">${l}</button>`).join('');
  $('stratNote').innerHTML=esc(STRAT.find(x=>x[0]===strat)[2])+(strat==='manual'?' <a href="#g_man">Aller aux âges</a>':'');
  $('kpis').innerHTML=SC.map(s=>{const pl=plans[s.id],d=tot[s.id]-base;
   const ret=pl.rows.filter(r=>r.y>=Math.max(...pl.plan.map(p=>p.cY)));
   const retM=ret.length?ret.reduce((a,r)=>a+r.dispo,0)/ret.length/12:0;
   const yrs=pl.plan.reduce((a,p,i)=>a+Math.max(0,endY+1-p.sY),0);
-  return `<div class="kpi"><div class="k"><i class="sw" style="background:${s.c}"></i>${s.name}</div>
-  <div class="v">${k(tot[s.id])}</div><div class="d ${s.id==='BASE'?'':(d>=0?'up':'down')}">${s.id==='BASE'?'Référence, cumul '+Y0+'–'+endY:sk(d)+' par rapport à la loi actuelle'}</div>
+  return `<div class="fig"><div class="k"><i class="sw" style="background:${s.c}"></i>${s.name}</div>
+  <div class="v">${k(tot[s.id])}</div><div class="d ${s.id==='BASE'?'':(d>=0?'up':'down')}">${s.id==='BASE'?'Cumul '+Y0+'–'+endY+', référence':sk(d)+' par rapport à la loi actuelle'}</div>
   <dl>${pl.plan.map((p,i)=>`<dt>${nm(i)}</dt><dd>départ à ${p.a} ans (${p.sY})${p.cY>p.sY?`, pension en ${p.cY}`:''}</dd><dt></dt><dd>pension ${eur(p.pn/12)} net/mois</dd>${p.D<p.Dref?`<dt></dt><dd class="note">réduite : ${p.D} trimestres sur ${p.Dref}</dd>`:''}`).join('')}
   <dt>Foyer retraité</dt><dd>${eur(retM)} par mois</dd><dt>Années de retraite</dt><dd>${yrs} d'ici ${endY}${ppl.length>1?' (à deux)':''}</dd></dl></div>`}).join('');
 $('miniTot').textContent=SC.map(s=>`${s.name} ${k(tot[s.id])}`).join(' · ');
  const best=SC.reduce((a,b)=>tot[b.id]>tot[a.id]?b:a);
- $('verdict').textContent=best.id==='BASE'?`Avec ces réponses, la loi actuelle vous laisse le plus de revenus cumulés jusqu'en ${endY}.`:`Avec ces réponses, le scénario ${best.name} vous laisse le plus de revenus cumulés jusqu'en ${endY} : ${sk(tot[best.id]-base)} par rapport à la loi actuelle.`;
+ const foyer=ppl.length>1?'votre foyer':'vous';const amt=v=>nf.format(Math.round(Math.abs(v)/1000)*1000)+' €';
+ $('verdict').textContent=best.id==='BASE'?`La loi actuelle ${ppl.length>1?'laisse à votre foyer':'vous laisse'} le plus de revenus d'ici ${endY}`:`Avec ${best.id==='LFI'?'le programme LFI':'le programme RN'}, ${foyer} ${ppl.length>1?'garde':'gardez'} ${amt(tot[best.id]-base)} de plus d'ici ${endY}`;
+ const other=SC.filter(x=>x.id!=='BASE'&&x.id!==best.id).map(x=>`${x.name} : ${sk(tot[x.id]-base)}`);
+ $('resSub').textContent=`Revenus nets cumulés de ${Y0} à ${endY}, après impôt, CSG et mutuelle, en euros d'aujourd'hui, comparés à la loi actuelle (${k(base)}).`+(best.id!=='BASE'&&other.length?` ${other[0]}.`:best.id==='BASE'?` ${SC.filter(x=>x.id!=='BASE').map(x=>`${x.name} : ${sk(tot[x.id]-base)}`).join(' ; ')}.`:'');
+ $('resPeriod').textContent=STRAT.find(x=>x[0]===strat)[1];
  $('who').innerHTML=[['foyer','Foyer'],...ppl.map((P,i)=>['p'+i,nm(i)])].map(([id,l])=>`<button type="button" data-w="${id}" aria-pressed="${st.who===id}">${l}</button>`).join('');
  if(st.who==='p1'&&ppl.length<2)st.who='foyer';
  $('tabSeg').innerHTML=SC.map(s=>`<button type="button" data-t="${s.id}" aria-pressed="${s.id===tabSc}">${s.name}</button>`).join('');
@@ -533,6 +588,17 @@ function leave(){tip.style.display='none';svg.querySelector('.xh')?.setAttribute
 svg.addEventListener('pointermove',hover);svg.addEventListener('pointerdown',hover);svg.addEventListener('pointerleave',leave);
 const chartRO=new ResizeObserver(draw);chartRO.observe(svg);
 
+// ---------- tabs ----------
+const TABS=[['res','Résultats'],['year','Année par année'],['par','Mes paramètres'],['prog','Les programmes'],['meth','Méthode et sources']];
+$('tabbar').innerHTML=TABS.map(([id,l])=>`<button type="button" role="tab" id="tb-${id}" aria-controls="tp-${id}" aria-selected="false" tabindex="-1">${l}</button>`).join('');
+function setTab(id,focus){if(!TABS.some(t=>t[0]===id))id='res';st.tab=id;
+ TABS.forEach(([t])=>{const b=$('tb-'+t),on=t===id;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;$('tp-'+t).classList.toggle('hidden',!on)});
+ const pw=$('paramWrap');if(id==='par'){closeSide();$('parSlot').appendChild(pw);$('layout').classList.add('noside');fab.classList.add('hidden')}
+ else{if(pw.parentElement!==side)side.appendChild(pw);$('layout').classList.remove('noside');fab.classList.remove('hidden')}
+ $('paramHost').classList.toggle('wide',id==='par');
+ if(focus)$('tb-'+id).focus();if(id==='res')draw();save()}
+$('tabbar').addEventListener('click',e=>{const b=e.target.closest('[role=tab]');if(!b)return;setTab(b.id.slice(3));const t=$('tabbar').getBoundingClientRect().top;if(t<0||window.scrollY>$('tabbar').closest('nav').offsetTop)window.scrollTo({top:$('tabbar').closest('nav').offsetTop})});
+$('tabbar').addEventListener('keydown',e=>{const i=TABS.findIndex(t=>t[0]===st.tab);let j=null;if(e.key==='ArrowRight')j=(i+1)%TABS.length;else if(e.key==='ArrowLeft')j=(i-1+TABS.length)%TABS.length;else if(e.key==='Home')j=0;else if(e.key==='End')j=TABS.length-1;if(j!=null){e.preventDefault();setTab(TABS[j][0],true)}});
 // ---------- events ----------
 document.addEventListener('input',e=>{if(!e.target.matches('fieldset input,fieldset select'))return;if(st.mode==='results'){update()}else{readInputs();decorate();save();if(stepsList()[st.step]==='g_dep')depTable()}});
 document.addEventListener('change',e=>{if(!e.target.matches('fieldset input,fieldset select'))return;readInputs();if(e.target.id==='couple'||e.target.id.endsWith('_name')){if(st.mode==='results'){manTable();update()}else showWizard()}else if(st.mode==='results')update()});
@@ -542,7 +608,7 @@ $('tabSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 $('u-an').addEventListener('click',()=>{st.unit='an';save();render()});
 $('u-mois').addEventListener('click',()=>{st.unit='mois';save();render()});
 const side=$('side'),fab=$('fab');
-function openSide(target){if(matchMedia('(max-width:1099px)').matches){side.classList.add('open');fab.setAttribute('aria-expanded','true');document.body.style.overflow='hidden';if(!target)$('sideClose').focus({preventScroll:true})}
+function openSide(target){if(st.tab==='par'){const fs=$(target);if(fs){if(!fs.classList.contains('open'))toggleGroup(fs);fs.scrollIntoView({block:'start'})}return}if(matchMedia('(max-width:1099px)').matches){side.classList.add('open');fab.setAttribute('aria-expanded','true');document.body.style.overflow='hidden';if(!target)$('sideClose').focus({preventScroll:true})}
  if(target){const fs=$(target);if(fs&&!fs.classList.contains('open'))toggleGroup(fs);if(fs){side.scrollTo({top:fs.offsetTop-80});fs.querySelector('legend')?.focus({preventScroll:true})}}}
 function closeSide(){if(!side.classList.contains('open'))return;side.classList.remove('open');fab.setAttribute('aria-expanded','false');document.body.style.overflow='';if(matchMedia('(max-width:1099px)').matches)fab.focus()}
 fab.addEventListener('click',()=>openSide());$('sideClose').addEventListener('click',closeSide);
