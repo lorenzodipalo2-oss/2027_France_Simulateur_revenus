@@ -248,7 +248,7 @@ ul{padding-left:20px;margin:0}li{margin-bottom:var(--s);max-width:72ch}
 
 <div role="tabpanel" id="tp-pop" aria-labelledby="tb-pop" class="hidden">
  <h2>Qui gagne avec le programme LFI ?</h2>
- <p>Estimation sur une population type : les salariés de 25 à 64 ans et les retraités, simulés un par un avec le même calcul que votre simulation, à âge de départ égal, puis pondérés selon leur poids dans la population. Gagner, ici, c'est toucher davantage de revenus nets cumulés (après impôt, CSG et mutuelle) qu'avec la loi actuelle sur toute la période.</p>
+ <p>Estimation sur une population type : les salariés et les indépendants de 25 à 64 ans et les retraités, simulés un par un avec le même calcul que votre simulation, à âge de départ égal, puis pondérés selon leur poids dans la population. Gagner, ici, c'est toucher davantage de revenus nets cumulés (après impôt, CSG et mutuelle) qu'avec la loi actuelle sur toute la période.</p>
  <div class="figs" id="popFigs"></div>
  <h3 class="mt">Part des gagnants et gain moyen par an, selon la période</h3>
  <div class="scroll"><table class="num" id="popTable"></table></div>
@@ -256,12 +256,14 @@ ul{padding-left:20px;margin:0}li{margin-bottom:var(--s);max-width:72ch}
  <h2 class="gap">Comment cette estimation est construite</h2>
  <ul>
  <li>Salaires : distribution des salaires nets en équivalent temps plein du privé en 2023 (Insee : 1 512 € pour le premier décile, 2 180 € pour la médiane, 4 302 € pour le neuvième décile), découpée en 40 tranches égales. La même distribution sert pour les fonctionnaires, comptés pour 20 % des salariés. Le temps partiel n'est pas pris en compte.</li>
+ <li>Indépendants (Insee, revenus 2024, hors agriculture) : 1,9 million d'artisans, commerçants, gérants et libéraux, dont la moitié gagne plus de 3 000 € par mois et 8 % plus de 10 000 € ; 1,4 million de micro-entrepreneurs qui n'ont pas d'emploi salarié à côté, avec un revenu médian d'environ 450 € par mois (simulés en prestations de services). Les 0,6 million de micro-entrepreneurs qui sont surtout salariés sont comptés comme salariés.</li>
  <li>Âges : huit tranches de cinq ans de 25 à 64 ans, pondérées comme l'emploi salarié. Carrières complètes depuis 22 ans, salaire en hausse de 0,5 % par an au-delà de l'inflation.</li>
  <li>Pensions : distribution des pensions brutes de droit direct des retraités résidant en France (DREES, fin 2020 : 34 % touchent 1 000 € ou moins, 8 % plus de 3 000 €, 1 % plus de 5 150 €), revalorisée au niveau de 2023 (moyenne de 1 666 €). Le minimum de pension LFI à 1 700 € n'est pas appliqué aux retraités actuels, faute de savoir qui a une carrière complète.</li>
- <li>Chacun est simulé seul et sans enfant : la fin du quotient conjugal, les enfants à charge, les revenus du patrimoine et les pensions de réversion ne sont pas comptés. Mutuelle de 45 € par mois en activité, 110 € à la retraite.</li>
+ <li>Chacun est simulé seul et sans enfant : la fin du quotient conjugal, les enfants à charge, les loyers, les revenus du capital et les pensions de réversion ne sont pas comptés. Or la fin de la flat tax pèse surtout sur les revenus élevés : la part de perdants parmi eux est donc sous-estimée. Mutuelle de 45 € par mois en activité, 110 € à la retraite.</li>
  <li>Chacun part à la retraite au même âge avec LFI et avec la loi actuelle : celui de sa pension complète d'aujourd'hui. On compare ainsi l'effet des mesures, sans compter comme une perte le fait que LFI permette de partir plus tôt. Les hypothèses LFI (CSG, point d'indice, « 100 % Sécu », crédit par enfant) sont celles de vos réglages : changez-les, l'estimation suit.</li>
  <li>Pour les retraités, l'essentiel du gain vient du « 100 % Sécu » (plus de mutuelle à payer, 1 320 € par an ici), du minimum vieillesse relevé et de la baisse de CSG sur les pensions modestes.</li>
- <li>Non compté : indépendants, chômeurs, étudiants et inactifs ; les effets sur les prix, l'emploi et les finances publiques ; les aides et services gratuits annoncés.</li>
+ <li>Les indépendants ne profitent pas du SMIC à 1 700 €, mais beaucoup touchent des petites pensions : le minimum LFI pour une carrière complète joue alors à plein. Ceux qui valident peu de trimestres (micro-entrepreneurs à faible chiffre d'affaires) gagnent surtout grâce au « 100 % Sécu ».</li>
+ <li>Non compté : agriculteurs, chômeurs, étudiants et inactifs ; les effets sur les prix, l'emploi et les finances publiques ; les aides et services gratuits annoncés.</li>
  </ul>
  <p class="note">Ordre de grandeur pour se repérer, pas une étude d'impact : une estimation sérieuse demanderait un modèle de microsimulation (comme Ines, de l'Insee et de la DREES) sur des données réelles de ménages.</p>
 </div>
@@ -279,6 +281,8 @@ ul{padding-left:20px;margin:0}li{margin-bottom:var(--s);max-width:72ch}
 <tr><td>Majoration 3 enfants</td><td>+10 % pour chaque parent</td><td>Inchangée</td><td>Supprimée progressivement pour les pères, 12 % pour les mères</td></tr>
 <tr><td>Impôt sur le revenu</td><td>Barème à 5 tranches, imposition commune des couples</td><td>14 tranches de 0 % à 70 %, imposition individuelle, crédit d'impôt par enfant (montant non publié : réglable)</td><td>Moins de 30 ans exonérés ; part fiscale entière dès le 2e enfant</td></tr>
 <tr><td>Salaires</td><td>SMIC à environ 1 443 € net</td><td>SMIC à 1 700 € net, appliqué aux salaires inférieurs (l'effet sur les salaires juste au-dessus n'est pas simulé)</td><td>Pas de hausse du SMIC</td></tr>
+<tr><td>Revenus du capital</td><td>Flat tax de 31,4 % sur les dividendes, intérêts et plus-values (12,8 % d'impôt + 18,6 % de prélèvements sociaux depuis 2026) ; loyers au barème, prélèvements sociaux de 17,2 %</td><td>Fin de la flat tax : revenus du capital imposés au barème à 14 tranches, prélèvements sociaux maintenus ; rétablissement de l'ISF (non simulé)</td><td>Pas de changement annoncé</td></tr>
+<tr><td>Indépendants</td><td>Retraite de base du régime général, complémentaire des indépendants par points ; artisans et commerçants valident au moins 3 trimestres par an (cotisation minimale) ; rien de tel pour les micro-entrepreneurs</td><td>Aucune mesure propre dans le programme : âge, décote, pension minimum, impôt, CSG et « 100 % Sécu » s'appliquent comme aux autres. Une proposition de loi LFI antérieure prévoyait une cotisation minimale pour tous (réglable)</td><td>Aucune mesure propre connue : les règles générales s'appliquent</td></tr>
 <tr><td>Fonction publique</td><td>Point d'indice gelé depuis 2023</td><td>Point d'indice +10 %, puis indexé sur l'inflation</td><td>Pas d'engagement</td></tr>
 <tr><td>CSG et santé</td><td>CSG 9,2 % sur les salaires, 8,3 % sur les pensions ; mutuelle à payer</td><td>CSG progressive (barème jamais publié) ; « 100 % Sécu » : soins remboursés à 100 %, mutuelles intégrées</td><td>TVA à 5,5 % sur l'énergie et les carburants (programme 2022)</td></tr>
 </tbody></table></div>
@@ -296,6 +300,9 @@ ul{padding-left:20px;margin:0}li{margin-bottom:var(--s);max-width:72ch}
 <ul>
 <li>Année par année, de 2027 jusqu'à la fin de la période choisie (par défaut vos 75 ans, et au moins dix ans), en euros constants. Salaires et pensions évoluent au rythme que vous indiquez, au-delà de l'inflation.</li>
 <li>Salarié du privé : pension de base = 50 % du salaire annuel moyen des 25 meilleures années (plafonné), au prorata des trimestres, avec décote ou surcote ; plus la retraite complémentaire Agirc-Arrco, estimée à partir de votre salaire si vous ne connaissez pas vos points.</li>
+<li>Indépendant (artisan, commerçant, gérant majoritaire) : même pension de base que dans le privé, calculée sur le revenu professionnel ; complémentaire des indépendants par points (7 % du revenu jusqu'au plafond de la Sécurité sociale, 8 % au-delà ; point acheté 21,726 €, servi 1,347 € par an). Au moins 3 trimestres par an grâce à la cotisation minimale ; 4 si le revenu dépasse 600 heures de SMIC (environ 7 200 €). Impôt sur le revenu professionnel, sans l'abattement de 10 % des salariés.</li>
+<li>Micro-entrepreneur : revenu = chiffre d'affaires moins l'abattement forfaitaire (71 % en vente, 50 % en services, 34 % en libéral), qui sert à la fois pour l'impôt, la CSG et la retraite. Cotisations de 12,3 %, 21,2 % ou 26,1 % du chiffre d'affaires (2026). Un trimestre validé par tranche d'environ 1 800 € de revenu, quatre au plus.</li>
+<li>Revenus du capital : flat tax de 31,4 % avec la loi actuelle et le RN. Avec LFI (réglage par défaut), ils s'ajoutent au revenu imposable au barème, après déduction de 6,8 % de CSG, et gardent 18,6 % de prélèvements sociaux. L'option du barème avec abattement de 40 % sur les dividendes, ouverte aujourd'hui aux foyers peu imposés, n'est pas simulée.</li>
 <li>Fonctionnaire : 75 % du traitement indiciaire des 6 derniers mois, au prorata des trimestres, plus une petite retraite additionnelle sur les primes.</li>
 <li>Minimum vieillesse (ASPA) : à partir de 65 ans, il complète les ressources du foyer jusqu'au plafond, dans les trois scénarios. Il n'est pas imposable, mais il peut être récupéré sur la succession au-delà d'un certain patrimoine, ce qui n'est pas simulé.</li>
 <li>Pour les mères, les trimestres accordés pour les enfants sont ajoutés automatiquement (8 par enfant dans le privé, 2 dans la fonction publique).</li>
@@ -305,6 +312,7 @@ ul{padding-left:20px;margin:0}li{margin-bottom:var(--s);max-width:72ch}
  </div>
  <div><h2>Limites</h2>
 <ul>
+<li>Professions libérales réglementées (avocats, médecins, notaires, experts-comptables…) : leurs caisses de retraite ont leurs propres règles, approchées ici par celles des artisans et commerçants. Pour les dividendes d'une société, seul l'impôt est simulé, pas l'arbitrage entre salaire et dividendes.</li>
 <li>Les âges sont arrondis à l'année ; les carrières mêlant plusieurs régimes, les périodes de chômage ou de temps partiel futures ne sont pas simulées.</li>
 <li>Vos trimestres et vos points réels sont sur votre relevé de carrière, sur <a href="https://www.info-retraite.fr">info-retraite.fr</a> : c'est la donnée qui fait le plus bouger les résultats.</li>
 <li>Les aides sociales (RSA, prime d'activité, APL, AAH), la garantie d'autonomie et la gratuité de services promise par LFI (école, transports, eau, premières tranches d'énergie) ne sont pas simulées : elles dépendent de vos dépenses. Le site militant <a href="https://cachangequoi.fr/">cachangequoi.fr</a> chiffre ces mesures, pour le seul programme LFI.</li>
@@ -315,6 +323,7 @@ ul{padding-left:20px;margin:0}li{margin-bottom:var(--s);max-width:72ch}
 <ul class="note">
 <li><a href="https://melenchon2027.fr/programme/livre/">Programme LFI 2027</a> · <a href="https://lessentieldeleco.fr/9727-programme-de-melenchon-ce-qui-changerait-pour-votre-salaire-vos-impots-et-votre-retraite/">L'Essentiel de l'Éco</a> · <a href="https://www.moneyvox.fr/impot/actualites/98545/impot-sur-les-revenus-14-nouvelles-tranches-pour-le-bareme-ca-change-quoi">MoneyVox</a></li>
 <li><a href="https://www.publicsenat.fr/actualites/politique/presidentielle-2027-que-contient-la-reforme-des-retraites-presentee-par-marine-le-pen">Public Sénat : réforme des retraites RN</a> · <a href="https://mlafrance.fr/programme">Programme RN 2022</a></li>
+<li><a href="https://www.insee.fr/fr/statistiques/9013403">Insee : revenus des non-salariés en 2024</a> · <a href="https://www.legifiscal.fr/reperes-fiscaux/flat-tax-pfu-champ-application-taux-applicables-2026.html">Flat tax 2026</a> · <a href="https://www.lassuranceretraite.fr/portail-info/hors-menu/annexe/travailleurs-independants/retraite-complementaire.html">Complémentaire des indépendants</a></li>
 <li><a href="https://www.vie-publique.fr/loi/300445-loi-de-financement-de-la-securite-sociale-2026-retraites-lfss">Vie publique : suspension de la réforme 2023</a> · <a href="https://retraitesdeletat.gouv.fr/actif/le-calcul-de-ma-retraite/la-majoration-pour-enfants">Service des retraites de l'État</a></li>
 </ul>
  <p class="note mt">Outil indépendant, sans lien avec un parti. Version de décembre 2026.</p>
@@ -368,6 +377,8 @@ ul{padding-left:20px;margin:0}li{margin-bottom:var(--s);max-width:72ch}
 /*MODEL*/
 const Y0=2027,PASS=48060,SMICN=1443,PT_A=20.1877,PT_V=1.4386,QF=1807;
 const AGC=[1,.96,.92,.88,.83,.78];
+// Indépendants : RCI 2026 (prix d'achat 21,726 €, valeur de service 1,347 €), trimestre = 150 h de SMIC, cotisation minimale = 450 h
+const RCI_A=21.726,RCI_V=1.347,QTH=1803,TI_MIN=5409,MICRO={vente:{ab:.71,t:.123},serv:{ab:.5,t:.212},lib:{ab:.34,t:.261}};
 const CUR=[[0,0],[11600,.11],[29579,.30],[84577,.41],[181917,.45]];
 const LK=10653/10292,LR=[0,.05,.10,.15,.20,.25,.30,.35,.40,.45,.50,.55,.60,.70];
 const LFI=[0,10292,15438,20584,27789,30876,33964,38081,44256,61752,102921,144089,267594,411683].map((t,i)=>[t*LK,LR[i]]);
@@ -384,11 +395,15 @@ function Model(S){
  const g=(P,y)=>Math.pow(1+P.growth/100,y-2026);
  const pf=(sc,y)=>sc==='LFI'?1+H.lfiPoint/100:Math.pow(1-H.erosion/100,Math.max(0,Math.min(y,2045)-2026));
  const mda=P=>P.sex==='f'?(P.status==='fp'?2:8)*kids:0;
- const ret=P=>P.status==='ret';
+ const ret=P=>P.status==='ret',ind=P=>P.status==='ti'||P.status==='micro';
+ const mic=P=>MICRO[P.act]||MICRO.serv;
+ const revCot=(P,y)=>P.status==='ti'?P.rev*g(P,y):P.ca*g(P,y)*(1-mic(P).ab);
+ const qY=(P,sc)=>{if(!ind(P))return 4;if(sc==='LFI'&&H.lfiTiMin)return 4;const b=revCot(P,Y0);return Math.min(4,Math.floor((P.status==='ti'?Math.max(b,TI_MIN):b)/QTH))};
  const endYear=ppl=>{const h=String(H.horizon||'a75');return h[0]==='y'?Y0+(+h.slice(1))-1:Math.max(ppl[0].bYear+(+h.slice(1)),Y0+9)};
- const Dc=(P,sY)=>P.q+4*Math.max(0,sY-Y0);
- const Dq=(P,sY)=>Dc(P,sY)+mda(P);
- const annual=P=>P.brut*12+P.bonus+(P.status==='fp'?P.primesM*12:0);
+ const Dc=(P,sY,sc)=>P.q+qY(P,sc)*Math.max(0,sY-Y0);
+ const Dq=(P,sY,sc)=>Dc(P,sY,sc)+mda(P);
+ const annual=P=>ind(P)?revCot(P,2026):P.brut*12+P.bonus+(P.status==='fp'?P.primesM*12:0);
+ const ptsTI=b=>(Math.min(b,PASS)*.07+Math.max(0,Math.min(b,4*PASS)-PASS)*.08)/RCI_A;
  const ptsY=b=>(Math.min(b,PASS)*.062+Math.max(0,b-PASS)*.17)/PT_A;
  function rule(P,sc){
   const [gL,gD]=genBase(P.bYear),cl=P.start<16?58:P.start<18?60:P.start<20?62:P.start<21?63:99;
@@ -398,57 +413,61 @@ function Model(S){
  }
  const SMIC_LFI=1700/(.79*.97)*12;
  function pay(P,sc,y){
+  if(P.status==='ti'){const R=P.rev*g(P,y);return{imp:R,brut:R/.9825,tib:0,net:R*.97,noAb:true}}
+  if(P.status==='micro'){const CA=P.ca*g(P,y),m=mic(P),b=CA*(1-m.ab);return{imp:b,brut:b/.9825,tib:0,net:CA*(1-m.t)-P.chg*g(P,y),noAb:true}}
   if(P.status==='fp'){let tib=P.brut*12*g(P,y)*pf(sc,y);const pr=(P.primesM*12+P.bonus)*g(P,y);if(sc==='LFI'&&tib+pr<SMIC_LFI)tib=SMIC_LFI-pr;return{imp:tib*.822+pr*.915,brut:tib+pr,tib}}
   let b=annual(P)*g(P,y);if(sc==='LFI'&&b<SMIC_LFI)b=SMIC_LFI;return{imp:b*.79,brut:b,tib:0}
  }
  function majo(P,sc){if(kids<3)return 0;const ex=P.status==='fp'?.05*(kids-3):0;if(sc==='RN')return P.sex==='f'?.12+ex:(H.rnMajoH>0?H.rnMajoH/100+ex:0);return .10+ex}
  function pension(P,sc,sY,cY){
   if(ret(P)){let pn=P.pen*12;if(sc==='LFI'&&P.full)pn=Math.max(pn,1700*12/.909);return pn}
-  const r=rule(P,sc),age=cY-P.bYear,D=Dq(P,sY);let L=r.L;
-  if(r.cl<99&&cY===sY&&Dc(P,sY)>=r.clD)L=Math.min(L,r.cl);
+  const r=rule(P,sc),age=cY-P.bYear,D=Dq(P,sY,sc);let L=r.L;
+  if(r.cl<99&&cY===sY&&Dc(P,sY,sc)>=r.clD)L=Math.min(L,r.cl);
   if(age<L)return null;
   const dec=(!r.decote||D>=r.Dref||age>=r.annul)?0:Math.min(Math.min(r.Dref-D,4*(r.annul-age))*r.dec,r.cap);
   const sur=Math.max(0,Math.min(D-r.Dref,4*(sY-P.bYear-L)))*.0125,maj=majo(P,sc);
   let pen;
-  if(P.status==='fp'){const tib=pay(P,sc,sY-1).tib;pen=Math.min(tib*.75*Math.min(1,D/r.Dref)*(1-dec)*(1+sur)*(1+maj),tib)+.0035*Math.min(P.primesM*12+P.bonus,.2*tib)*Dc(P,sY)/4}
+  if(P.status==='fp'){const tib=pay(P,sc,sY-1).tib;pen=Math.min(tib*.75*Math.min(1,D/r.Dref)*(1-dec)*(1+sur)*(1+maj),tib)+.0035*Math.min(P.primesM*12+P.bonus,.2*tib)*Dc(P,sY,sc)/4}
   else{const sam=P.sam>0?Math.min(P.sam,PASS):Math.min(PASS,annual(P))*.85;
    const base=.5*sam*Math.min(1,D/r.Dref)*(1-dec)*(1+sur)*(1+maj);
-   let pts=P.pts>0?P.pts:(P.q/4)*ptsY(annual(P))*.8;for(let y=Y0;y<sY;y++)pts+=ptsY(annual(P)*g(P,y));
+   const I=ind(P),pY=I?ptsTI:ptsY,pv=I?RCI_V:PT_V;
+   let pts=P.pts>0&&!I?P.pts:(P.q/4)*pY(annual(P))*.8;for(let y=Y0;y<sY;y++)pts+=pY(I?revCot(P,y):annual(P)*g(P,y));
    let coef=1;if(r.decote&&D<r.Dref&&age<67)coef=AGC[Math.max(0,Math.min(Math.ceil((r.Dref-D)/4),67-age,5))];
-   let ag=pts*PT_V*coef;if(kids>=3)ag+=Math.min(ag*.1,2200);pen=base+ag}
+   let ag=pts*pv*coef;if(kids>=3)ag+=Math.min(ag*.1,2200);pen=base+ag}
   if(D>=r.Dref&&dec===0)pen=Math.max(pen,(sc==='LFI'?1700:SMICN*.85)*12/.909);
   return pen;
  }
  const penNet=(sc,pb)=>pb*.909-csgD(sc,pb,.083);
  function earliest(P,sc){if(ret(P))return Y0-P.bYear;for(let a=55;a<=70;a++){const y=P.bYear+a;if(y<Y0)continue;if(pension(P,sc,y,y)!=null)return a}return 70}
- function fullAge(P,sc){if(ret(P))return Y0-P.bYear;const r=rule(P,sc),e=earliest(P,sc);for(let a=e;a<=Math.max(e,67);a++){if(Dq(P,P.bYear+a)>=r.Dref||a>=67)return a}return e}
+ function fullAge(P,sc){if(ret(P))return Y0-P.bYear;const r=rule(P,sc),e=earliest(P,sc);for(let a=e;a<=Math.max(e,67);a++){if(Dq(P,P.bYear+a,sc)>=r.Dref||a>=67)return a}return e}
  function optAge(P,sc){const e=earliest(P,sc);let best=-1,ba=e;for(let a=e;a<=Math.max(e,67);a++){const y=P.bYear+a,pb=pension(P,sc,y,y);if(pb==null)continue;const v=penNet(sc,pb)*(86-a);if(v>best+1){best=v;ba=a}}return ba}
  function stopAge(P,i,sc,strat){if(ret(P))return Y0-P.bYear;if(strat==='early')return earliest(P,sc);if(strat==='full')return fullAge(P,sc);if(strat==='same')return Math.max(earliest(P,sc),fullAge(P,'BASE'));const m=+S['m_'+sc+'_'+i];return m||fullAge(P,sc)}
  function simulate(sc,strat,ppl){
   const endY=endYear(ppl);
-  const plan=ppl.map((P,i)=>{const a=stopAge(P,i,sc,strat),sY=Math.max(Y0,P.bYear+a);let cY=sY;while(pension(P,sc,sY,cY)==null&&cY<sY+15)cY++;const pb=pension(P,sc,sY,cY)||0;return{a:sY-P.bYear,sY,cY,pb,pn:penNet(sc,pb),D:ret(P)?1:Dq(P,sY),Dref:ret(P)?1:rule(P,sc).Dref,ret:ret(P)}});
+  const plan=ppl.map((P,i)=>{const a=stopAge(P,i,sc,strat),sY=Math.max(Y0,P.bYear+a);let cY=sY;while(pension(P,sc,sY,cY)==null&&cY<sY+15)cY++;const pb=pension(P,sc,sY,cY)||0;return{a:sY-P.bYear,sY,cY,pb,pn:penNet(sc,pb),D:ret(P)?1:Dq(P,sY,sc),Dref:ret(P)?1:rule(P,sc).Dref,ret:ret(P)}});
   const rows=[];const couple=ppl.length===2;
   for(let y=Y0;y<=endY;y++){
    const per=ppl.map((P,i)=>{const pl=plan[i],age=y-P.bYear;
-    if(y<pl.sY){const w=pay(P,sc,y),net=w.imp*.97-csgD(sc,w.brut*.9825,.092);let rni=w.imp-Math.min(w.imp*.1,14426);if(sc==='RN'&&age<30)rni=0;return{net,rni,tag:'salaire',work:true,gb:w.brut}}
+    if(y<pl.sY){const w=pay(P,sc,y),net=(w.net!=null?w.net:w.imp*.97)-csgD(sc,w.brut*.9825,.092);let rni=w.noAb?w.imp:w.imp-Math.min(w.imp*.1,14426);if(sc==='RN'&&age<30)rni=0;return{net,rni,tag:ind(P)?'activité':'salaire',work:true,gb:w.brut}}
     if(y>=pl.cY){const i2=pl.pb*.941;return{net:pl.pn,rni:i2-Math.min(i2*.1,4399),tag:'pension',work:false,gb:pl.pb}}
     return{net:0,rni:0,tag:'sans revenu',work:false,gb:0}});
    const nk=y<=+H.kidsUntil?(+H.kidsCharge||0):0;
    const share=H.rentReg==='fon'?.7:.5,tax=(+H.rent||0)*share,csgd=tax*.068;
+   const capIn=+H.capIn||0,capBar=sc==='LFI'&&H.lfiCap!=='pfu',capTax=capBar?capIn*(1-.068):0,capNet=capIn*(1-.186)-(capBar?0:capIn*.128);
    let ir,irs;
-   if(sc==='LFI'&&H.lfiKid!=='qf'){const cr=(+H.lfiKid||0)*nk/ppl.length;irs=per.map((q,i)=>Math.max(0,bar(Math.max(0,q.rni+(i===0?tax-csgd:0)),LFI)-cr));ir=irs.reduce((a,b)=>a+b,0)}
-   else if(sc==='LFI'){const parts=(couple?2:1)+(nk<=2?.5*nk:1+(nk-2))+(!couple&&nk?.5:0),R=Math.max(0,per.reduce((a,q)=>a+q.rni,0)+tax-csgd);
-    ir=bar(R/parts,LFI)*parts;const tot=per.reduce((a,q)=>a+Math.max(0,q.rni),0)+Math.max(0,tax-csgd);irs=per.map(q=>tot?ir*Math.max(0,q.rni)/tot:0)}
+   if(sc==='LFI'&&H.lfiKid!=='qf'){const cr=(+H.lfiKid||0)*nk/ppl.length;irs=per.map((q,i)=>Math.max(0,bar(Math.max(0,q.rni+(i===0?tax-csgd+capTax:0)),LFI)-cr));ir=irs.reduce((a,b)=>a+b,0)}
+   else if(sc==='LFI'){const parts=(couple?2:1)+(nk<=2?.5*nk:1+(nk-2))+(!couple&&nk?.5:0),R=Math.max(0,per.reduce((a,q)=>a+q.rni,0)+tax-csgd+capTax);
+    ir=bar(R/parts,LFI)*parts;const tot=per.reduce((a,q)=>a+Math.max(0,q.rni),0)+Math.max(0,tax-csgd+capTax);irs=per.map(q=>tot?ir*Math.max(0,q.rni)/tot:0)}
    else{let kp;if(sc==='RN')kp=nk?.5+(nk-1):0;else kp=nk<=2?.5*nk:1+(nk-2);const parts=(couple?2:1)+kp+(!couple&&nk?.5:0);
     ir=irQF(per.reduce((a,q)=>a+q.rni,0)+tax-csgd,parts,couple);const tot=per.reduce((a,q)=>a+Math.max(0,q.rni),0)+Math.max(0,tax-csgd);irs=per.map(q=>tot?ir*Math.max(0,q.rni)/tot:0)}
    const free=sc==='LFI'&&H.lfiSecu;
    const muts=per.map(q=>free?0:12*(q.work?+H.mutA:+H.mutR));
    const rent=(+H.rent||0)-tax*.172,tva=sc==='RN'&&H.rnTva?450:0;
    const elig=per.map((q,i)=>!q.work&&y-ppl[i].bYear>=65),nE=elig.filter(Boolean).length;let aspa=0;
-   if(nE){const [s1,c2]=MINV[sc],ceil=(couple?c2:s1)*12,res=per.reduce((a,q)=>a+q.gb,0)+tax;aspa=Math.max(0,Math.min(ceil-res,(nE===2?c2:s1)*12))}
+   if(nE){const [s1,c2]=MINV[sc],ceil=(couple?c2:s1)*12,res=per.reduce((a,q)=>a+q.gb,0)+tax+capIn;aspa=Math.max(0,Math.min(ceil-res,(nE===2?c2:s1)*12))}
    per.forEach((q,i)=>{q.aspa=elig[i]?aspa/nE:0;if(q.aspa>0)q.tag+=' + minimum vieillesse'});
    const persons=per.map((q,i)=>q.net+q.aspa-irs[i]-muts[i]);
-   rows.push({y,per,persons,ir,rent,aspa,mut:muts.reduce((a,b)=>a+b,0),tva,dispo:per.reduce((a,q)=>a+q.net,0)+aspa+rent-ir-muts.reduce((a,b)=>a+b,0)+tva});
+   rows.push({y,per,persons,ir,rent,cap:capNet,aspa,mut:muts.reduce((a,b)=>a+b,0),tva,dispo:per.reduce((a,q)=>a+q.net,0)+aspa+rent+capNet-ir-muts.reduce((a,b)=>a+b,0)+tva});
   }
   return{plan,rows};
  }
@@ -465,10 +484,10 @@ const swS=s=>s.dash?`background:repeating-linear-gradient(90deg,${s.c} 0 6px,tra
 const HZ=[['a75','Jusqu\'à 75 ans'],['a80','Jusqu\'à 80 ans'],['a85','Jusqu\'à 85 ans'],['a90','Jusqu\'à 90 ans'],...[5,10,15,20,25,30,35,40].map(n=>['y'+n,`Les ${n} prochaines années`])];
 const MONTHS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
 const DEF={couple:'2',kids:2,kidsCharge:1,kidsUntil:2031,
- p0_name:'Vous',p0_sex:'h',p0_bYear:1975,p0_bMonth:'5',p0_status:'prive',p0_start:22,p0_q:110,p0_brut:3800,p0_primesM:0,p0_bonus:3000,p0_growth:0.5,p0_sam:0,p0_pts:0,p0_pen:1600,p0_full:false,
- p1_name:'Votre conjoint',p1_sex:'f',p1_bYear:1977,p1_bMonth:'2',p1_status:'fp',p1_start:23,p1_q:92,p1_brut:2600,p1_primesM:600,p1_bonus:0,p1_growth:0.5,p1_sam:0,p1_pts:0,p1_pen:1400,p1_full:false,
- rent:0,rentIn:0,rentPer:'mois',rentReg:'bic',mutA:45,mutR:110,
- erosion:1,lfiPoint:10,lfiCsg:'centre',lfiKid:'1000',lfiSecu:true,rnDec:true,rnMajoH:'0',rnTva:true,horizon:'a75',
+ p0_name:'Vous',p0_sex:'h',p0_bYear:1975,p0_bMonth:'5',p0_status:'prive',p0_start:22,p0_q:110,p0_brut:3800,p0_primesM:0,p0_bonus:3000,p0_growth:0.5,p0_sam:0,p0_pts:0,p0_pen:1600,p0_full:false,p0_rev:42000,p0_ca:50000,p0_act:'serv',p0_chg:0,
+ p1_name:'Votre conjoint',p1_sex:'f',p1_bYear:1977,p1_bMonth:'2',p1_status:'fp',p1_start:23,p1_q:92,p1_brut:2600,p1_primesM:600,p1_bonus:0,p1_growth:0.5,p1_sam:0,p1_pts:0,p1_pen:1400,p1_full:false,p1_rev:36000,p1_ca:40000,p1_act:'serv',p1_chg:0,
+ rent:0,rentIn:0,rentPer:'mois',rentReg:'bic',capIn:0,mutA:45,mutR:110,
+ erosion:1,lfiPoint:10,lfiCsg:'centre',lfiKid:'1000',lfiSecu:true,lfiCap:'bar',lfiTiMin:false,rnDec:true,rnMajoH:'0',rnTva:true,horizon:'a75',
  csgV4:1,tab:'res',strategy:'same',unit:'mois',who:'foyer',mode:'wizard',step:0};
 const KEY='simulateur-retraite-2027-v1';
 let st={...DEF};
@@ -503,14 +522,18 @@ function idFields(i){const p='p'+i+'_';return [
  fld(p+'sex','Sexe','Sert uniquement aux trimestres et majorations pour enfants',sel(p+'sex',[['f','Femme'],['h','Homme']])),
  fld(p+'bMonth','Mois de naissance','',sel(p+'bMonth',MONTHS.map((m,j)=>[String(j),m]))),
  fld(p+'bYear','Année de naissance',`<span id="${p}ageTxt"></span>`,num(p+'bYear',1,1930,2006)),
- fld(p+'status','Vous êtes','',sel(p+'status',[['prive','Salarié du privé'],['fp','Fonctionnaire'],['ret','Déjà retraité(e)']])),
+ fld(p+'status','Vous êtes','',sel(p+'status',[['prive','Salarié du privé (y compris président de SAS payé en salaire)'],['fp','Fonctionnaire'],['ti','Indépendant : artisan, commerçant, gérant majoritaire de SARL, profession libérale'],['micro','Micro-entrepreneur'],['ret','Déjà retraité(e)']]),'Président de SAS ou de SASU payé en salaire : choisissez « salarié du privé », vous cotisez au même régime. Indépendant : le simulateur applique les règles des artisans et commerçants (retraite de base du régime général, complémentaire des indépendants). Pour une profession libérale réglementée (avocat, médecin, expert-comptable…), dont la caisse a ses propres règles, le résultat n\'est qu\'une approximation.','Quel statut choisir ?'),
  fld(p+'start','Âge de votre premier emploi','Compte pour les carrières longues',num(p+'start',1,14,35)),
  fld(p+'q','Trimestres validés à ce jour','Sans les trimestres pour enfants',num(p+'q',1,0,200),'Ils figurent sur votre relevé de carrière, sur info-retraite.fr. N\'y ajoutez pas les trimestres accordés pour vos enfants.')].join('')}
 function revFields(i){const p='p'+i+'_';return [
  fld(p+'brut',`<span class="l-prive">Salaire brut mensuel</span><span class="l-fp">Traitement indiciaire brut mensuel</span>`,`<span class="l-prive">Sans les primes exceptionnelles</span><span class="l-fp">Le traitement seul, sans les primes</span>`,num(p+'brut',50,0,50000),`<span class="l-prive">Ligne « Salaire brut » (ou « Total brut ») d'une fiche de paie de mois normal. Le 13e mois, la prime de vacances et les bonus vont dans « Primes annuelles ». À défaut : cumul brut annuel de la fiche de décembre ÷ 12, et 0 en primes annuelles.</span><span class="l-fp">Ligne « Traitement brut » (ou « traitement indiciaire ») de la fiche de paie. C'est la base de calcul de la pension ; les primes vont dans le champ suivant.</span>`),
  fld(p+'primesM','Primes et indemnités mensuelles brutes','Total des autres gains du mois : IFSE, indemnité de résidence, NBI, supplément familial…',num(p+'primesM',50,0,50000)),
  fld(p+'bonus','Primes annuelles brutes',`<span class="l-prive">13e mois, prime de vacances, bonus, sur un an</span><span class="l-fp">CIA, primes versées une ou deux fois par an</span>`,num(p+'bonus',100,0,500000)),
- fld(p+'growth','Hausse annuelle du salaire d\'ici la retraite','% par an au-delà de l\'inflation',num(p+'growth',.25,-5,10)),
+ fld(p+'rev','Revenu professionnel annuel','Après cotisations sociales, celui que vous déclarez à l\'impôt',num(p+'rev',500,0,2000000),'Entrepreneur individuel au réel : le bénéfice déclaré (cases BIC ou BNC de la déclaration 2042-C-PRO). Gérant majoritaire de SARL ou d\'EURL : votre rémunération de gérant (case « revenus des gérants » de la déclaration). Les dividendes se déclarent plus bas, dans les revenus du capital.'),
+ fld(p+'ca','Chiffre d\'affaires annuel','Encaissé, avant cotisations',num(p+'ca',500,0,500000),'Le total que vous déclarez à l\'Urssaf sur l\'année.'),
+ fld(p+'act','Type d\'activité','',sel(p+'act',[['vente','Vente de marchandises, hébergement'],['serv','Prestations de services artisanales ou commerciales'],['lib','Profession libérale']])),
+ fld(p+'chg','Frais de l\'activité par an','Achats, matériel, déplacements ; 0 si négligeables',num(p+'chg',100,0,500000)),
+ fld(p+'growth','<span class="l-sal">Hausse annuelle du salaire d\'ici la retraite</span><span class="l-ind">Hausse annuelle de vos revenus d\'ici la retraite</span>','% par an au-delà de l\'inflation',num(p+'growth',.25,-5,10)),
  fld(p+'pen','Pension de retraite brute mensuelle','Base et complémentaires, avant prélèvements',num(p+'pen',10,0,20000),'Le total brut de vos pensions de droit direct, tel qu\'il figure sur votre attestation fiscale ou sur info-retraite.fr, divisé par 12.'),
  `<div class="check" id="f_${p}full"><input id="${p}full" type="checkbox"><label for="${p}full">Carrière complète : vous aviez tous vos trimestres au départ. LFI porterait alors la pension à 1 700 € net au moins</label></div>`,
  `<details id="adv_${p}"><summary>Données avancées (facultatif)</summary>`,
@@ -529,6 +552,7 @@ const GROUPS=[
  {id:'g_other',title:'Autres revenus et dépenses',html:()=>[
   fld('rentIn','Loyers encaissés','Avant impôts et frais ; 0 si vous n\'en avez pas',`<div class="pair">${num('rentIn',10,0,500000)}<select id="rentPer" aria-label="Période des loyers"><option value="mois">par mois</option><option value="an">par an</option></select></div>`,'Loyers et charges reçus des locataires : le montant que vous déclarez aux impôts.','Précisions'),
   fld('rentReg','Régime fiscal des loyers','',sel('rentReg',[['bic','Meublé, micro-BIC (50 %)'],['fon','Nu, micro-foncier (30 %)']])),
+  fld('capIn','Revenus du capital','Dividendes, intérêts et plus-values, en € par an, hors assurance-vie, PEA et livrets',num('capIn',100,0,10000000),'Le total des cases 2DC, 2TR et 3VG de votre déclaration de revenus. Les dividendes que vous vous versez de votre société (SARL, SAS) se mettent ici. Les livrets réglementés (livret A, LDDS, LEP) sont exonérés, et l\'assurance-vie et le PEA ont leur propre fiscalité : ne les comptez pas.'),
   fld('mutA','Mutuelle aujourd\'hui','Votre part, en € par mois et par adulte',num('mutA',5,0,1000),'Salarié : ligne « complémentaire santé » ou « mutuelle » de la fiche de paie, colonne salarié (l\'employeur paie le reste). Sert à mesurer le « 100 % Sécu » de LFI, qui la supprimerait.'),
   fld('mutR','Mutuelle à la retraite','En € par mois et par adulte ; souvent 80 à 150 €',num('mutR',5,0,1000),'L\'employeur ne participe plus et le tarif augmente avec l\'âge. Pour un chiffre précis, demandez un devis à votre mutuelle.','Comment l\'estimer ?')].join('')},
  {id:'g_dep',title:'Votre départ à la retraite',wizOnly:true,html:()=>`<p>Calculé d'après vos réponses. Sur l'écran de résultats, « Mon âge » permet ensuite de choisir d'autres âges.</p><div class="scroll"><table class="ages" id="depTable"></table></div>`},
@@ -538,6 +562,8 @@ const GROUPS=[
   fld('lfiCsg','LFI : CSG progressive','Barème non publié : voir l\'onglet Les programmes',sel('lfiCsg',[['none','Non appliquée'],['douce','Neutre à 5 000 € net (favorable)'],['centre','Neutre à 4 000 € net (central)'],['forte','Neutre à 3 000 € net (test de risque)']])),
   fld('lfiKid','LFI : enfants à charge et impôt','Montant non publié',sel('lfiKid',[['qf','Quotient familial conservé'],['500','Crédit de 500 € par enfant'],['1000','Crédit de 1 000 € par enfant'],['1807','Crédit de 1 807 € par enfant (avantage maximal actuel)']]),'Le programme remplace le quotient conjugal par un crédit d\'impôt par enfant, sans en donner le montant.','Pourquoi ce réglage ?'),
   chk('lfiSecu','LFI : « 100 % Sécu », plus de complémentaire santé à payer'),
+  fld('lfiCap','LFI : revenus du capital','',sel('lfiCap',[['bar','Fin de la flat tax : imposés au barème de l\'impôt'],['pfu','Flat tax conservée']]),'Le programme supprime le prélèvement forfaitaire unique de 31,4 % : dividendes, intérêts et plus-values seraient ajoutés aux autres revenus et imposés au barème à 14 tranches. Les prélèvements sociaux de 18,6 % restent dus.'),
+  chk('lfiTiMin','LFI : cotisation minimale qui valide 4 trimestres par an pour tous les indépendants (piste d\'une proposition de loi, absente du programme)'),
   fld('rnMajoH','RN : majoration 3 enfants des pères','10 % aujourd\'hui',sel('rnMajoH',[['0','0 %'],['5','5 %'],['10','10 %']])),
   chk('rnDec','RN : décote renforcée à 5 % par trimestre manquant'),
   chk('rnTva','RN : TVA à 5,5 % sur l\'énergie (environ +450 €/an)')].join('')},
@@ -551,26 +577,29 @@ function fill(){for(const el of inputs()){if(!(el.id in st))continue;if(el.type=
 function readInputs(){for(const el of inputs()){if(el.type==='checkbox')st[el.id]=el.checked;else if(el.type==='number'){const v=parseFloat(el.value);st[el.id]=isFinite(v)?v:DEF[el.id]}else st[el.id]=el.value}
  document.querySelectorAll('select[id^="m_"]').forEach(e=>st[e.id]=+e.value);
  st.rent=(+st.rentIn||0)*(st.rentPer==='mois'?12:1)}
-function persons(){const n=st.couple==='2'?2:1;return Array.from({length:n},(_,i)=>{const p='p'+i+'_',o={};for(const key of ['name','sex','bYear','status','start','q','brut','primesM','bonus','growth','sam','pts','pen','full'])o[key]=st[p+key];
- o.bYear=Math.round(+o.bYear);o.start=+o.start;o.q=+o.q;o.brut=+o.brut;o.primesM=o.status==='fp'?+o.primesM:0;o.bonus=+o.bonus;o.growth=+o.growth;o.sam=+o.sam;o.pts=+o.pts;o.pen=+o.pen||0;o.full=!!o.full;return o})}
+function persons(){const n=st.couple==='2'?2:1;return Array.from({length:n},(_,i)=>{const p='p'+i+'_',o={};for(const key of ['name','sex','bYear','status','start','q','brut','primesM','bonus','growth','sam','pts','pen','full','rev','ca','act','chg'])o[key]=st[p+key];
+ o.bYear=Math.round(+o.bYear);o.start=+o.start;o.q=+o.q;o.brut=+o.brut;o.primesM=o.status==='fp'?+o.primesM:0;o.bonus=+o.bonus;o.growth=+o.growth;o.sam=+o.sam;o.pts=+o.pts;o.pen=+o.pen||0;o.full=!!o.full;o.rev=+o.rev||0;o.ca=+o.ca||0;o.chg=+o.chg||0;return o})}
 function decorate(){
  for(const i of [0,1]){const p='p'+i+'_',fp=st[p+'status']==='fp';
   for(const fid of ['brut','bonus']){const f=$('f_'+p+fid);if(f){f.querySelectorAll('.l-prive').forEach(e=>e.classList.toggle('hidden',fp));f.querySelectorAll('.l-fp').forEach(e=>e.classList.toggle('hidden',!fp))}}
   $('f_'+p+'primesM')?.classList.toggle('hidden',!fp);
   $('f_'+p+'sam')?.classList.toggle('hidden',fp);$('f_'+p+'pts')?.classList.toggle('hidden',fp);
-  const r=st[p+'status']==='ret';for(const fid of ['start','q','brut','bonus','growth'])$('f_'+p+fid)?.classList.toggle('hidden',r);$('adv_'+p)?.classList.toggle('hidden',r);
+  const r=st[p+'status']==='ret',ti=st[p+'status']==='ti',mi=st[p+'status']==='micro',I=ti||mi;for(const fid of ['start','q','growth'])$('f_'+p+fid)?.classList.toggle('hidden',r);
+  for(const fid of ['brut','bonus'])$('f_'+p+fid)?.classList.toggle('hidden',r||I);$('adv_'+p)?.classList.toggle('hidden',r||I);if(I)$('f_'+p+'primesM')?.classList.add('hidden');
+  $('f_'+p+'rev')?.classList.toggle('hidden',!ti);for(const fid of ['ca','act','chg'])$('f_'+p+fid)?.classList.toggle('hidden',!mi);
+  const gf=$('f_'+p+'growth');if(gf){gf.querySelectorAll('.l-sal').forEach(e=>e.classList.toggle('hidden',I));gf.querySelectorAll('.l-ind').forEach(e=>e.classList.toggle('hidden',!I))}
   $('f_'+p+'pen')?.classList.toggle('hidden',!r);$('f_'+p+'full')?.classList.toggle('hidden',!r);
   const a=$(p+'ageTxt');if(a){const by=+st[p+'bYear'],bm=+st[p+'bMonth'];const now=new Date();let age=now.getFullYear()-by-(now.getMonth()<bm?1:0);a.textContent=isFinite(age)?`Soit ${age} ans aujourd'hui`:''}}
  $('g_p1').classList.toggle('hidden',st.couple!=='2'&&st.mode==='results');
 }
 function summaries(){
  const ppl=persons(),M=Model(st);
- const who=(P,i)=>{const p='p'+i+'_';return P.status==='ret'?`${P.sex==='f'?'Née':'Né'} en ${P.bYear}, déjà ${P.sex==='f'?'retraitée':'retraité'}`:`${P.sex==='f'?'Née':'Né'} en ${P.bYear}, ${P.status==='fp'?'fonctionnaire':'salarié du privé'}, ${P.q} trimestres, premier emploi à ${P.start} ans`};
- const rev=(P)=>P.status==='ret'?`Pension de ${eur(P.pen)} brut/mois${P.full?', carrière complète':''}`:`${eur(P.brut)} brut/mois${P.primesM?` + ${eur(P.primesM)} de primes`:''}${P.bonus?` + ${eur(P.bonus)}/an`:''}, ${String(P.growth).replace('.',',')} %/an`;
+ const who=(P,i)=>{const p='p'+i+'_';return P.status==='ret'?`${P.sex==='f'?'Née':'Né'} en ${P.bYear}, déjà ${P.sex==='f'?'retraitée':'retraité'}`:`${P.sex==='f'?'Née':'Né'} en ${P.bYear}, ${({fp:'fonctionnaire',ti:'indépendant',micro:'micro-entrepreneur'})[P.status]||'salarié du privé'}, ${P.q} trimestres, premier emploi à ${P.start} ans`};
+ const rev=(P)=>P.status==='ret'?`Pension de ${eur(P.pen)} brut/mois${P.full?', carrière complète':''}`:P.status==='ti'?`Revenu professionnel de ${eur(P.rev)}/an, ${String(P.growth).replace('.',',')} %/an`:P.status==='micro'?`Chiffre d'affaires de ${eur(P.ca)}/an${P.chg?`, ${eur(P.chg)} de frais`:''}, ${String(P.growth).replace('.',',')} %/an`:`${eur(P.brut)} brut/mois${P.primesM?` + ${eur(P.primesM)} de primes`:''}${P.bonus?` + ${eur(P.bonus)}/an`:''}, ${String(P.growth).replace('.',',')} %/an`;
  const S={g_foyer:`${st.couple==='2'?'Couple':'Seul(e)'}, ${st.kids} enfant${st.kids>1?'s':''}${st.kidsCharge?`, ${st.kidsCharge} à charge jusqu'en ${st.kidsUntil}`:''}`,
   g_p0id:who(ppl[0],0),g_p0rev:rev(ppl[0]),g_p1:ppl[1]?who(ppl[1],1)+' · '+rev(ppl[1]):'',
-  g_other:`Loyers ${eur(+st.rentIn)}/${st.rentPer==='mois'?'mois':'an'} · mutuelle ${eur(+st.mutA)} puis ${eur(+st.mutR)}/mois`,
-  g_hyp:`CSG LFI : ${({none:'non appliquée',douce:'neutre à 5 000 € net',centre:'neutre à 4 000 € net',forte:'neutre à 3 000 € net'})[st.lfiCsg]} · enfants LFI : ${st.lfiKid==='qf'?'quotient familial':nf.format(+st.lfiKid)+' €/enfant'} · 100 % Sécu ${st.lfiSecu?'oui':'non'} · décote RN ${st.rnDec?'5 %':'1,25 %'}`,
+  g_other:`Loyers ${eur(+st.rentIn)}/${st.rentPer==='mois'?'mois':'an'}${+st.capIn?` · capital ${eur(+st.capIn)}/an`:''} · mutuelle ${eur(+st.mutA)} puis ${eur(+st.mutR)}/mois`,
+  g_hyp:`CSG LFI : ${({none:'non appliquée',douce:'neutre à 5 000 € net',centre:'neutre à 4 000 € net',forte:'neutre à 3 000 € net'})[st.lfiCsg]} · enfants LFI : ${st.lfiKid==='qf'?'quotient familial':nf.format(+st.lfiKid)+' €/enfant'} · 100 % Sécu ${st.lfiSecu?'oui':'non'} · capital LFI : ${st.lfiCap==='pfu'?'flat tax':'barème'} · décote RN ${st.rnDec?'5 %':'1,25 %'}`,
   g_man:SC.map(s=>s.name+' : '+ppl.map((P,i)=>(st['m_'+s.id+'_'+i]||'?')+' ans').join(' / ')).join(' · ')};
  for(const g in S){const e=$('sum_'+g);if(e)e.textContent=S[g]}
 }
@@ -650,8 +679,8 @@ function render(){
  const ppl=persons();
  $('chartTitle').textContent=(st.who==='foyer'?'Foyer : revenu net':`${st['p'+st.who.slice(1)+'_name']} : revenu net après impôt`)+(m?' par mois':' par an');
  const rows=plans[tabSc].rows;
- $('ytHead').innerHTML=`<tr><th>Année</th>${ppl.map((P,i)=>`<th>${nm(i)}</th>`).join('')}<th>Impôt sur le revenu</th><th>Santé</th><th>Loyers nets</th><th>Foyer</th></tr>`;
- $('yt').innerHTML=rows.map(r=>`<tr><td>${r.y}</td>${r.per.map(q=>`<td>${eur((q.net+q.aspa)/d)}<br><span class="note">${q.tag}</span></td>`).join('')}<td>${eur(r.ir/d)}</td><td>${eur(r.mut/d)}</td><td>${eur(r.rent/d)}</td><td><b>${eur(r.dispo/d)}</b></td></tr>`).join('');
+ $('ytHead').innerHTML=`<tr><th>Année</th>${ppl.map((P,i)=>`<th>${nm(i)}</th>`).join('')}<th>Impôt sur le revenu</th><th>Santé</th><th>Loyers et capital, nets</th><th>Foyer</th></tr>`;
+ $('yt').innerHTML=rows.map(r=>`<tr><td>${r.y}</td>${r.per.map(q=>`<td>${eur((q.net+q.aspa)/d)}<br><span class="note">${q.tag}</span></td>`).join('')}<td>${eur(r.ir/d)}</td><td>${eur(r.mut/d)}</td><td>${eur((r.rent+r.cap)/d)}</td><td><b>${eur(r.dispo/d)}</b></td></tr>`).join('');
  document.querySelectorAll('#tabSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===tabSc));
  $('legend').innerHTML=SC.map(s=>`<span><i class="sw" style="${swS(s)}"></i>${s.name}</span>`).join('');
  draw();
@@ -701,28 +730,35 @@ const lerpQ=(A,p)=>{for(let i=1;i<A.length;i++)if(p<=A[i][0]){const [p0,v0]=A[i-
 const SAL=[[0,1420],[.1,1512],[.5,2180],[.9,4302]],salQ=p=>p<=.9?lerpQ(SAL,p):4302*Math.pow(.1/(1-p),1/2.3);
 const PEN=[[0,60],[.1,330],[.2,640],[.34,1087],[.5,1500],[.75,2200],[.92,3261],[.99,5598]],penQ=p=>lerpQ(PEN,p);
 const WAGE=[[27,.11],[32,.13],[37,.135],[42,.135],[47,.135],[52,.13],[57,.125],[62,.06]],RAGE=[[67,.26],[72,.26],[77,.19],[82,.15],[88,.14]];
+const TIQ=[[0,80],[.1,300],[.25,1300],[.5,3000],[.75,5600],[.92,10000],[.99,30000]],tiQ=p=>lerpQ(TIQ,p);
+const MIQ=[[0,30],[.25,150],[.5,480],[.75,1100],[.9,2000],[.99,3800]],miQ=p=>lerpQ(MIQ,p);
 const POP_HZ=[['y10','10 prochaines années'],['a75','Jusqu\'à 75 ans'],['a85','Jusqu\'à 85 ans']];
 let popKey='',popRes=null;
 function popCompute(){
- const base={...DEF,lfiCsg:st.lfiCsg,lfiPoint:st.lfiPoint,lfiSecu:st.lfiSecu,lfiKid:st.lfiKid,erosion:st.erosion,rnDec:st.rnDec,rnMajoH:st.rnMajoH,rnTva:st.rnTva,couple:'1',kids:0,kidsCharge:0,rent:0,mutA:45,mutR:110};
+ const base={...DEF,lfiCsg:st.lfiCsg,lfiPoint:st.lfiPoint,lfiSecu:st.lfiSecu,lfiKid:st.lfiKid,lfiTiMin:st.lfiTiMin,erosion:st.erosion,rnDec:st.rnDec,rnMajoH:st.rnMajoH,rnTva:st.rnTva,couple:'1',kids:0,kidsCharge:0,rent:0,capIn:0,mutA:45,mutR:110};
  const strat='same',ppl=[],N=40,wa=WAGE.reduce((a,x)=>a+x[1],0),wr=RAGE.reduce((a,x)=>a+x[1],0);
  for(const [age,w] of WAGE)for(let k=0;k<N;k++){const net=salQ((k+.5)/N);for(const [status,ws] of [['prive',.8],['fp',.2]]){const B=status==='fp'?net/.8154:net/.7663;
   ppl.push({g:'sal',net,age,status,w:23e6*w/wa*ws/N,P:{name:'',sex:k%2?'f':'h',bYear:Y0-age,status,start:22,q:Math.max(0,4*(age-22)),brut:status==='fp'?.8*B:B,primesM:status==='fp'?.2*B:0,bonus:0,growth:.5,sam:0,pts:0,pen:0,full:false}})}}
+ for(const [age,w] of WAGE)for(let k=0;k<N;k++){const P0={name:'',sex:k%2?'f':'h',bYear:Y0-age,start:22,q:Math.max(0,4*(age-22)),brut:0,primesM:0,bonus:0,growth:.5,sam:0,pts:0,pen:0,full:false,act:'serv',chg:0};
+  const r1=tiQ((k+.5)/N),r2=miQ((k+.5)/N);
+  ppl.push({g:'ti',rev:r1,age,w:1.86e6*w/wa/N,P:{...P0,status:'ti',rev:r1*12}});
+  ppl.push({g:'mi',rev:r2,age,w:1.4e6*w/wa/N,P:{...P0,status:'micro',ca:r2*12/.5}})}
  for(const [age,w] of RAGE)for(let k=0;k<N;k++){const pen=penQ((k+.5)/N);ppl.push({g:'ret',pen,age,w:16e6*w/wr/N,P:{name:'',sex:k%2?'f':'h',bYear:Y0-age,status:'ret',start:22,q:0,brut:0,primesM:0,bonus:0,growth:0,sam:0,pts:0,pen,full:false}})}
  const out={};
  for(const [h] of POP_HZ){const M=Model({...base,horizon:h});out[h]=ppl.map(x=>{const sum=sc=>M.simulate(sc,strat,[x.P]).rows.reduce((a,r)=>a+r.dispo,0);const yrs=M.endYear([x.P])-Y0+1;return{x,gain:(sum('LFI')-sum('BASE'))/yrs}})}
  return out}
-const POP_G=[['Ensemble',x=>true],['Salariés',x=>x.g==='sal'],['· salaire net sous 1 800 €',x=>x.g==='sal'&&x.net<1800],['· de 1 800 à 2 500 €',x=>x.g==='sal'&&x.net>=1800&&x.net<2500],['· de 2 500 à 4 000 €',x=>x.g==='sal'&&x.net>=2500&&x.net<4000],['· plus de 4 000 €',x=>x.g==='sal'&&x.net>=4000],['· de 25 à 39 ans',x=>x.g==='sal'&&x.age<40],['· de 40 à 54 ans',x=>x.g==='sal'&&x.age>=40&&x.age<55],['· de 55 à 64 ans',x=>x.g==='sal'&&x.age>=55],['· salariés du privé',x=>x.g==='sal'&&x.status==='prive'],['· fonctionnaires',x=>x.g==='sal'&&x.status==='fp'],
+const POP_G=[['Ensemble',x=>true],['Actifs',x=>x.g!=='ret'],['Salariés',x=>x.g==='sal'],['· salaire net sous 1 800 €',x=>x.g==='sal'&&x.net<1800],['· de 1 800 à 2 500 €',x=>x.g==='sal'&&x.net>=1800&&x.net<2500],['· de 2 500 à 4 000 €',x=>x.g==='sal'&&x.net>=2500&&x.net<4000],['· plus de 4 000 €',x=>x.g==='sal'&&x.net>=4000],['· de 25 à 39 ans',x=>x.g==='sal'&&x.age<40],['· de 40 à 54 ans',x=>x.g==='sal'&&x.age>=40&&x.age<55],['· de 55 à 64 ans',x=>x.g==='sal'&&x.age>=55],['· salariés du privé',x=>x.g==='sal'&&x.status==='prive'],['· fonctionnaires',x=>x.g==='sal'&&x.status==='fp'],
+ ['Indépendants',x=>x.g==='ti'||x.g==='mi'],['· artisans, commerçants, gérants, libéraux',x=>x.g==='ti'],['· · revenu sous 3 000 € par mois',x=>x.g==='ti'&&x.rev<3000],['· · revenu de 3 000 € ou plus',x=>x.g==='ti'&&x.rev>=3000],['· micro-entrepreneurs',x=>x.g==='mi'],
  ['Retraités',x=>x.g==='ret'],['· pension brute de 1 000 € ou moins',x=>x.g==='ret'&&x.pen<=1000],['· de 1 000 à 2 000 €',x=>x.g==='ret'&&x.pen>1000&&x.pen<=2000],['· de 2 000 à 3 000 €',x=>x.g==='ret'&&x.pen>2000&&x.pen<=3000],['· plus de 3 000 €',x=>x.g==='ret'&&x.pen>3000]];
 function popStat(list,f){let W=0,Wg=0,G=0;for(const r of list){if(!f(r.x))continue;W+=r.x.w;G+=r.x.w*r.gain;if(r.gain>0)Wg+=r.x.w}return{share:W?Wg/W:0,gain:W?G/W:0}}
 function popRender(){
- const key=JSON.stringify([st.lfiCsg,st.lfiPoint,st.lfiSecu,st.lfiKid,st.erosion,st.rnDec]);
+ const key=JSON.stringify([st.lfiCsg,st.lfiPoint,st.lfiSecu,st.lfiKid,st.lfiTiMin,st.erosion,st.rnDec]);
  if(key!==popKey){popRes=popCompute();popKey=key}
  const pct=v=>Math.round(v*100)+'\u00a0%',ge=v=>(v>=0?'+':'−')+nf.format(Math.abs(Math.round(v/10)*10))+'\u00a0€';
  $('popFigs').innerHTML=POP_HZ.map(([h,l])=>{const a=popStat(popRes[h],POP_G[0][1]);return `<div class="fig" style="border-top-color:var(--s2)"><div class="k">${l}</div><div class="v">${pct(a.share)}</div><div class="d">gagnent avec LFI, gain moyen de ${ge(a.gain)} par an</div></div>`}).join('');
- $('popTable').innerHTML=`<thead><tr><th>Groupe</th>${POP_HZ.map(([h,l])=>`<th>${l}</th>`).join('')}</tr></thead><tbody>`+POP_G.map(([l,f])=>`<tr${l[0]==='·'?'':' class="grp"'}><td>${l.replace(/^· /,'')}</td>${POP_HZ.map(([h])=>{const a=popStat(popRes[h],f);return `<td>${pct(a.share)} · ${ge(a.gain)}/an</td>`}).join('')}</tr>`).join('')+'</tbody>';
+ $('popTable').innerHTML=`<thead><tr><th>Groupe</th>${POP_HZ.map(([h,l])=>`<th>${l}</th>`).join('')}</tr></thead><tbody>`+POP_G.map(([l,f])=>`<tr${l[0]==='·'?'':' class="grp"'}><td${l.startsWith('· · ')?' style="padding-left:var(--m)"':''}>${l.replace(/^(· )+/,'')}</td>${POP_HZ.map(([h])=>{const a=popStat(popRes[h],f);return `<td>${pct(a.share)} · ${ge(a.gain)}/an</td>`}).join('')}</tr>`).join('')+'</tbody>';
  const sl={none:'sans CSG progressive',douce:'CSG neutre à 5 000 € net',centre:'CSG neutre à 4 000 € net',forte:'CSG neutre à 3 000 € net'}[st.lfiCsg];
- $('popHyp').textContent=`Hypothèses LFI retenues : ${sl}, point d'indice +${st.lfiPoint} %, « 100 % Sécu » ${st.lfiSecu?'oui':'non'} ; départ à âge égal dans les deux scénarios. Environ 23 millions de salariés et 16 millions de retraités représentés.`}
+ $('popHyp').textContent=`Hypothèses LFI retenues : ${sl}, point d'indice +${st.lfiPoint} %, « 100 % Sécu » ${st.lfiSecu?'oui':'non'} ; départ à âge égal dans les deux scénarios. Environ 23 millions de salariés, 3,3 millions d'indépendants et 16 millions de retraités représentés ; revenus du capital et loyers non comptés.`}
 // ---------- tabs ----------
 const TABS=[['res','Résultats'],['year','Année par année'],['par','Mes paramètres'],['pop','Qui y gagne ?'],['prog','Les programmes'],['meth','Méthode et sources']];
 $('tabbar').innerHTML=TABS.map(([id,l])=>`<button type="button" role="tab" id="tb-${id}" aria-controls="tp-${id}" aria-selected="false" tabindex="-1">${l}</button>`).join('');

@@ -1,8 +1,8 @@
 # Simulateur retraite 2027
 
-Page web autonome qui compare, année par année sur la période choisie (par défaut jusqu'à 75 ans), les revenus nets d'une personne ou d'un couple, actifs ou déjà retraités, selon trois scénarios pour 2027 : loi actuelle, programme de LFI et programme du RN.
+Page web autonome qui compare, année par année sur la période choisie (par défaut jusqu'à 75 ans), les revenus nets d'une personne ou d'un couple, salariés, fonctionnaires, indépendants, micro-entrepreneurs ou déjà retraités, selon trois scénarios pour 2027 : loi actuelle, programme de LFI et programme du RN.
 
-- Un questionnaire pas à pas : foyer, âge, trimestres, salaire, primes, enfants, loyers.
+- Un questionnaire pas à pas : foyer, âge, trimestres, salaire ou revenu d'activité, primes, enfants, loyers, revenus du capital.
 - Des résultats en six onglets : chiffres clés et courbe, tableau année par année, paramètres, « Qui y gagne ? » (part estimée de la population gagnante avec LFI), mesures des programmes, méthode et sources.
 - Quatre stratégies de départ : au plus tôt, pension complète, à âge égal ou âge choisi.
 - Un lien de partage qui rouvre la simulation chez un proche.
