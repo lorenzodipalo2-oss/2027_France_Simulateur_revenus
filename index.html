@@ -47,6 +47,7 @@ legend{font-size:clamp(22px,3vw,28px);font-weight:700;padding:0;margin-bottom:6p
 .field:last-child{border-bottom:0}
 .field label{font-size:15px;line-height:1.3}
 .field small{display:block;font-size:13px;color:var(--ink2);margin-top:2px}
+.pair{display:flex;gap:6px}.pair input{flex:1 1 55%}.pair select{flex:1 1 45%;padding-inline:6px}
 .check{display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--rule);font-size:15px;line-height:1.35}
 .wnav{display:flex;justify-content:space-between;gap:12px;margin-top:20px;flex-wrap:wrap}
 .hidden{display:none!important}
@@ -74,7 +75,7 @@ legend{font-size:clamp(22px,3vw,28px);font-weight:700;padding:0;margin-bottom:6p
 .params fieldset{background:var(--panel);border-radius:8px;padding:16px 18px}
 .params legend{font-size:18px;float:left;width:100%;margin-bottom:4px}
 .params legend+*{clear:both}
-.params fieldset>.sum{display:none}
+fieldset>.sum{display:none}
 #results .params legend{cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:32px}
 #results .params legend::after{content:'Modifier';font-size:14px;font-weight:500;color:var(--ink2);text-decoration:underline}
 #results .params fieldset.open legend::after{content:'Fermer'}
@@ -279,17 +280,17 @@ const SC=[{id:'BASE',name:'Loi actuelle',c:'var(--s1)'},{id:'LFI',name:'LFI',c:'
 const STRAT=[['early','Le plus tôt possible','Chacun part au premier âge où une pension peut être versée, même avec une décote.'],
  ['full','À taux plein','Chacun part au premier âge sans décote (tous les trimestres, ou 67 ans).'],
  ['opt','Pensions maximales','Chacun part à l\'âge qui maximise le total des pensions perçues jusqu\'à 85 ans.'],
- ['manual','Mon âge','Vous choisissez l\'âge de départ de chacun dans chaque scénario (dans « Vos paramètres »).']];
+ ['manual','Mon âge','Vous choisissez l\'âge de départ de chacun, scénario par scénario, plus bas dans « Vos paramètres », section « Mon âge de départ ».']];
 const MONTHS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
 const DEF={couple:'2',kids:2,kidsCharge:1,kidsUntil:2031,
  p0_name:'Vous',p0_sex:'h',p0_bYear:1975,p0_bMonth:'5',p0_status:'prive',p0_start:22,p0_q:110,p0_brut:3800,p0_primesM:0,p0_bonus:3000,p0_growth:0.5,p0_sam:0,p0_pts:0,
  p1_name:'Votre conjoint',p1_sex:'f',p1_bYear:1977,p1_bMonth:'2',p1_status:'fp',p1_start:23,p1_q:92,p1_brut:2600,p1_primesM:600,p1_bonus:0,p1_growth:0.5,p1_sam:0,p1_pts:0,
- rent:0,rentReg:'bic',mutA:45,mutR:110,
+ rent:0,rentIn:0,rentPer:'mois',rentReg:'bic',mutA:45,mutR:110,
  erosion:1,lfiPoint:10,lfiCsg:'forte',lfiSecu:true,rnDec:true,rnMajoH:'0',rnTva:true,endAge:80,
  strategy:'full',unit:'mois',who:'foyer',mode:'wizard',step:0};
 const KEY='simulateur-retraite-2027-v1';
 let st={...DEF};
-try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)st={...DEF,...s}}catch(e){}
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s){st={...DEF,...s};if(s.rent&&s.rentIn==null){st.rentIn=s.rent;st.rentPer='an'}}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const $=id=>document.getElementById(id);
 const nf=new Intl.NumberFormat('fr-FR',{maximumFractionDigits:0});
@@ -314,9 +315,9 @@ function idFields(i){const p='p'+i+'_';return [
  fld(p+'start','Âge de votre premier emploi','Compte pour les carrières longues',num(p+'start',1,14,35)),
  fld(p+'q','Trimestres validés à ce jour','Sur votre relevé de carrière (info-retraite.fr), sans les trimestres pour enfants',num(p+'q',1,0,200))].join('')}
 function revFields(i){const p='p'+i+'_';return [
- fld(p+'brut',`<span class="l-prive">Salaire brut mensuel</span><span class="l-fp">Traitement indiciaire brut mensuel</span>`,`<span class="l-prive">Hors primes annuelles</span><span class="l-fp">Ligne « traitement brut » de la fiche de paie : c'est la base de la pension</span>`,num(p+'brut',50,0,50000)),
- fld(p+'primesM','Primes et indemnités mensuelles brutes','IFSE, indemnité de résidence…',num(p+'primesM',50,0,50000)),
- fld(p+'bonus','Primes annuelles brutes','13e mois, bonus, intéressement imposable…',num(p+'bonus',100,0,500000)),
+ fld(p+'brut',`<span class="l-prive">Salaire brut mensuel</span><span class="l-fp">Traitement indiciaire brut mensuel</span>`,`<span class="l-prive">Ligne « Salaire brut » (ou « Total brut ») d'une fiche de paie de mois normal. Retirez-en les primes exceptionnelles (13e mois, prime de vacances, bonus) : elles vont dans « Primes annuelles ». À défaut : cumul brut annuel de la fiche de décembre ÷ 12, et 0 en primes annuelles</span><span class="l-fp">Ligne « Traitement brut » (ou « traitement indiciaire ») de la fiche de paie, seule. C'est la base de calcul de la pension ; les primes vont dans le champ suivant</span>`,num(p+'brut',50,0,50000)),
+ fld(p+'primesM','Primes et indemnités mensuelles brutes','Total des autres gains du mois : IFSE, indemnité de résidence, NBI, supplément familial…',num(p+'primesM',50,0,50000)),
+ fld(p+'bonus','Primes annuelles brutes',`<span class="l-prive">13e mois, prime de vacances, bonus, sur un an</span><span class="l-fp">CIA, primes versées une ou deux fois par an</span>`,num(p+'bonus',100,0,500000)),
  fld(p+'growth','Hausse annuelle du salaire d\'ici la retraite','% par an au-delà de l\'inflation',num(p+'growth',.25,-5,10)),
  `<details><summary>Données avancées (facultatif)</summary>`,
  fld(p+'sam','Salaire annuel moyen des 25 meilleures années','Privé, brut. 0 = estimé automatiquement',num(p+'sam',500,0,PASS)),
@@ -332,11 +333,11 @@ const GROUPS=[
  {id:'g_p0rev',title:'Vos revenus',html:()=>revFields(0)},
  {id:'g_p1',title:'Votre conjoint',html:()=>idFields(1)+revFields(1),cond:()=>st.couple==='2'},
  {id:'g_other',title:'Autres revenus et dépenses',html:()=>[
-  fld('rent','Loyers encaissés par an','0 si vous n\'en avez pas',num('rent',100,0,500000)),
+  fld('rentIn','Loyers encaissés','Loyers et charges reçus des locataires, avant impôts et frais : le montant que vous déclarez. 0 si vous n\'en avez pas',`<div class="pair">${num('rentIn',10,0,500000)}<select id="rentPer" aria-label="Période des loyers"><option value="mois">par mois</option><option value="an">par an</option></select></div>`),
   fld('rentReg','Régime fiscal des loyers','',sel('rentReg',[['bic','Meublé, micro-BIC (50 %)'],['fon','Nu, micro-foncier (30 %)']])),
-  fld('mutA','Complémentaire santé pendant l\'activité','€ par mois et par adulte',num('mutA',5,0,1000)),
-  fld('mutR','Complémentaire santé à la retraite','€ par mois et par adulte',num('mutR',5,0,1000))].join('')},
- {id:'g_dep',title:'Votre départ à la retraite',wizOnly:true,html:()=>`<p>Calculé automatiquement d'après vos réponses. Vous pourrez le changer ensuite avec « Mon âge ».</p><div class="scroll"><table class="ages" id="depTable"></table></div>`},
+  fld('mutA','Mutuelle aujourd\'hui : ce que vous payez','En € par mois et par adulte. Salarié : ligne « complémentaire santé » ou « mutuelle » de la fiche de paie, colonne salarié (l\'employeur paie le reste). Sert à mesurer le « 100 % Sécu » de LFI, qui la supprimerait',num('mutA',5,0,1000)),
+  fld('mutR','Mutuelle une fois à la retraite','En € par mois et par adulte. L\'employeur ne participe plus : comptez souvent 80 à 150 €, davantage avec l\'âge. Demandez un devis à votre mutuelle si vous voulez un chiffre précis',num('mutR',5,0,1000))].join('')},
+ {id:'g_dep',title:'Votre départ à la retraite',wizOnly:true,html:()=>`<p>Calculé automatiquement d'après vos réponses. Pour choisir d'autres âges ensuite : sur l'écran de simulation, cliquez sur « Mon âge » sous « Quand partir à la retraite ? ». Le tableau des âges, modifiable, s'ouvre alors dans « Vos paramètres », section « Mon âge de départ ».</p><div class="scroll"><table class="ages" id="depTable"></table></div>`},
  {id:'g_hyp',title:'Hypothèses des programmes',resOnly:true,html:()=>[
   fld('endAge','Simulation jusqu\'à','Âge de la première personne',sel('endAge',[['75','75 ans'],['80','80 ans'],['85','85 ans'],['90','90 ans']])),
   fld('erosion','Fonctionnaires : perte annuelle du point d\'indice','% par an, loi actuelle et RN',num('erosion',.25,0,5)),
@@ -354,12 +355,13 @@ pool.innerHTML=GROUPS.map(g=>`<fieldset id="${g.id}"><legend>${g.title}</legend>
 const inputs=()=>[...document.querySelectorAll('fieldset input, fieldset select')].filter(e=>e.id&&!e.id.startsWith('m_'));
 function fill(){for(const el of inputs()){if(!(el.id in st))continue;if(el.type==='checkbox')el.checked=!!st[el.id];else el.value=st[el.id]}}
 function readInputs(){for(const el of inputs()){if(el.type==='checkbox')st[el.id]=el.checked;else if(el.type==='number'){const v=parseFloat(el.value);st[el.id]=isFinite(v)?v:DEF[el.id]}else st[el.id]=el.value}
- document.querySelectorAll('select[id^="m_"]').forEach(e=>st[e.id]=+e.value)}
+ document.querySelectorAll('select[id^="m_"]').forEach(e=>st[e.id]=+e.value);
+ st.rent=(+st.rentIn||0)*(st.rentPer==='mois'?12:1)}
 function persons(){const n=st.couple==='2'?2:1;return Array.from({length:n},(_,i)=>{const p='p'+i+'_',o={};for(const key of ['name','sex','bYear','status','start','q','brut','primesM','bonus','growth','sam','pts'])o[key]=st[p+key];
  o.bYear=Math.round(+o.bYear);o.start=+o.start;o.q=+o.q;o.brut=+o.brut;o.primesM=o.status==='fp'?+o.primesM:0;o.bonus=+o.bonus;o.growth=+o.growth;o.sam=+o.sam;o.pts=+o.pts;return o})}
 function decorate(){
  for(const i of [0,1]){const p='p'+i+'_',fp=st[p+'status']==='fp';
-  const f=$('f_'+p+'brut');if(f){f.querySelectorAll('.l-prive').forEach(e=>e.classList.toggle('hidden',fp));f.querySelectorAll('.l-fp').forEach(e=>e.classList.toggle('hidden',!fp))}
+  for(const fid of ['brut','bonus']){const f=$('f_'+p+fid);if(f){f.querySelectorAll('.l-prive').forEach(e=>e.classList.toggle('hidden',fp));f.querySelectorAll('.l-fp').forEach(e=>e.classList.toggle('hidden',!fp))}}
   $('f_'+p+'primesM')?.classList.toggle('hidden',!fp);
   $('f_'+p+'sam')?.classList.toggle('hidden',fp);$('f_'+p+'pts')?.classList.toggle('hidden',fp);
   const a=$(p+'ageTxt');if(a){const by=+st[p+'bYear'],bm=+st[p+'bMonth'];const now=new Date();let age=now.getFullYear()-by-(now.getMonth()<bm?1:0);a.textContent=isFinite(age)?`Soit ${age} ans aujourd'hui`:''}}
@@ -371,7 +373,7 @@ function summaries(){
  const rev=(P)=>`${eur(P.brut)} brut/mois${P.primesM?` + ${eur(P.primesM)} de primes`:''}${P.bonus?` + ${eur(P.bonus)}/an`:''}, ${String(P.growth).replace('.',',')} %/an`;
  const S={g_foyer:`${st.couple==='2'?'Couple':'Seul(e)'}, ${st.kids} enfant${st.kids>1?'s':''}${st.kidsCharge?`, ${st.kidsCharge} à charge jusqu'en ${st.kidsUntil}`:''}`,
   g_p0id:who(ppl[0],0),g_p0rev:rev(ppl[0]),g_p1:ppl[1]?who(ppl[1],1)+' · '+rev(ppl[1]):'',
-  g_other:`Loyers ${eur(+st.rent)}/an · mutuelle ${eur(+st.mutA)} puis ${eur(+st.mutR)}/mois`,
+  g_other:`Loyers ${eur(+st.rentIn)}/${st.rentPer==='mois'?'mois':'an'} · mutuelle ${eur(+st.mutA)} puis ${eur(+st.mutR)}/mois`,
   g_hyp:`Jusqu'à ${st.endAge} ans · CSG LFI : ${({none:'non appliquée',mod:'modérée',forte:'forte'})[st.lfiCsg]} · 100 % Sécu ${st.lfiSecu?'oui':'non'} · décote RN ${st.rnDec?'5 %':'1,25 %'}`,
   g_man:SC.map(s=>s.name+' : '+ppl.map((P,i)=>(st['m_'+s.id+'_'+i]||'?')+' ans').join(' / ')).join(' · ')};
  for(const g in S){const e=$('sum_'+g);if(e)e.textContent=S[g]}
@@ -422,7 +424,7 @@ function update(){
  const base=tot.BASE;
  $('resTitle').textContent=`Vos revenus jusqu'à ${st.endAge} ans, selon le scénario`;
  $('strat').innerHTML=STRAT.map(([id,l])=>`<button type="button" data-s="${id}" aria-pressed="${id===strat}">${l}</button>`).join('');
- $('stratNote').textContent=STRAT.find(x=>x[0]===strat)[2];
+ $('stratNote').innerHTML=esc(STRAT.find(x=>x[0]===strat)[2])+(strat==='manual'?' <a href="#g_man">Aller aux âges</a>':'');
  $('kpis').innerHTML=SC.map(s=>{const pl=plans[s.id],d=tot[s.id]-base;
   const ret=pl.rows.filter(r=>r.y>=Math.max(...pl.plan.map(p=>p.cY)));
   const retM=ret.length?ret.reduce((a,r)=>a+r.dispo,0)/ret.length/12:0;
@@ -495,7 +497,7 @@ const chartRO=new ResizeObserver(draw);chartRO.observe(svg);
 // ---------- events ----------
 document.addEventListener('input',e=>{if(!e.target.matches('fieldset input,fieldset select'))return;if(st.mode==='results'){update()}else{readInputs();decorate();save();if(stepsList()[st.step]==='g_dep')depTable()}});
 document.addEventListener('change',e=>{if(!e.target.matches('fieldset input,fieldset select'))return;readInputs();if(e.target.id==='couple'||e.target.id.endsWith('_name')){if(st.mode==='results'){manTable();update()}else showWizard()}else if(st.mode==='results')update()});
-$('strat').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.strategy=b.dataset.s;update()});
+$('strat').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.strategy=b.dataset.s;update();if(st.strategy==='manual'){const fs=$('g_man');if(!fs.classList.contains('open'))toggleGroup(fs)}});
 $('who').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.who=b.dataset.w;save();render()});
 $('tabSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tabSc=b.dataset.t;render()});
 $('u-an').addEventListener('click',()=>{st.unit='an';save();render()});
