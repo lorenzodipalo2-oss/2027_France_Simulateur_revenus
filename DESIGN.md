@@ -1,10 +1,10 @@
 # Direction artistique : « la une »
 
-Le simulateur se lit comme la **une d'un quotidien imprimé** : encre noire sur papier blanc, un gros titre qui donne la conclusion chiffrée, des filets, et de la couleur seulement là où elle porte une information, sur les trois courbes. Toute modification de l'interface, faite à la main ou par une IA, se conforme à ce document. Le skill `.claude/skills/design-simulateur` le fait appliquer automatiquement dans Claude Code.
+Le simulateur se lit comme la **une d'un quotidien imprimé** : encre noire sur papier blanc, une manchette teintée de vert sapin, un gros titre qui donne la conclusion chiffrée, des filets, et de la couleur seulement là où elle porte une information, sur les trois courbes. Toute modification de l'interface, faite à la main ou par une IA, se conforme à ce document. Le skill `.claude/skills/design-simulateur` le fait appliquer automatiquement dans Claude Code.
 
 ## Pourquoi cette direction
 
-- **Neutralité politique.** En France, chaque couleur d'accent évoque un parti. L'interface reste donc en noir et blanc ; seules les données sont en couleur.
+- **Neutralité politique.** En France, chaque couleur évoque un parti. L'accent est un vert sapin sombre, couleur de billet ou de papier administratif plutôt que de parti, et il reste rare ; les couleurs vives sont réservées aux données.
 - **Le sujet.** On compare des programmes électoraux : la grammaire visuelle de la presse (manchette, gros titre, chapeau, filets) est celle où les lecteurs ont l'habitude de lire ce genre de comparaison.
 - **Sortir des réglages par défaut.** La première version (bandeau bleu-vert, titres en Caslon sur texte sans empattements) reprenait deux empreintes connues des pages générées par Claude. Voir plus bas.
 
@@ -14,7 +14,8 @@ Le simulateur se lit comme la **une d'un quotidien imprimé** : encre noire sur 
 |---|---|
 | Papier | `#ffffff` ; nuit `#111213` (gris neutre, pas bleuté) |
 | Encre | `#121314` ; secondaire `#585d63` ; filets `#d9dbde` |
-| Accent | **Aucun.** Boutons, liens, onglets et focus sont à l'encre |
+| Accent | Vert sapin `#1e5b45` (nuit `#86c9a8`), seulement pour le bouton principal, l'onglet actif, l'étape en cours et la manchette. Liens et focus restent à l'encre |
+| Manchette | Fond vert très pâle `#eef3f0` (nuit `#14201a`) |
 | Manchette | Filet épais de 6 px + filet fin, nom du site en gras, motif gravé gris à 16 % d'opacité |
 | Titres, grands chiffres, interface | Schibsted Grotesk (créée pour la presse) ; titres en 800, approche −0,025 em, interligne 1,02 |
 | Texte de lecture (chapeau, paragraphes, listes, aides) | Spectral (fonderie Production Type, Paris), 17 px, chiffres alignés |
@@ -31,7 +32,7 @@ D'après la liste « Claude Design's default fingerprints » d'[awesome-claude-d
 
 | Empreinte | Règle ici |
 |---|---|
-| Accent bleu-vert partout | Pas d'accent chromatique : l'encre noire fait ce travail |
+| Accent bleu-vert partout | Un vert sapin, réservé à quatre usages (bouton principal, onglet actif, étape en cours, manchette) |
 | Point de statut clignotant | Aucun indicateur animé |
 | Soupe de conteneurs | Deux niveaux d'imbrication au plus ; on sépare par des filets, pas par des cadres |
 | Titre à empattements + texte sans empattements par défaut | Inversé et justifié : grotesque de presse pour les titres, empattements pour la lecture, avec graisse et approche fixées en variables |
@@ -46,7 +47,7 @@ D'après *How to de-slopify your designs* (Maya Brennan, UX Collective, 2026).
 
 | Tic à éviter | Ici |
 |---|---|
-| Boutons en dégradé ou lumineux | Aplats d'encre. Un seul bouton plein par écran |
+| Boutons en dégradé ou lumineux | Aplats. Un seul bouton plein par écran, plus la barre flottante (paramètres, partage) |
 | Émojis en guise d'icônes | Aucun |
 | Ombres lourdes | Aucune ; le bouton flottant mobile est détaché par un liseré couleur papier |
 | Mise en page banale et centrée | Sommaire numéroté des étapes à gauche du questionnaire ; courbe aux deux tiers, colonne de chiffres au tiers |

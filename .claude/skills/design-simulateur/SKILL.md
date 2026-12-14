@@ -12,7 +12,7 @@ Avant de toucher au CSS, au balisage ou aux textes d'`index.html` :
 
 Interdits, sauf demande explicite de l'utilisateur :
 
-- toute couleur d'accent dans l'interface (bleu-vert compris) : les boutons, liens et onglets sont à l'encre ;
+- toute autre couleur d'interface que l'encre et le vert sapin `--acc` (réservé au bouton principal, à l'onglet actif, à l'étape en cours et à la manchette) ;
 - ombres, dégradés, verre dépoli, halos, points ou badges animés ;
 - émojis et icônes ;
 - cartes, cadres imbriqués sur plus de deux niveaux, filet coloré à gauche ;
