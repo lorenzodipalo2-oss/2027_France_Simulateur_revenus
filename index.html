@@ -74,7 +74,7 @@ legend{font-size:clamp(22px,3vw,28px);font-weight:700;padding:0;margin-bottom:6p
 .params{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;margin-top:12px}
 .params fieldset{background:var(--panel);border-radius:8px;padding:16px 18px}
 .params legend{font-size:18px;float:left;width:100%;margin-bottom:4px}
-.params legend+*{clear:both}
+.params fieldset>:not(legend){clear:both}
 fieldset>.sum{display:none}
 #results .params legend{cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:32px}
 #results .params legend::after{content:'Modifier';font-size:14px;font-weight:500;color:var(--ink2);text-decoration:underline}
