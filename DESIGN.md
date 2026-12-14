@@ -16,6 +16,7 @@ Le simulateur se lit comme la **une d'un quotidien imprimé** : encre noire sur 
 | Encre | `#121314` ; secondaire `#585d63` ; filets `#d9dbde` |
 | Accent | Vert sapin `#1e5b45` (nuit `#86c9a8`), seulement pour le bouton principal, l'onglet actif, l'étape en cours et la manchette. Liens et focus restent à l'encre |
 | Manchette | Fond vert très pâle `#eef3f0` (nuit `#14201a`) |
+| Apparence | Clair par défaut ; sélecteur « Clair · Sombre · Auto » dans la manchette, mémorisé dans le navigateur. « Auto » suit le réglage de l'appareil |
 | Manchette | Filet épais de 6 px + filet fin, nom du site en gras, motif gravé gris à 16 % d'opacité |
 | Titres, grands chiffres, interface | Schibsted Grotesk (créée pour la presse) ; titres en 800, approche −0,025 em, interligne 1,02 |
 | Texte de lecture (chapeau, paragraphes, listes, aides) | Spectral (fonderie Production Type, Paris), 17 px, chiffres alignés |
