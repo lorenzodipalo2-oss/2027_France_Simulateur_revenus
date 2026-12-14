@@ -147,6 +147,11 @@ dialog h3{margin-top:var(--l)}
 .sitefoot p{margin:0;max-width:none}.sitefoot .textbtn{font-weight:500;font-size:14px;min-height:32px}
 
 tr.grp td{font-weight:700;border-top:1px solid var(--ink)}
+#popTable td:first-child,#popTable th:first-child{white-space:normal;min-width:9em}
+#popTable .pc{display:block;font-weight:400;font-size:.85em;color:var(--ink2)}
+#popTable .sv{font-weight:700}#popTable .gv{display:block;font-weight:400;font-size:.85em;color:var(--ink2)}
+#popTable .sh{display:none}
+@media(max-width:600px){#popTable{font-size:13px}#popTable td,#popTable th{padding-inline:4px}#popTable .lg{display:none}#popTable .sh{display:inline}#popTable td:first-child,#popTable th:first-child{min-width:0;width:44%}}
 .btnlink{display:inline-flex;align-items:center;min-height:44px;padding:var(--s) var(--m);border-radius:var(--r);border:1px solid var(--rule);color:var(--ink);text-decoration:none;font-size:15px}
 /* paramètres */
 .params{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0 var(--xl);margin-top:var(--s)}
@@ -732,7 +737,7 @@ const PEN=[[0,60],[.1,330],[.2,640],[.34,1087],[.5,1500],[.75,2200],[.92,3261],[
 const WAGE=[[27,.11],[32,.13],[37,.135],[42,.135],[47,.135],[52,.13],[57,.125],[62,.06]],RAGE=[[67,.26],[72,.26],[77,.19],[82,.15],[88,.14]];
 const TIQ=[[0,80],[.1,300],[.25,1300],[.5,3000],[.75,5600],[.92,10000],[.99,30000]],tiQ=p=>lerpQ(TIQ,p);
 const MIQ=[[0,30],[.25,150],[.5,480],[.75,1100],[.9,2000],[.99,3800]],miQ=p=>lerpQ(MIQ,p);
-const POP_HZ=[['y10','10 prochaines années'],['a75','Jusqu\'à 75 ans'],['a85','Jusqu\'à 85 ans']];
+const POP_HZ=[['y10','10 prochaines années','10 ans'],['a75','Jusqu\'à 75 ans','À 75 ans'],['a85','Jusqu\'à 85 ans','À 85 ans']];
 let popKey='',popRes=null;
 function popCompute(){
  const base={...DEF,lfiCsg:st.lfiCsg,lfiPoint:st.lfiPoint,lfiSecu:st.lfiSecu,lfiKid:st.lfiKid,lfiTiMin:st.lfiTiMin,erosion:st.erosion,rnDec:st.rnDec,rnMajoH:st.rnMajoH,rnTva:st.rnTva,couple:'1',kids:0,kidsCharge:0,rent:0,capIn:0,mutA:45,mutR:110};
@@ -747,7 +752,7 @@ function popCompute(){
  for(const [h] of POP_HZ){const M=Model({...base,horizon:h});out[h]=ppl.map(x=>{const sum=sc=>M.simulate(sc,strat,[x.P]).rows.reduce((a,r)=>a+r.dispo,0);const yrs=M.endYear([x.P])-Y0+1;return{x,gain:(sum('LFI')-sum('BASE'))/yrs}})}
  return out}
 const POP_G=[['Ensemble',x=>true],['Actifs',x=>x.g!=='ret'],['Salariés',x=>x.g==='sal'],['· salaire net sous 1 800 €',x=>x.g==='sal'&&x.net<1800],['· de 1 800 à 2 500 €',x=>x.g==='sal'&&x.net>=1800&&x.net<2500],['· de 2 500 à 4 000 €',x=>x.g==='sal'&&x.net>=2500&&x.net<4000],['· plus de 4 000 €',x=>x.g==='sal'&&x.net>=4000],['· de 25 à 39 ans',x=>x.g==='sal'&&x.age<40],['· de 40 à 54 ans',x=>x.g==='sal'&&x.age>=40&&x.age<55],['· de 55 à 64 ans',x=>x.g==='sal'&&x.age>=55],['· salariés du privé',x=>x.g==='sal'&&x.status==='prive'],['· fonctionnaires',x=>x.g==='sal'&&x.status==='fp'],
- ['Indépendants',x=>x.g==='ti'||x.g==='mi'],['· artisans, commerçants, gérants, libéraux',x=>x.g==='ti'],...[[0,2500,'revenu sous 2 500 € par mois'],[2500,4000,'de 2 500 à 4 000 €'],[4000,5000,'de 4 000 à 5 000 €'],[5000,7500,'de 5 000 à 7 500 €'],[7500,10000,'de 7 500 à 10 000 €'],[10000,20000,'de 10 000 à 20 000 €'],[20000,1e9,'plus de 20 000 €']].map(([a,b,l])=>['· · '+l,x=>x.g==='ti'&&x.rev>=a&&x.rev<b]),['· micro-entrepreneurs',x=>x.g==='mi'],
+ ['Indépendants',x=>x.g==='ti'||x.g==='mi'],['· artisans, commerçants, gérants, libéraux',x=>x.g==='ti'],...[[0,2500,'revenu mensuel sous 2 500 €'],[2500,4000,'de 2 500 à 4 000 €'],[4000,5000,'de 4 000 à 5 000 €'],[5000,7500,'de 5 000 à 7 500 €'],[7500,10000,'de 7 500 à 10 000 €'],[10000,20000,'de 10 000 à 20 000 €'],[20000,1e9,'plus de 20 000 €']].map(([a,b,l])=>['· · '+l,x=>x.g==='ti'&&x.rev>=a&&x.rev<b]),['· micro-entrepreneurs',x=>x.g==='mi'],
  ['Retraités',x=>x.g==='ret'],['· pension brute de 1 000 € ou moins',x=>x.g==='ret'&&x.pen<=1000],['· de 1 000 à 2 000 €',x=>x.g==='ret'&&x.pen>1000&&x.pen<=2000],['· de 2 000 à 3 000 €',x=>x.g==='ret'&&x.pen>2000&&x.pen<=3000],['· plus de 3 000 €',x=>x.g==='ret'&&x.pen>3000]];
 function popStat(list,f){let W=0,Wg=0,G=0;for(const r of list){if(!f(r.x))continue;W+=r.x.w;G+=r.x.w*r.gain;if(r.gain>0)Wg+=r.x.w}return{share:W?Wg/W:0,gain:W?G/W:0,w:W}}
 function popRender(){
@@ -756,7 +761,7 @@ function popRender(){
  const pct=v=>Math.round(v*100)+'\u00a0%',ge=v=>(v>=0?'+':'−')+nf.format(Math.abs(Math.round(v/10)*10))+'\u00a0€';
  $('popFigs').innerHTML=POP_HZ.map(([h,l])=>{const a=popStat(popRes[h],POP_G[0][1]);return `<div class="fig" style="border-top-color:var(--s2)"><div class="k">${l}</div><div class="v">${pct(a.share)}</div><div class="d">gagnent avec LFI, gain moyen de ${ge(a.gain)} par an</div></div>`}).join('');
  const tot=popStat(popRes[POP_HZ[0][0]],POP_G[0][1]).w,eff=w=>{const n=w>=1e6?String(Math.round(w/1e5)/10).replace('.',',')+'\u00a0M':nf.format(Math.round(w/1e4)*1e4),q=w/tot*100;return `${n} · ${q<1?String(Math.round(q*10)/10).replace('.',','):Math.round(q)}\u00a0%`};
- $('popTable').innerHTML=`<thead><tr><th>Groupe</th><th>Personnes · part de la population</th>${POP_HZ.map(([h,l])=>`<th>${l}</th>`).join('')}</tr></thead><tbody>`+POP_G.map(([l,f])=>`<tr${l[0]==='·'?'':' class="grp"'}><td${l.startsWith('· · ')?' style="padding-left:var(--m)"':''}>${l.replace(/^(· )+/,'')}</td><td>${eff(popStat(popRes[POP_HZ[0][0]],f).w)}</td>${POP_HZ.map(([h])=>{const a=popStat(popRes[h],f);return `<td>${pct(a.share)} · ${ge(a.gain)}/an</td>`}).join('')}</tr>`).join('')+'</tbody>';
+ $('popTable').innerHTML=`<thead><tr><th>Groupe <span class="pc">personnes · part de la population</span></th>${POP_HZ.map(([h,l,sh])=>`<th><span class="lg">${l}</span><span class="sh">${sh}</span></th>`).join('')}</tr></thead><tbody>`+POP_G.map(([l,f])=>`<tr${l[0]==='·'?'':' class="grp"'}><td${l.startsWith('· · ')?' style="padding-left:var(--m)"':''}>${l.replace(/^(· )+/,'').replace(/(\d) (\d)/g,'$1\u00a0$2').replace(/ €/g,'\u00a0€')}<span class="pc">${eff(popStat(popRes[POP_HZ[0][0]],f).w)}</span></td>${POP_HZ.map(([h])=>{const a=popStat(popRes[h],f);return `<td><span class="sv">${pct(a.share)}</span><span class="gv">${ge(a.gain)}/an</span></td>`}).join('')}</tr>`).join('')+'</tbody>';
  const sl={none:'sans CSG progressive',douce:'CSG neutre à 5 000 € net',centre:'CSG neutre à 4 000 € net',forte:'CSG neutre à 3 000 € net'}[st.lfiCsg];
  $('popHyp').textContent=`Hypothèses LFI retenues : ${sl}, point d'indice +${st.lfiPoint} %, « 100 % Sécu » ${st.lfiSecu?'oui':'non'} ; départ à âge égal dans les deux scénarios. Environ 23 millions de salariés, 3,3 millions d'indépendants et 16 millions de retraités représentés ; revenus du capital et loyers non comptés.`}
 // ---------- tabs ----------
